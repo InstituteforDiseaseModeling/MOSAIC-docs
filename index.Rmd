@@ -27,7 +27,7 @@ This is the final edition of the site. It describes MOSAIC 2.0.0, released in De
 
 ## Contact {-}
 
-MOSAIC was developed by a team of researchers at the Institute for Disease Modeling (IDM) dedicated to developing modeling methods and software tools that help decision-makers understand and respond to infectious disease outbreaks. This website was maintained by John Giles ([`@gilesjohnr`](https://github.com/gilesjohnr)). For questions, contact John Giles (john.giles@gatesfoundation.org), Jillian Gauld (jillian.gauld@gatesfoundation.org), and/or Rajiv Sodhi (rajiv.sodhi@gatesfoundation.org). The MOSAIC R package benefited from contributions by Christopher Lorton, Tony Ting, Dejan Lukacevic, and Meikang Wu.
+MOSAIC was developed by a team of researchers at the Institute for Disease Modeling (IDM) dedicated to developing modeling methods and software tools that help decision-makers understand and respond to infectious disease outbreaks. This website was maintained by John Giles ([`@gilesjohnr`](https://github.com/gilesjohnr)). For questions, contact John Giles (john.giles@gatesfoundation.org), Jillian Gauld (jillian.gauld@gatesfoundation.org), and/or Dylan George (dylan.george@gatesfoundation.org). The MOSAIC R package benefited from contributions by Christopher Lorton, Tony Ting, Dejan Lukacevic, and Meikang Wu.
 
 ## Funding {-}
 
