@@ -219,13 +219,18 @@ Methodology is narrated in first-person plural: *"we describe", "we used", "we e
 - Scientific names always italicized: *V. cholerae*, *Vibrio cholerae*
 - Defined-term emphasis: *brute-force random sampling*, *likelihood function*, *equi-dispersion*, *over-dispersed*
 - Method names: *Markov-Chain Monte Carlo*, *Latin-hypercube*, *importance sampling*
+- Run-in paragraph heads, ending in a full stop, with the paragraph continuing on the same line: `*Symptomatic individuals ($\gamma_1$).* Individuals in the $I_1$ compartment...`; likewise the labels of numbered steps: `1. *Sampling.* We draw...`
 
 ### 2.4 Bold
 
+Bold is for structure only:
+
 - Equation system labels: `\mathbf{\text{Susceptible population:}}` (the bold section divider inside a multi-line aligned system).
-- Parameter sub-headings in prose: `**Symptomatic individuals ($\gamma_1$):**`
-- Stochastic-transitions row headers: `**$\mathbf{S}$ (susceptible)**`
-- Interpretation emphasis on a single word: `**slowest**`, `**high**`, `**low**`
+- Group rows of the parameter and stochastic-transitions tables.
+- The labels of a list of data sources or repositories: `- **GTFCC OCV Dashboard**: ...`.
+- The model's full name at its first mention on the front page.
+
+**No bold in running prose**: not for emphasis, not for a caveat, not for a run-in head. Emphasise a word with italics, sparingly, and state a caveat as a *Note that...* sentence (§3.6).
 
 **Do NOT bold the parenthetical annotation that labels a distribution.** Use plain `\text{}` (italic-on-roman-style math text), not `\mathbf{\text{}}`:
 
@@ -257,10 +262,14 @@ URL preference order: DOI > PMC > publisher landing > journal abstract > preprin
 
 ### 2.6 Paragraph rhythm
 
-- 2–5 sentences typical
+- 2–5 sentences typical; split a paragraph that runs past about eight sentences at its natural break
 - Long compound sentences with semicolons and em-dashes are normal
 - Pattern: one idea → display equation or figure → defining/interpreting paragraph
 - After an equation: a paragraph identifying its symbols and (often) a follow-up paragraph interpreting it
+
+### 2.7 Code in the chapters
+
+The chapters read as an academic paper about the model, not as a manual for the package. Do not write control-list entries, configuration fields, file names, engine modes or other implementation detail into them: name the quantity in words or by its symbol. Where a reader needs the implementation, link the function to its page on the MOSAIC-pkg reference site, once, as in [`run_MOSAIC()`](https://docs.idmod.org/MOSAIC-pkg/reference/run_MOSAIC.html). The exceptions are a configuration field that is the only name of a quantity (`beta_jt_multiplier`, the initial-condition priors `prop_V1_initial` and so on, the observed series `reported_cases`), covariate names defined in their own table, and software citations (`keras3`, `minpack.lm`). Implementation detail, such as the engine modes, belongs in the Code chapter.
 
 ---
 
@@ -318,7 +327,6 @@ knitr::include_graphics("figures/filename.png")
 
 - An italicized standalone paragraph is used for important model caveats:
   *"Note that this initial version of the model is fitted to a rather small amount of data..."*
-- A blockquote `> **Interpretation.** ...` appears in newer sections; reserved for short interpretive footnotes after multi-step derivations.
 
 ---
 
@@ -349,6 +357,7 @@ Before committing a change to any `.Rmd`:
 - [ ] `\varepsilon` is used (not `\epsilon`) for natural-immunity waning.
 - [ ] Units are in negative-exponent form (`\text{day}^{-1}`), never slash form.
 - [ ] No version tags or development history outside `06-model-versions.Rmd`.
+- [ ] No code names in the prose beyond the exceptions of §2.7, and no bold in running prose (§2.4).
 - [ ] Bookdown builds without errors: `Rscript -e "bookdown::render_book('index.Rmd')"`.
 
 ---
