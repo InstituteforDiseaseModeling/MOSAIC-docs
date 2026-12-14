@@ -330,7 +330,6 @@ Where, $\tilde w(\eta)$ are the weights of Equation \@ref(eq:coarsened-weights) 
 The four checks and their bands are shown in Table \@ref(tab:calibration). Each check is coloured green, yellow or red, and the overall status is the worst of the four: green, "Converged: enough simulations"; yellow, "Usable with caution"; or red, "Not converged: more simulations needed", which becomes "Run failed: no usable draws" for a run with fewer than two valid draws. A green status means that the posterior means carry a simulation standard error of at most about 10% of their posterior standard deviation. Every check that is not green contributes a plain-language reason naming its remedy, with the number of further simulations projected to fix it where that can be computed (Equation \@ref(eq:projection) for the ESS, and $\mathrm{MCE} \propto n_{\text{sim}}^{-1/2}$ for the Monte Carlo error). A value that cannot be computed is never green.
 
 
-
 Table: (\#tab:calibration)Checks of the convergence status, with their default bands. The overall status is the worst of the four rows. The bands are conventions, not derived thresholds, and the fit to the data is never part of the status.
 
 |Check                                                       |Green                    |Yellow                           |Red       |Basis                                                                                                                               |
@@ -339,8 +338,6 @@ Table: (\#tab:calibration)Checks of the convergence status, with their default b
 |Monte Carlo error, 90th percentile of $\mathrm{MCE}_\theta$ |$\le 10\%$ of $s_\theta$ |$10\%$ to $15\%$                 |$> 15\%$  |Batch-means standard error ([Flegal & Jones 2010](https://doi.org/10.1214/09-AOS735)); bands matched to the ESS bands               |
 |Validity guard, Pareto $\hat k$                             |$< 0.5$                  |$0.5$ to $< 0.7$                 |$\ge 0.7$ |Bands of [Vehtari et al 2024](https://jmlr.org/papers/v25/19-556.html) (plain importance sampling needs $< 0.5$)                    |
 |Data informativeness, untempered ESS share $f_1$            |$f_1 < 0.01$             |$f_1 \ge 0.01$ (flat likelihood) |never     |Convention set from the national calibrations: sampling can be adequate while the data barely inform the posterior                  |
-
-
 
 *Note that the bands are conventions, not derived thresholds.* [Vehtari *et al.* 2021](https://doi.org/10.1214/20-BA1221) recommend a rank-normalised ESS above 400 as typically sufficient for a stable estimate of the Monte Carlo standard error, for Markov chains whose ESS must itself be estimated from autocorrelations. MOSAIC's draws are independent and their Kish ESS needs no autocorrelation estimate, so that number transfers only loosely. We chose an ensemble ESS of 200 as a compromise with cost: a target of 400 would need roughly twice the draws (a median of about 93,000 draws per national model). A green run whose ensemble ESS reaches 400 also meets the stricter convention. The Monte Carlo error bands follow from the ESS bands rather than adding an independent standard, and the $\hat k$ bands are those of Vehtari *et al.* 2024. The bands can be changed in the calibration settings ([`mosaic_control_defaults()`](https://docs.idmod.org/MOSAIC-pkg/reference/mosaic_control_defaults.html)).
 

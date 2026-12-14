@@ -184,7 +184,6 @@ Using the model fitting methods described above, and the cluster-based approach 
 \end{figure}
 
 
-
 Table: (\#tab:seasonal-table)Estimated coefficients of the truncated Fourier model in Equation \@ref(eq:beta1) for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure \@ref(fig:seasonal-all).
 
 |Country                  |$a_1$                  |$a_2$                  |$b_1$                  |$b_2$                  |
@@ -220,8 +219,6 @@ Table: (\#tab:seasonal-table)Estimated coefficients of the truncated Fourier mod
 |Uganda                   |0.33 (0.16 to 0.51)    |-0.15 (-0.32 to 0.02)  |0.7 (0.54 to 0.87)     |0.6 (0.43 to 0.77)     |
 |Zambia                   |0.92 (0.74 to 1.1)     |0.52 (0.34 to 0.7)     |0.37 (0.19 to 0.55)    |0.36 (0.18 to 0.54)    |
 |Zimbabwe                 |0.75 (0.61 to 0.9)     |0.02 (-0.13 to 0.16)   |-0.1 (-0.24 to 0.04)   |0.03 (-0.11 to 0.17)   |
-
-
 
 
 
@@ -308,7 +305,6 @@ The ENSO indices set how far ahead $\psi_{jt}$ can be predicted. They combine NO
 \end{figure}
 
 
-
 Table: (\#tab:climate-data-variables)The 38 covariates of the LSTM model of environmental suitability (feature set v7.3), as recorded in the manifest of the shipped series. A lag is the value of the covariate that many weeks earlier, and 0 is the concurrent week; in the data, each lagged column is named after its covariate and lag.
 
 |Covariate                    |Lags (weeks)         |Description                                                                                     |Source                                                                                                           |
@@ -330,8 +326,6 @@ Table: (\#tab:climate-data-variables)The 38 covariates of the LSTM model of envi
 |ENSO4                        |0, 4, 8, 12, 16, 28  |El Niño Southern Oscillation, Niño4 region (western-central Pacific)                            |[NOAA](https://psl.noaa.gov/enso/) observations and [NMME](https://www.cpc.ncep.noaa.gov/products/NMME/) forecasts|
 |cos_annual                   |0                    |Cosine of the week of the year with an annual period (52.18 weeks)                              |Calendar                                                                                                         |
 |cos_biannual                 |0                    |Cosine of the week of the year with a semi-annual period (26.09 weeks)                          |Calendar                                                                                                         |
-
-
 
 
 
@@ -556,7 +550,6 @@ WASH enters the model twice: as an attenuation on environmental *exposure* in th
 Values of $\theta_j$ for all countries are shown in Figure \@ref(fig:wash-country). The default configuration uses these values; in calibration $\theta_j$ is sampled from a per-location Beta prior whose mode is the location's WASH index and whose 95% interval around it is 0.10 to 0.12 wide.
 
 
-
 Table: (\#tab:wash-weights)Optimized weights of the eight WASH variables in the WASH index.
 
 |WASH variable              | Optimized weight|
@@ -569,8 +562,6 @@ Table: (\#tab:wash-weights)Optimized weights of the eight WASH variables in the 
 |Unimproved Sanitation      |            0.000|
 |Unimproved Water           |            0.000|
 |Open Defecation            |            0.126|
-
-
 
 \begin{figure}
 
@@ -688,7 +679,6 @@ $$
 Where, $t$ is the number of days since infection, and we make the necessary and simplifying assumption that within 0--90 days after natural infection with *V. cholerae*, individuals are 95--99% immune. We fit this model to reported data from [Ali et al (2011)](https://doi.org/10.1093/infdis/jir416) and [Clemens et al (1991)](https://www.sciencedirect.com/science/article/pii/0140673691902076) (see Table \@ref(tab:immunity-sources)).
 
 
-
 Table: (\#tab:immunity-sources)Sources for the duration of immunity from natural infection.
 
 |  Day| Effectiveness| Upper CI| Lower CI|Source               |
@@ -696,8 +686,6 @@ Table: (\#tab:immunity-sources)Sources for the duration of immunity from natural
 |   90|          0.95|     0.95|     0.95|Assumption           |
 | 1080|          0.65|     0.81|     0.37|[Ali et al (2011)](https://doi.org/10.1093/infdis/jir416)|
 | 1260|          0.61|     0.81|     0.21|[Clemens et al (1991)](https://www.sciencedirect.com/science/article/pii/0140673691902076)|
-
-
 
 We estimated the mean immune decay to be $\bar\varepsilon \approx 3.9 \times 10^{-4} \ \text{day}^{-1}$, equivalent to a mean immune duration of approximately 7 years as shown in Figure \@ref(fig:immune-decay)A. This is slightly longer than previous modeling work estimating the duration of immunity to be approximately 5 years ([King et al. 2008](https://www.nature.com/articles/nature07084)). Uncertainty around $\varepsilon$ in the model is represented by a lognormal prior with a mean of $3.9 \times 10^{-4} \ \text{day}^{-1}$ and a standard deviation of $2.0 \times 10^{-4} \ \text{day}^{-1}$, as shown in Figure \@ref(fig:immune-decay)B:
 
@@ -911,7 +899,6 @@ which has a mean of 0.34, the value of $\sigma$ in the default configuration, an
 
 
 
-
 Table: (\#tab:symptomatic-table)Summary of studies of the proportion of cholera infections that are symptomatic.
 
 |  Mean| Low CI| High CI|Location        |Source                 |Note                                                                                                                               |
@@ -925,8 +912,6 @@ Table: (\#tab:symptomatic-table)Summary of studies of the proportion of cholera 
 | 0.371|       |        |Pakistan        |[Bart et al (1970)](https://doi.org/10.1093/infdis/121.Supplement.S17)|Sero-survey during epidemic; Inaba strain                                                                                          |
 | 0.629|  0.558|   0.695|Bangladesh      |[Harris et al (2008)](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0000221)|Household cohort; culture-confirmed infections (high-dose exposure, rectal-swab detection under-ascertains asymptomatic infection) |
 | 0.001|  0.000|   0.001|Bangladesh      |[Hegde et al (2024)](https://www.nature.com/articles/s41591-024-02810-4)|Sero-survey and clinical data                                                                                                      |
-
-
 
 
 The prior distribution for $\sigma$ is plotted in Figure \@ref(fig:symptomatic-fig)A with the reported values of the proportion symptomatic from previous studies shown in \@ref(fig:symptomatic-fig)B.
@@ -1116,7 +1101,6 @@ Forecast years carry the ensemble's latest calibrated CFR rather than reverting 
 The table and figures below summarise the observed WHO AFRO reported CFR from 2014 onward. They are descriptive: the per-country Beta shapes are not used as model priors.
 
 
-
 Table: (\#tab:cfr)Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.
 
 |Country                      | Cases (2014-2025)| Deaths (2014-2025)|   CFR| CFR Lower| CFR Upper| Beta Shape1| Beta Shape2|
@@ -1157,8 +1141,6 @@ Table: (\#tab:cfr)Reported case fatality ratios (CFR) from 2014 to 2025 with the
 |Zimbabwe                     |             46155|                812| 0.018|     0.016|     0.019|     798.052|   44540.049|
 
 
-
-
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{figures/case_fatality_ratio_and_cases_total_by_country} 
@@ -1185,7 +1167,6 @@ Table: (\#tab:cfr)Reported case fatality ratios (CFR) from 2014 to 2025 with the
 ## Demographics
 
 The model includes demographic change through a birth rate $b_{jt}$ and a background death rate $d_{jt}$ for each location, both per person per day. They are derived from the crude birth and death rates of the United Nations Department of Economic and Social Affairs Population Division [World Population Prospects 2024](https://population.un.org/wpp/), held constant within each calendar year, so that they change on each 1 January; the death rate excludes the reported cholera deaths of the WHO annual record, which the model produces itself. Each day the model adds births to $S_{jt}$ as a Poisson draw with mean $b_{jt} N_{jt}$, and removes background deaths from every compartment, each person dying with probability $1 - e^{-d_{jt}}$. The population $N_j$ on the first day is the World Population Prospects estimate for the starting year. Table \@ref(tab:demographics) lists the values of the default configuration at its start.
-
 
 
 Table: (\#tab:demographics)Demographics of the 40 locations of the default configuration on its first day, 1 January 2018: the population, and the birth and background death rates of 2018 expressed per 1,000 people per year (the model uses them per person per day). Source: UN World Population Prospects 2024.
@@ -1232,8 +1213,6 @@ Table: (\#tab:demographics)Demographics of the 40 locations of the default confi
 |Uganda                       |  41,565,831|                      37.7|                       5.6|
 |Zambia                       |  17,973,569|                      35.5|                       6.8|
 |Zimbabwe                     |  15,034,452|                      31.3|                       8.3|
-
-
 
 
 
@@ -1508,7 +1487,6 @@ After sampling, $\text{prop}S_j$ is set to one minus the sum of the other five p
 <div id="mosaic-table"></div>
 ## Table of MOSAIC framework countries
 
-
 Table: (\#tab:mosaic-table)The 40 countries of the default MOSAIC configuration, by United Nations geographic region.
 
 |ISO |Country                      |Region          |
@@ -1554,8 +1532,6 @@ Table: (\#tab:mosaic-table)The 40 countries of the default MOSAIC configuration,
 |SLE |Sierra Leone                 |Western Africa  |
 |TGO |Togo                         |Western Africa  |
 
-
-
 <div id="parameters-table"></div>
 ## Table of model parameters {#table-of-model-parameters}
 
@@ -1564,7 +1540,6 @@ Table \@ref(tab:params) lists the state variables, parameters and data inputs of
 ```{=latex}
 \begingroup\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}
 ```
-
 
 
 Table: (\#tab:params)Parameters of the MOSAIC model by model component, with their status in calibration and their priors or values in the default configuration.
@@ -1670,8 +1645,6 @@ Table: (\#tab:params)Parameters of the MOSAIC model by model component, with the
 |**Calibration**                     |                                                                                                                                                                                                                                                                                        |        |                                                                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                     |
 |$\eta$                              |Coarsening exponent of the calibration posterior, $\eta = \alpha / n_{\text{obs}}$; not the epidemic threshold $\eta_j$.                                                                                                                                                                |Derived |Set by the coarsening strength $\alpha$ (default 10) and the number of scored observations $n_{\text{obs}}$ (see [The coarsened posterior](#the-coarsened-posterior)).                                                                                                                                                                                                    |[Bissiri et al. 2016](https://doi.org/10.1111/rssb.12158); [Miller & Dunson 2019](https://doi.org/10.1080/01621459.2018.1469995)                                                                                                                                                     |
 
-
-
 ```{=latex}
 \endgroup
 ```
@@ -1685,7 +1658,6 @@ Table \@ref(tab:transitions) lists the random draws of one day of the model by c
 ```{=latex}
 \begingroup\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}
 ```
-
 
 
 Table: (\#tab:transitions)Stochastic transitions of one day of the model by compartment, followed by the observation draws.
@@ -1740,8 +1712,6 @@ Table: (\#tab:transitions)Stochastic transitions of one day of the model by comp
 |$\text{reported cases}_{j,t+1}$                      |Reported suspected cases (Eq. \@ref(eq:reported-cases)): the symptomatic onsets drawn from $E_{j,t-l_{\text{cases}}}$, fatal ones included, each reported with probability $\rho$ and grossed up by the PPV $\chi^{\text{eff}}$ in effect on the day those onsets enter $I_1$. |$\text{round}\big[\text{Binom}\big(\text{symptomatic onsets from } E_{j,t-l_{\text{cases}}},\ \rho\big) / \chi^{\text{eff}}\big]$                                                                                                                       |
 |$\text{reported deaths}_{j,t+1}$                     |Reported cholera deaths (Eq. \@ref(eq:reported-deaths)): the fatal onsets among the same onsets, each reported with probability $\rho_{\text{deaths}}$.                                                                                                                        |$\text{Binom}\big(\text{fatal onsets from } E_{j,t-l_{\text{cases}}},\ \rho_{\text{deaths}}\big)$                                                                                                                                                       |
 
-
-
 ```{=latex}
 \endgroup
 ```
@@ -1755,7 +1725,6 @@ Table: (\#tab:transitions)Stochastic transitions of one day of the model by comp
 ```
 
 
-
 Table: (\#tab:vaccination-terms)Vaccination terms of the model: the two vaccinated compartments and the daily dose counts.
 
 |Term                      |Population                    |Dynamics                                                                                            |Notes                                                                                                                                                                                                   |
@@ -1764,8 +1733,6 @@ Table: (\#tab:vaccination-terms)Vaccination terms of the model: the two vaccinat
 |$V_{2,jt}$                |People protected by two doses |$V_{2,j,t+1} = V_{2,jt} + \phi_2\nu_{2,jt} - \omega_2 V_{2,jt} - d_{jt}V_{2,jt}$                    |Within a day: background deaths, then waning to $S$, then effective second doses in from $V_1$. Not exposed to either force of infection.                                                               |
 |$\text{doses}^{(1)}_{jt}$ |First doses given on day $t$  |$\text{round}(\nu_{1,jt})$, capped at the eligible population $N^{\text{src}}_{jt}$                 |Shared across $\mathcal{V}^{\text{src}}$ in proportion to each compartment; the fraction $\phi_1$ of each share, rounded, moves to $V_1$. Recorded daily in the model output.                           |
 |$\text{doses}^{(2)}_{jt}$ |Second doses given on day $t$ |$\text{round}(\nu_{2,jt})$, capped at the $V_1$ left after the day's deaths and waning              |Given before the first doses; the fraction $\phi_2$, rounded, moves from $V_1$ to $V_2$, and the rest stay in $V_1$. Recorded daily in the model output.                                                |
-
-
 
 ```{=latex}
 \endgroup

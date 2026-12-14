@@ -7,7 +7,6 @@ MOSAIC draws on a wide set of data sources. Some define model parameters directl
 The data behind MOSAIC 2.0.0 were assembled on 3 December 2026 by the package's data refresh ([`update_mosaic_data()`](https://docs.idmod.org/MOSAIC-pkg/reference/update_mosaic_data.html)), with a data cutoff of 30 November 2026, and are the processed files of [MOSAIC-data](https://github.com/InstituteforDiseaseModeling/MOSAIC-data) at commit `3260473`; the default configuration and priors of the package were built from them. Table \@ref(tab:data-vintage-table) lists each source, what it provides, the period it covers in that build and how we obtain it. Where one of our upstream pipelines supplies a source, we give the commit that was read; ees-cholera-mapping, enso-data and open-meteo-pipeline are private repositories. The forecast inputs end in mid-2027: the NMME forecast issued on 8 November 2026 runs to July 2027, and the environmental suitability series predicted from it ends on 1 July 2027, which is also the end of the default model window.
 
 
-
 Table: (\#tab:data-vintage-table)Data sources behind MOSAIC 2.0.0: what each provides, the period it covers in the data build of 3 December 2026, and how we obtain it.
 
 |Source                                                                |What it provides                                                                                                    |Coverage in MOSAIC 2.0.0                                                                                        |How we obtain it                                                                                                                        |
@@ -31,8 +30,6 @@ Table: (\#tab:data-vintage-table)Data sources behind MOSAIC 2.0.0: what each pro
 |[EM-DAT](https://www.emdat.be/) International Disaster Database       |Flood and storm events by country                                                                                   |Export of 30 November 2026; the latest flood in the 40 countries ends on 10 October 2026                        |Exported by hand from the public portal                                                                                                 |
 |WASH coverage ([Sikder et al. 2023](https://doi.org/10.1021/acs.est.3c01317))|Coverage of eight water and sanitation measures                                                                     |Study period 2010--2016; 38 of the 40 countries                                                                 |Transcribed from the publication into the package                                                                                       |
 |[UN World Population Prospects 2024](https://population.un.org/wpp/), Medium variant|Population, crude birth rate and crude death rate                                                                   |Estimates to 2023, projections thereafter                                                                       |Download (snapshot of 3 December 2026)                                                                                                  |
-
-
 
 ## Historical incidence and deaths {#historical-incidence-and-deaths}
 
