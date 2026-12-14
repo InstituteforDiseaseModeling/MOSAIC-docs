@@ -4,11 +4,8 @@ bookdown::bs4_book:
     primary: "#0167af"
     border-width: "0px"
   repo: https://github.com/InstituteforDiseaseModeling/MOSAIC-docs
+  pandoc_args: ["--include-in-header=_analytics.html"]
 bookdown::pdf_book:
   includes:
     in_header: preamble.tex
   latex_engine: xelatex
-  citation_package: natbib
-  keep_tex: yes
-bookdown::epub_book: default
-

@@ -1,30 +1,14 @@
---- 
+---
 title: "MOSAIC: a spatial model of endemic cholera"
 author: "John R Giles"
-#date: "2024-08-16"
 site: bookdown::bookdown_site
 documentclass: book
-bibliography: references.bib
-# url: your book url like https://bookdown.org/yihui/bookdown
-# cover-image: path to the social sharing image like images/cover.jpg
+url: https://docs.idmod.org/MOSAIC-docs/
 description: |
-  This is a minimal example of using the bookdown package to write a book.
-  The HTML output format for this example is bookdown::bs4_book,
-  set in the _output.yml file.
-biblio-style: apalike
-csl: chicago-fullnote-bibliography.csl
-nocite: '@*'
+  Model description and documentation for MOSAIC 2.0.0, the final release of the
+  Metapopulation Outbreak Simulation And Interventions for Cholera (MOSAIC), a spatial
+  model of endemic cholera in Sub-Saharan Africa.
 ---
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DKRGVPD7GE');
-</script>
 
 # {-}
 

@@ -2,6 +2,8 @@ book_filename: "MOSAIC-docs"
 new_session: true
 before_chapter_script: _common.R
 delete_merged_file: true
+rmd_files: ["index.Rmd", "02-rationale.Rmd", "03-data.Rmd", "04-model-description.Rmd",
+            "05-model-calibration.Rmd", "06-model-versions.Rmd", "07-code.Rmd"]
 language:
   ui:
     chapter_name: ""
