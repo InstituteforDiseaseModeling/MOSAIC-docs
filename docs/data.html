@@ -6,44 +6,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>2 Data | MOSAIC: a spatial model of endemic cholera</title>
 <meta name="author" content="John R Giles">
-<meta name="description" content="The MOSAIC model requires a diverse set of data sources, some of which are directly used to define model parameters (e.g., birth and death rates), while others help fit models a priori and provide...">
+<meta name="description" content="MOSAIC draws on a wide set of data sources. Some define model parameters directly (population sizes, birth and death rates, vaccination rates, WASH coverage and human mobility), some inform the...">
 <meta name="generator" content="bookdown 0.46 with bs4_book()">
 <meta property="og:title" content="2 Data | MOSAIC: a spatial model of endemic cholera">
 <meta property="og:type" content="book">
-<meta property="og:description" content="The MOSAIC model requires a diverse set of data sources, some of which are directly used to define model parameters (e.g., birth and death rates), while others help fit models a priori and provide...">
+<meta property="og:url" content="https://docs.idmod.org/MOSAIC-docs/data.html">
+<meta property="og:description" content="MOSAIC draws on a wide set of data sources. Some define model parameters directly (population sizes, birth and death rates, vaccination rates, WASH coverage and human mobility), some inform the...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2 Data | MOSAIC: a spatial model of endemic cholera">
-<meta name="twitter:description" content="The MOSAIC model requires a diverse set of data sources, some of which are directly used to define model parameters (e.g., birth and death rates), while others help fit models a priori and provide...">
-<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="twitter:description" content="MOSAIC draws on a wide set of data sources. Some define model parameters directly (population sizes, birth and death rates, vaccination rates, WASH coverage and human mobility), some inform the...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DKRGVPD7GE');
+    </script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  </style>
-<style type="text/css">
-    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-          margin-bottom: 0em;
-        }
-    .hanging div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -73,10 +57,7 @@
 <li><a class="" href="model-description.html"><span class="header-section-number">3</span> Model description</a></li>
 <li><a class="" href="model-calibration-1.html"><span class="header-section-number">4</span> Model calibration</a></li>
 <li><a class="" href="model-versions.html"><span class="header-section-number">5</span> Model versions</a></li>
-<li><a class="" href="scenarios.html"><span class="header-section-number">6</span> Scenarios</a></li>
-<li><a class="" href="code.html"><span class="header-section-number">7</span> Code</a></li>
-<li><a class="" href="news.html"><span class="header-section-number">8</span> News</a></li>
-<li><a class="" href="references.html"><span class="header-section-number">9</span> References</a></li>
+<li><a class="" href="code.html"><span class="header-section-number">6</span> Code</a></li>
 </ul>
 
         <div class="book-extra">
@@ -88,113 +69,268 @@
 <h1>
 <span class="header-section-number">2</span> Data<a class="anchor" aria-label="anchor" href="#data"><i class="fas fa-link"></i></a>
 </h1>
-<p>The MOSAIC model requires a diverse set of data sources, some of which are directly used to define model parameters (e.g., birth and death rates), while others help fit models a priori and provide informative priors for the transmission model. As additional data sources become available, future versions of the model will adapt to incorporate them. For now, the following data sources represent the minimum requirements to initiate a viable first model.</p>
-<div id="historical-incidence-and-deaths" class="section level2" number="2.1">
+<p>MOSAIC draws on a wide set of data sources. Some define model parameters directly (population sizes, birth and death rates, vaccination rates, WASH coverage and human mobility), some inform the environmental suitability model and the prior distributions of the transmission model, and the weekly surveillance counts are the targets of calibration. This chapter describes each source, how we obtain and process it, and the period it covers in MOSAIC 2.0.0.</p>
+<div id="data-vintage" class="section level2" number="2.1">
 <h2>
-<span class="header-section-number">2.1</span> Historical Incidence and Deaths<a class="anchor" aria-label="anchor" href="#historical-incidence-and-deaths"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.1</span> Data vintage<a class="anchor" aria-label="anchor" href="#data-vintage"><i class="fas fa-link"></i></a>
 </h2>
-<p>Data on historical cholera incidence and deaths are crucial for establishing baseline transmission patterns. We compiled the annual total reported cases and deaths for all AFRO region countries from January 1970 through the most recent complete calendar year (2025) plus a partial-year snapshot for the current year. These data comes from several sources which include:</p>
+<p>The data behind MOSAIC 2.0.0 were assembled by <code>update_mosaic_data()</code> on 3 December 2026, with a data cutoff of 30 November 2026, and are the processed files of <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-data">MOSAIC-data</a> at commit <code>3260473</code>; the default configuration and priors of the package were built from them. Table <a href="data.html#tab:data-vintage-table">2.1</a> lists each source, what it provides, the period it covers in that build and how we obtain it. Where one of our upstream pipelines supplies a source, we give the commit that was read; ees-cholera-mapping, enso-data and open-meteo-pipeline are private repositories. The forecast inputs end in mid-2027: the NMME forecast issued on 8 November 2026 runs to July 2027, and the environmental suitability series predicted from it ends on 1 July 2027, which is also the end of the default model window.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:data-vintage-table">Table 2.1: </span>Data sources behind MOSAIC 2.0.0: what each provides, the period it covers in the data build of 3 December 2026, and how we obtain it.</caption>
+<colgroup>
+<col width="16%">
+<col width="26%">
+<col width="25%">
+<col width="31%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Source</th>
+<th align="left">What it provides</th>
+<th align="left">Coverage in MOSAIC 2.0.0</th>
+<th align="left">How we obtain it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">
+<a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and AWD Dashboard</a>, weekly series</td>
+<td align="left">Weekly reported cases and deaths by country</td>
+<td align="left">Weeks of 2 January 2023 to 19 October 2026 (WHO week 42 of 2026); 26 of the 40 countries</td>
+<td align="left">Dashboard REST service, read by the ees-cholera-mapping pipeline (commit <code>203e1d3</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">WHO annual record</td>
+<td align="left">Annual reported cases and deaths by country</td>
+<td align="left">1970 to 2025, and 2026 to the week of 19 October</td>
+<td align="left">Our World in Data (1970–2021), Weekly Epidemiological Record (2022) and dashboard downloads (2023 onward; snapshot of 3 December 2026)</td>
+</tr>
+<tr class="odd">
+<td align="left">Johns Hopkins public cholera surveillance dataset (<a href="https://doi.org/10.12688/gatesopenres.16378.1">Zheng et al. 2026</a>)</td>
+<td align="left">Weekly suspected or confirmed cases and deaths by country</td>
+<td align="left">Weeks of 3 May 2010 to 18 September 2023; 31 of the 40 countries</td>
+<td align="left">Archive on <a href="https://doi.org/10.17605/OSF.IO/2NCF7">OSF</a>
+</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://github.com/InstituteforDiseaseModeling/ai-cholera-data-mining">ai-cholera-data-mining</a></td>
+<td align="left">Weekly cases and deaths extracted from situation reports and other documents, and reported totals spread over weeks</td>
+<td align="left">1970 to the week of 16 November 2026; all 40 countries</td>
+<td align="left">Pipeline run of 30 November 2026 (commit <code>f6133476</code>)</td>
+</tr>
+<tr class="odd">
+<td align="left">Supplementary line list (<a href="https://doi.org/10.1371/journal.pgph.0004201">Aceng et al. 2025</a>)</td>
+<td align="left">Cases by date of symptom onset</td>
+<td align="left">One outbreak: Nakivale refugee settlement, Uganda, November 2021</td>
+<td align="left">Supplementary file of the publication</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://apps.epicentre-msf.org/public/app/gtfcc">GTFCC OCV dashboard</a></td>
+<td align="left">OCV requests, decisions, deliveries and campaign rounds</td>
+<td align="left">Events of 1 July 2013 to 3 November 2026; deliveries to the 40 countries from 1 July 2014 to 16 October 2026</td>
+<td align="left">Event log read by the ees-cholera-mapping pipeline (commit <code>203e1d3</code>)</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.who.int/groups/icg/cholera">WHO ICG request table</a></td>
+<td align="left">OCV shipments approved by the ICG</td>
+<td align="left">Decisions of 14 January 2016 to 16 December 2024</td>
+<td align="left">Transcribed from the ICG dashboard into the package (<code>get_WHO_vaccination_data()</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="https://www.oag.com/passenger-booking-data">OAG</a> passenger booking data</td>
+<td align="left">Estimated monthly air passengers between countries</td>
+<td align="left">January to December 2017</td>
+<td align="left">Licensed extract</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.un.org/development/desa/pd/content/international-migrant-stock">UN DESA International Migrant Stock 2024</a></td>
+<td align="left">Migrants by country of residence and country of origin</td>
+<td align="left">Mid-2024</td>
+<td align="left">Download (snapshot of 3 December 2026)</td>
+</tr>
+<tr class="even">
+<td align="left">Bilateral migration flows (<a href="https://doi.org/10.1038/s41597-022-01271-z">Abel &amp; Cohen 2022</a>)</td>
+<td align="left">Five-year migration flows between countries</td>
+<td align="left">2015–2020</td>
+<td align="left">Download from figshare (snapshot of 3 December 2026)</td>
+</tr>
+<tr class="odd">
+<td align="left">Social Connectedness Index (Meta, on <a href="https://data.humdata.org/dataset/social-connectedness-index">HDX</a>)</td>
+<td align="left">Relative probability of a friendship link between users in two countries</td>
+<td align="left">Country-level release</td>
+<td align="left">Download (snapshot of 3 December 2026)</td>
+</tr>
+<tr class="even">
+<td align="left">Overland departure evidence</td>
+<td align="left">Weekly probability of an overland departure from the country</td>
+<td align="left">26 of the 40 countries</td>
+<td align="left">Compiled from border-throughput counts, IOM DTM flow monitoring and national travel statistics; stored in the package</td>
+</tr>
+<tr class="odd">
+<td align="left">ERA5 reanalysis (<a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a>)</td>
+<td align="left">17 daily weather variables at 30 points per country</td>
+<td align="left">1 January 2000 to 25 November 2026</td>
+<td align="left">open-meteo-pipeline (commit <code>77a362b4</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">MRI-AGCM3-2-S climate model (<a href="https://open-meteo.com/en/docs/climate-api">Open-Meteo Climate API</a>)</td>
+<td align="left">The same variables after the last ERA5 day</td>
+<td align="left">26 November 2026 to 31 December 2027</td>
+<td align="left">open-meteo-pipeline (commit <code>77a362b4</code>)</td>
+</tr>
+<tr class="odd">
+<td align="left">ENSO and Indian Ocean Dipole indices (<a href="https://psl.noaa.gov/enso/">NOAA PSL</a>, <a href="https://www.bom.gov.au/climate/ocean/outlooks/">BOM</a>)</td>
+<td align="left">Monthly Niño3, Niño3.4 and Niño4 indices and the Dipole Mode Index (DMI)</td>
+<td align="left">1970 to November 2026: NOAA’s Niño indices to October 2026 and its DMI to May 2026, then BOM’s observed indices</td>
+<td align="left">enso-data pipeline (commit <code>3ff888b</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="https://www.cpc.ncep.noaa.gov/products/NMME/">NMME</a> ensemble-mean forecast</td>
+<td align="left">Forecasts of the same four indices</td>
+<td align="left">Issued 8 November 2026; December 2026 to July 2027</td>
+<td align="left">enso-data pipeline (commit <code>3ff888b</code>)</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="https://www.emdat.be/">EM-DAT</a> International Disaster Database</td>
+<td align="left">Flood and storm events by country</td>
+<td align="left">Export of 30 November 2026; the latest flood in the 40 countries ends on 10 October 2026</td>
+<td align="left">Exported by hand from the public portal</td>
+</tr>
+<tr class="even">
+<td align="left">WASH coverage (<a href="https://doi.org/10.1021/acs.est.3c01317">Sikder et al. 2023</a>)</td>
+<td align="left">Coverage of eight water and sanitation measures</td>
+<td align="left">Study period 2010–2016; 38 of the 40 countries</td>
+<td align="left">Transcribed from the publication into the package (<code>get_WASH_data()</code>)</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="https://population.un.org/wpp/">UN World Population Prospects 2024</a>, Medium variant</td>
+<td align="left">Population, crude birth rate and crude death rate</td>
+<td align="left">Estimates to 2023, projections thereafter</td>
+<td align="left">Download (snapshot of 3 December 2026)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="historical-incidence-and-deaths" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> Historical incidence and deaths<a class="anchor" aria-label="anchor" href="#historical-incidence-and-deaths"><i class="fas fa-link"></i></a>
+</h2>
+<p>Annual totals of reported cholera cases and deaths establish the long-run pattern of transmission in each country. We compiled them for all countries of the WHO African Region from 1970 through 2025, and for 2026 up to the week of 19 October, from three sources:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Our World in Data (1970-2021)</strong>: <a href="https://ourworldindata.org/grapher/number-reported-cases-of-cholera">Number of Reported Cases of Cholera (1949-2021)</a> and the <a href="https://ourworldindata.org/grapher/number-of-reported-cholera-deaths">Number of Reported Deaths of Cholera from (1949-2021)</a>. The Our World in Data group compiled these data from previously published annual WHO reports.</li>
+<strong>Our World in Data (1970–2021)</strong>: <a href="https://ourworldindata.org/grapher/number-reported-cases-of-cholera">Cholera reported cases</a> and <a href="https://ourworldindata.org/grapher/number-of-reported-cholera-deaths">Cholera reported deaths</a>, which Our World in Data compiled from WHO’s annual reports.</li>
 <li>
-<strong>WHO Annual Report 2022</strong>: These data were manually extracted from the World Health Organization’s <a href="https://www.who.int/publications/journals/weekly-epidemiological-record">Weekly Epidemiological Record</a> No 38, 2023, 98, 431–452.</li>
+<strong>WHO annual report for 2022</strong>: extracted by hand from the World Health Organization’s <a href="https://iris.who.int/handle/10665/372986">Weekly Epidemiological Record</a> No 38, 2023, 98, 431–452.</li>
 <li>
-<strong>Global Cholera and Acute Watery Diarrhea Dashboard (2023+)</strong>: Year-filtered CSVs for 2023, 2024, 2025, and rolling snapshots of the current year are available at the <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and AWD Dashboard</a>. Each row’s actual year is derived from its <code>first_epiwk</code> / <code>last_epiwk</code> range, and partial-year coverage is tracked explicitly via <code>coverage_days</code> / <code>year_fraction</code> columns so partial snapshots can be ingested alongside full-year totals without mislabeling.</li>
+<strong>Global Cholera and Acute Watery Diarrhoea Dashboard (2023 onward)</strong>: year-filtered downloads for 2023, 2024 and 2025, and a snapshot of the current year taken on 3 December 2026, from the <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and AWD Dashboard</a>. Each row’s year is derived from its first and last epidemiological weeks (<code>first_epiwk</code>, <code>last_epiwk</code>), and the share of the year it covers is kept (<code>coverage_days</code>, <code>year_fraction</code>), so a partial year is never mistaken for a full one.</li>
 </ol>
+<p>These annual totals are also the WHO account of each country-year against which imputed weekly counts are reconciled (see <a href="data.html#surveillance-reconciliation">Surveillance reconciliation</a> below).</p>
 </div>
-<div id="recent-incidence-and-deaths" class="section level2" number="2.2">
+<div id="recent-incidence-and-deaths" class="section level2" number="2.3">
 <h2>
-<span class="header-section-number">2.2</span> Recent Incidence and Deaths<a class="anchor" aria-label="anchor" href="#recent-incidence-and-deaths"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.3</span> Recent incidence and deaths<a class="anchor" aria-label="anchor" href="#recent-incidence-and-deaths"><i class="fas fa-link"></i></a>
 </h2>
-<p>To capture recent cholera trends, we retrieved reported cases and deaths data from the <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and Acute Watery Diarrhea Dashboard</a> REST API. These data provide weekly incidence and deaths from January 2023 onward, with the current-year rolling snapshot updated on each pipeline run, providing up-to-date counts at the country level.</p>
-<p>Note that WHO’s epidemiological weeks are not ISO-8601 weeks. WHO numbers weeks on the MMWR (US CDC) calendar – Sunday-start weeks, week 1 being the week that contains 4 January – and stamps each week with the following Monday. This coincides with ISO-8601 weeks except in years whose 4 January falls on a Sunday: WHO has a genuine week 53 of 2025, starting Monday 29 December 2025 (ISO 2025 has only 52 weeks), and WHO week 1 of 2026 starts on 5 January 2026. We therefore date every weekly row from WHO’s own calendar (Monday to Sunday), keep a real week 53 as its own week rather than merging it into a neighbour, and key all downstream processing on the week’s start date rather than on the (year, week) label. A missing case or death count stays missing; no row is dropped because one of its two fields is missing.</p>
-<p>We also use the country-level weekly series of the Johns Hopkins public cholera surveillance dataset (compiled by the Johns Hopkins Bloomberg School of Public Health and retrieved with the <a href="https://github.com/InstituteforDiseaseModeling/jhu_cholera_data">jhu_cholera_data</a> scraper) as back-history before the WHO dashboard era. Cases are the suspected count when present, otherwise the confirmed count. A missing death count is kept as missing (<code>NA</code>), not recorded as zero: about three quarters of the country-level rows in the archive carry no death count, and treating them as observed zeros would bias the deaths likelihood and any case fatality estimate. Rows with neither a case nor a death count are dropped.</p>
-</div>
-<div id="vaccinations" class="section level2" number="2.3">
-<h2>
-<span class="header-section-number">2.3</span> Vaccinations<a class="anchor" aria-label="anchor" href="#vaccinations"><i class="fas fa-link"></i></a>
-</h2>
-<p>Accurate data on oral cholera vaccine (OCV) campaigns and vaccination history are vital for understanding the impact of vaccination efforts. These data come from:</p>
-<ul>
-<li>
-<strong>WHO Cholera Vaccine Dashboard</strong>: This resource (<a href="https://www.who.int/groups/icg/cholera">link</a>) provides detailed information on OCV distribution and vaccination campaigns from 2016 onward. Each extraction of the International Coordinating Group (ICG) request table is saved as a new dated snapshot (<code>who_vaccination_data_snapshot_&lt;date&gt;.csv</code>), written only when its content differs from the newest existing snapshot; earlier snapshots are never modified, and each new file is logged in the directory’s provenance ledger (see <em>Provenance of raw data snapshots</em> below).</li>
-<li>
-<strong>GTFCC OCV Dashboard</strong>: Managed by Médecins Sans Frontières, this dashboard (<a href="https://apps.epicentre-msf.org/public/app/gtfcc">link</a>) tracks OCV deployments globally, offering granular insights into vaccination efforts from 2013 to 2024.</li>
-</ul>
-</div>
-<div id="human-mobility-data" class="section level2" number="2.4">
-<h2>
-<span class="header-section-number">2.4</span> Human Mobility Data<a class="anchor" aria-label="anchor" href="#human-mobility-data"><i class="fas fa-link"></i></a>
-</h2>
-<p>Human mobility patterns significantly influence cholera transmission. Relevant data include:</p>
-<ul>
-<li>
-<strong>OAG Passenger Booking Data</strong>: This dataset (<a href="https://www.oag.com/passenger-booking-data">link</a>) offers insights into air passenger movements, which can be used to model the spread of cholera across regions.</li>
-<li>
-<strong>Namibia Call Data Records</strong>: An additional source from Giles et al. (2020) (<a href="https://www.pnas.org/content/117/36/22572">link</a>) provides detailed mobility data based on mobile phone records, useful for localized modeling.</li>
-</ul>
-</div>
-<div id="climate-data" class="section level2" number="2.5">
-<h2>
-<span class="header-section-number">2.5</span> Climate Data<a class="anchor" aria-label="anchor" href="#climate-data"><i class="fas fa-link"></i></a>
-</h2>
-<p>Climate conditions, including temperature, precipitation, soil moisture, and extreme weather events, play a critical role in cholera dynamics. We assemble climate inputs from two upstream pipelines that we maintain alongside MOSAIC:</p>
-<ul>
-<li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/open-meteo-pipeline">open-meteo-pipeline</a></strong>: a production pipeline that pulls daily-resolution variables from the <a href="https://open-meteo.com/en/docs/historical-weather-api">OpenMeteo Historical Weather Data API</a> and the <a href="https://open-meteo.com/en/docs/climate-api">OpenMeteo Climate Change API</a> for 30 uniformly distributed points within each MOSAIC country, splices ERA5 reanalysis with <a href="https://www.wdc-climate.de/ui/cmip6?input=CMIP6.HighResMIP.MRI.MRI-AGCM3-2-S.highresSST-present">MRI-AGCM3-2-S</a> projections, spatially averages to the country level, and writes daily and weekly parquet files. MOSAIC reads these via <code>process_open_meteo_data()</code>. Variables include 2 m air temperature, dew point, relative humidity, 10 m wind, mean sea level pressure, cloud cover, shortwave radiation, precipitation, soil moisture at 0–7 cm (loaded as <code>soil_moisture_0_to_10cm_mean</code> for backward compatibility with the LSTM training data), and FAO evapotranspiration.</li>
-<li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/enso-data">enso-data</a></strong>: a compiled time-series of the Indian Ocean Dipole Mode Index (DMI) and the Niño3, Niño3.4, and Niño4 indices of the El Niño Southern Oscillation (ENSO), combining historical observations from the National Oceanic and Atmospheric Administration (<a href="https://psl.noaa.gov/enso/">NOAA</a>) with operational forecasts from NOAA’s North American Multi-Model Ensemble (<a href="https://www.cpc.ncep.noaa.gov/products/NMME/">NMME</a>, the default forecast source; the Australian Bureau of Meteorology <a href="http://www.bom.gov.au/climate/ocean/outlooks/">BOM</a> feed remains available as a legacy alternative). MOSAIC reads these via <code>process_enso_data()</code>. The ENSO and DMI indices provide leading signals for environmental suitability over a ~9-month forecast horizon (NMME ENSMEAN).</li>
-</ul>
-<p>Together these two pipelines supply the 24 covariates used by the LSTM model for environmental suitability <span class="math inline">\(\psi_{jt}\)</span> (see the <a href="https://www.mosaicmod.org/model-description.html#modeling-environmental-suitability">Model Description</a> page).</p>
-<div id="storms-and-floods" class="section level3" number="2.5.1">
+<p>To capture recent cholera trends, we use the weekly reported cases and deaths of the <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and Acute Watery Diarrhoea Dashboard</a>, which the ees-cholera-mapping pipeline reads from the dashboard’s REST service for each country. The weekly series starts in the first week of 2023; in MOSAIC 2.0.0 it runs to WHO week 42 of 2026 (the week of 19 October) and covers 26 of the 40 countries. <code>process_WHO_weekly_data()</code> drops countries with ten or fewer weekly rows and spreads multi-week reports over the weeks they cover (see <a href="data.html#surveillance-reconciliation">Surveillance reconciliation</a> below).</p>
+<p>Note that WHO’s epidemiological weeks are not ISO-8601 weeks. A WHO week runs from Monday to Sunday and is stamped with its Monday (the dashboard’s note: “the date corresponds to the first day of the epi-week (from Monday to Sunday)”), but the weeks are numbered as on the MMWR (US CDC) calendar shifted by one day: week 1 begins on the Monday after the Sunday that starts MMWR week 1, the Sunday-to-Saturday week that contains 4 January. This coincides with ISO-8601 weeks except in years whose 4 January falls on a Sunday: WHO has a genuine week 53 of 2025, starting Monday 29 December 2025 (ISO 2025 has only 52 weeks), and WHO week 1 of 2026 starts on 5 January 2026. We therefore date every weekly row from WHO’s own calendar (Monday to Sunday), keep a real week 53 as its own week rather than merging it into a neighbour, and key all downstream processing on the week’s start date rather than on the (year, week) label. A missing case or death count stays missing; no row is dropped because one of its two fields is missing.</p>
+<p>As back-history before the WHO dashboard era, we use the country-level weekly series of the Johns Hopkins public cholera surveillance dataset (<a href="https://doi.org/10.12688/gatesopenres.16378.1">Zheng et al. 2026</a>), read from its archive on <a href="https://doi.org/10.17605/OSF.IO/2NCF7">OSF</a> by <code>process_JHU_weekly_data()</code>: weekly counts from the week of 3 May 2010 to the week of 18 September 2023 for 31 of the 40 countries. Cases are the suspected count when present, otherwise the confirmed count. The archive fills the weeks without a report inside a country’s reporting span with zero cases (rows flagged <code>phantom</code>); these weeks are unobserved, not zeros, and we drop them. A missing death count is kept as missing (<code>NA</code>), not recorded as zero: about three in five of the weeks we keep carry no death count, and treating them as observed zeros would bias the deaths likelihood and any case fatality estimate. Rows with neither a case nor a death count are dropped.</p>
+<p>We also use one supplementary line list (<code>process_SUPP_weekly_data()</code>): the cases of the cholera outbreak of November 2021 in Nakivale refugee settlement, Uganda, published with <a href="https://doi.org/10.1371/journal.pgph.0004201">Aceng et al. 2025</a> and counted by week (Monday to Sunday) of symptom onset. The outbreak had no deaths. Part of this line list is misdated in processing (see <a href="model-versions.html#known-limitations">Known limitations</a>).</p>
+<div id="surveillance-reconciliation" class="section level3" number="2.3.1">
 <h3>
-<span class="header-section-number">2.5.1</span> Storms and Floods<a class="anchor" aria-label="anchor" href="#storms-and-floods"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.3.1</span> Surveillance reconciliation<a class="anchor" aria-label="anchor" href="#surveillance-reconciliation"><i class="fas fa-link"></i></a>
 </h3>
-<p>Data on extreme weather events, specifically storms and floods, are obtained from:</p>
+<p>We assemble the weekly series that the model is calibrated to (<code>reported_cases</code> and <code>reported_deaths</code> in the model configuration) with <code>process_cholera_surveillance_data()</code>, from four sources: the WHO dashboard, the Johns Hopkins series and the supplementary line list described above, and the counts that the <a href="https://github.com/InstituteforDiseaseModeling/ai-cholera-data-mining">ai-cholera-data-mining</a> pipeline (AI) extracts from situation reports and other documents (<code>process_AI_cholera_data()</code>). The sources overlap, report late or in batches, and sometimes repeat one another, so we reconcile each country-week before the weekly totals are spread over the days of their week. Every week that a rule below changes is listed, with its values before and after and the evidence, in the adjustment log <code>cholera_surveillance_weekly_adjustments.csv</code>, written beside the combined weekly file.</p>
+<p><strong>AI-extracted weeks.</strong> The AI pipeline labels each week by how its count was obtained, and we keep four kinds: weekly counts read directly from a report (<em>observed</em>); weeks that a report documents as free of cholera (<em>documented zeros</em>); zero weeks inferred from a country’s absence from a multi-country summary that lists the countries reporting cases, such as the situation reports of Africa CDC, ECDC and WHO (<em>inferred zeros</em>); and multi-week or annual totals spread over weeks with a seasonal template (<code>fourier_*</code>). Weeks that are zero only because no report mentions them are not used. Each kept week carries the pipeline’s confidence weight, from 0.09 to 1 (0.2 to 0.6 for an inferred zero).</p>
+<p><strong>Trust tiers.</strong> Each weekly row is ranked by how its count was obtained: <em>observed</em> (a direct WHO, JHU or supplementary count, or an AI observed count or documented zero), <em>reconstructed</em> (a WHO multi-week report spread over the weeks it covers, whose total is reported but whose timing within the window is not), or <em>imputed</em> (an AI seasonal spread, an inferred zero, or any other modelled value). Where several sources report the same country-week, one whole row supplies it: a row with a count beats an empty one, observed beats reconstructed beats imputed whatever the source, a row with a case count beats a deaths-only row, and the source priority WHO &gt; JHU &gt; AI &gt; supplementary decides the rest. When the selected row has no death count, it takes the deaths of the highest-priority other observed row that reports the same case count that week (the same report), and the week keeps the lower of the two rows’ confidence weights; <code>source_deaths</code> names the source of each death count. Each week carries a confidence weight, which the likelihood applies to that week’s score: 1 for a direct WHO, JHU or supplementary count, the AI pipeline’s weight for an AI row, and the weight of its window for a spread WHO report (below). Its tier reaches the model configuration as <code>reported_tier</code> (1 observed, 2 reconstructed, 3 imputed), so that the dispersions of the likelihood are estimated from observed weeks wherever a location has enough of them (see the <a href="model-calibration-1.html#negative-binomial-density">Negative Binomial density</a> on the Model Calibration page for the cases and the <a href="model-description.html#case-fatality-rate">Case fatality rate</a> on the Model Description page for the deaths).</p>
+<p><strong>WHO multi-week reports.</strong> The dashboard enters a zero both for a week with no cases and for a week with no report, and books a late or batched report in the week it arrives, so a backlog appears as a one-week spike that no transmission model can reproduce. We read a report as covering several weeks (<code>process_WHO_weekly_data()</code>) when it has at least 20 cases, follows a silent week (a reported zero or no report) of the same epidemiological year, and is followed by a fall that an epidemic curve cannot produce: it is at least twice each of the next four reported weeks, or the next two reported weeks are both zero. A report that passes only the first of these two tests may cover at most four reported zeros, unless at least two of the next four reported weeks are zero (batch reporting), so that an explosive outbreak onset after a long silence is not spread. The report is then spread evenly over the silent weeks back to the previous non-zero report, never before week 1 of its epidemiological year, in whole counts that leave every country-year total unchanged; weeks with no report at all are included only when the outbreak was over by the time it was reported (the next four reported weeks all zero). The spread weeks are reconstructed, with a confidence weight that falls with the length of the window (0.9 up to four weeks, 0.8 up to 13, 0.7 up to 26, otherwise 0.5), and the as-published counts are kept beside them.</p>
+<p><strong>Curated windows.</strong> Where a documented source dates the outbreak that a report covers, a curated table (<code>inst/extdata/surveillance_curation.csv</code> in MOSAIC-pkg, which gives the evidence and reference for every row) replaces the rule for that report. Namibia 2025 is spread from the week of its first case (Sunday 2 March, week 9); Côte d’Ivoire’s first report of 2025 (week 23: 45 cases) is spread from the start of the outbreak on 25 May, so that the AI weekly counts of weeks 21 and 22 are absorbed into it rather than counted a second time; reports from Côte d’Ivoire 2025 (week 33) and Nigeria 2023 (week 52) that the rule would leave in place are spread over the weeks they cover; and South Africa 2023, whose first dashboard row (week 35: 1,390 cases, 47 deaths) carries the whole outbreak, is spread over 1 February to 31 July, the outbreak period in the Department of Health’s <a href="https://www.health.gov.za/wp-content/uploads/2023/07/Health-Department-provides-update-on-cholera-outbreak-in-SA-05-July-2023.pdf">statement of 5 July 2023</a> and the date of the count in WHO AFRO’s <a href="https://www.afro.who.int/countries/south-africa/news/cholera-outbreak-response-and-after-action-review">after-action review</a>. Where documented dates also time the outbreak, the window is <em>shaped</em> rather than spread evenly: cumulative-count anchors (<code>inst/extdata/surveillance_curation_shapes.csv</code>) give a case curve and, optionally, a deaths curve (otherwise deaths follow the cases); each week receives the report’s cases and deaths in proportion to the curve’s increment over its Monday-to-Sunday span; and the curve’s total must lie between half the report and 2% above it. South Africa 2023 follows WHO’s epidemic curve of the outbreak (<a href="https://www.who.int/publications/m/item/multi-country-outbreak-of-cholera--external-situation-report--5---4-august-2023">Multi-country outbreak of cholera, external situation report #5</a>, Figure 5) with its symptom onset dates moved two days later to report dates, the lag at which the onset curve best matches the notification-date curve of <a href="https://www.who.int/publications/m/item/multi-country-outbreak-of-cholera--external-situation-report--4---6-july-2023">situation report #4</a>, so that the window is dated like the rest of the WHO weekly rows, which the model fits with a single reporting delay; the imported case of 14 July is placed by the same rule. A few sporadic cases from February to April precede the Hammanskraal surge, which peaks at 432 cases in the week of 22-28 May. Its deaths follow the national death counts reported by date, from the first death, announced on 23 February, to 47 deaths by 4 July. The totals are unchanged. Shaped weeks are labelled <code>who_catchup_curated_shaped</code> (reconstructed, confidence 0.9). Unlike the even spread, the shaped window gives the outbreak a peak that the epidemic-peak detector (below) finds.</p>
+<p><strong>Cross-source double counting.</strong> Inside a WHO multi-week window the WHO report accounts for every week. A non-WHO row that repeats the dashboard’s value is a copy of it and is dropped; a source that reports a positive count in every week of the window shapes the WHO total in proportion to its counts (confidence 0.9; a curated shaped window keeps its curve); and every other non-WHO row in the window is then dropped, so a window never mixes the WHO total with another source’s partial weeks. AI-extracted weeks that are aggregates mislabelled as a single week are dropped as well: an observed week of at least 20 cases, in a week that no direct source reports, that is at least five times every direct-source count within four weeks of it (Nigeria 2023 week 21: 1,851 cases, a year-to-date total), or that lies within 15% of a running or annual total of the WHO weekly counts of its year, with a WHO week reporting cases within four weeks of it (Congo 2023 week 29: 63 cases, against the 69 cases of the year). An AI inferred zero within 28 days of another row of the same country that reports cases is also dropped, because the absence it infers is contradicted nearby.</p>
+<p><strong>Imputed weeks fill gaps only.</strong> An imputed series spreads a total over every week of its span, and observed weeks that later replace part of that span are not netted out, so the imputed weeks that survive can repeat cases that observed weeks already report. In every country-year with a WHO account of the year, the imputed weeks may only fill the gap between that account and the observed and reconstructed cases: together they keep at most the difference, cases and deaths rescaled together; they are emptied when less than one case is left in all, and a week rescaled below half a case is emptied. The account is the annual total described under <a href="data.html#historical-incidence-and-deaths">Historical incidence and deaths</a> or, for a country-year without one, the year-to-date total of the WHO weekly rows. A year-to-date total, like the provisional total of the current year, accounts only for the weeks up to WHO’s last report of the year and for any imputed run that touches a WHO-reported week; an imputed run that starts after WHO’s last report is left alone. Inferred zeros are never rescaled or emptied. Documented absences of cholera, listed in the same curation table, empty the imputed weeks they contain (South Sudan from May 2023 to September 2024, Angola in 2023), and so do the curated restatements, imputed weeks that place the difference between two cumulative totals in the last week of a year as new cases (Benin 2023, Côte d’Ivoire 2025). A contested imputed year is kept but listed in the adjustment log (Burkina Faso 2025).</p>
+<p><strong>From weeks to days.</strong> Each reconciled weekly total is then spread over the seven days of its week in whole counts, with any remainder centred in the week (<code>downscale_weekly_values()</code>), and every day carries its week’s source and confidence weight. A week without a count stays missing on all seven days.</p>
+<p><strong>Downstream consumers.</strong> Epidemic peaks (<code>est_epidemic_peaks()</code>) are detected on observed weeks only: imputed weeks are treated as missing, while a spread WHO report counts as observed because its total is reported. A detected peak whose window is at least half imputed is dropped, and documented outbreaks that the detector misses are added by hand. The training panel of the environmental suitability model (<code>compile_suitability_data()</code>) leaves a week without a case count missing, and the suitability model leaves such weeks out of its training targets. An optional interpolation of interior gaps of up to two weeks is off by default; the weeks it fills are labelled <code>backfill_interpolated</code> and treated as imputed (tier 3): they carry a confidence weight of at most 0.5 and never set the scaling anchors of the suitability target, and the calibration data leave them missing.</p>
+</div>
+</div>
+<div id="vaccinations" class="section level2" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> Vaccinations<a class="anchor" aria-label="anchor" href="#vaccinations"><i class="fas fa-link"></i></a>
+</h2>
+<p>Accurate data on oral cholera vaccine (OCV) campaigns and vaccination history are vital for understanding the impact of vaccination efforts. We use two records of OCV shipments:</p>
 <ul>
 <li>
-<strong>EM-DAT International Disaster Database</strong>: Maintained by the Centre for Research on the Epidemiology of Disasters (CRED) at UCLouvain, this database (<a href="https://www.emdat.be/">link</a>) provides comprehensive records of disasters from 2000 to the present, including those affecting African countries.</li>
+<strong>GTFCC OCV Dashboard</strong>: Managed by Médecins Sans Frontières (Epicentre), this dashboard (<a href="https://apps.epicentre-msf.org/public/app/gtfcc">link</a>) tracks OCV requests globally. Its event log, read by the ees-cholera-mapping pipeline (<code>cholera_vacc_requests.csv</code>), holds 1,308 events for 331 requests from 38 countries, from 1 July 2013 to 3 November 2026; deliveries to the 40 MOSAIC countries run from 1 July 2014 to 16 October 2026. For each request it records the request and the decision, every delivery (date, doses and vaccine product) and every campaign round (<code>C&lt;campaign&gt;-R&lt;round&gt;</code>, with the doses administered where reported). The letter in the request identifier gives the mechanism: <code>I</code> for a reactive request to the International Coordinating Group on Vaccine Provision (ICG) and <code>G</code> for a preventive request to the GTFCC (four 2014 requests to MOSAIC countries carry an <code>L</code>).</li>
+<li>
+<strong>WHO ICG request table</strong>: The table of ICG requests in the cholera vaccine dashboard on WHO’s ICG page (<a href="https://www.who.int/groups/icg/cholera">link</a>) gives, for each shipment, the request number, the decision date, the doses requested, approved and shipped, and the campaign date. We transcribed it into the package (<code>get_WHO_vaccination_data()</code>) for decisions from 14 January 2016 to 16 December 2024.</li>
+</ul>
+<p>We combine the two records with <code>combine_vaccination_data()</code>. A GTFCC row is one request, with its deliveries summed, and a WHO row is one shipment; a WHO shipment that matches a GTFCC request (by country, date and doses, or by ICG request number) is not counted again. The combined record has 204 rows (108 from the GTFCC log alone, 95 found in both records and one WHO-only shipment), which hold 220.7 million doses shipped to 22 of the 40 countries; the other 18 countries received none. The two kinds of GTFCC event play different roles. <em>Delivery</em> events drive the release of doses: <code>est_vaccination_rate()</code> releases each delivery on its own date into the request’s stock, which is administered at up to 20,000 doses a day, so the doses are given from 1 July 2014 to 7 December 2026. <em>Round</em> events drive the split into first and second doses: a request’s shipped doses are divided across its rounds in proportion to the doses administered in each, and a round with an unreported dose count carries the request’s mean reported round (see <a href="model-description.html#estimating-vaccination-rates">Estimating vaccination rates</a> on the Model Description page). Doses without round information count as first doses, and so does the WHO-only shipment, which carries no rounds. Of the 220.7 million doses, 181.3 million are first doses and 39.4 million second doses. Three caveats apply:</p>
+<ul>
+<li>The processed files label every GTFCC row <code>context = "Outbreak response"</code>, because the log has no such field, so the label does not separate preventive requests from reactive ones; only the identifier does. In 2018–2022, 17 preventive requests carry 36.1 million of the 84.0 million doses released to the 40 countries.</li>
+<li>The one WHO-only shipment (Malawi, 500,600 doses, April 2018, ICG request 20182) may repeat one of the two 500,600-dose deliveries of the GTFCC preventive request 2017-G03 to Malawi in March and May 2018, which the request-level match cannot pair.</li>
+<li>Two deliveries of exactly 664,400 doses to Malawi under the same programme, on 28 February 2020 (request 2017-G03-D01, completing its approval of 3.2 million doses) and on 6 November 2020 (request 2017-G03-D02, under its own approval of 676,000 doses), look like one shipment listed twice but belong to different approvals, and both are kept.</li>
 </ul>
 </div>
-<div id="drought" class="section level3" number="2.5.2">
+<div id="human-mobility-data" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> Human mobility data<a class="anchor" aria-label="anchor" href="#human-mobility-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>Human mobility carries cholera between countries. We estimate the connectivity among the 40 countries, the departure probability <span class="math inline">\(\tau_i\)</span> and the diffusion probabilities <span class="math inline">\(\pi_{ij}\)</span> of the departure-diffusion model (see the <a href="model-description.html#model-description">Model description</a>), from air traffic and from an overland origin-destination matrix fused from four bilateral sources:</p>
+<ul>
+<li>
+<strong>Air traffic.</strong> <a href="https://www.oag.com/passenger-booking-data">OAG</a> passenger booking data give the estimated number of air passengers between each pair of countries in each month of 2017 (<code>process_OAG_data()</code>), which we average to passengers per day.</li>
+<li>
+<strong>Migrant stock.</strong> The <a href="https://www.un.org/development/desa/pd/content/international-migrant-stock">UN DESA International Migrant Stock 2024</a> gives the number of people living in each country by country of origin at mid-2024.</li>
+<li>
+<strong>Migration flows.</strong> <a href="https://doi.org/10.1038/s41597-022-01271-z">Abel &amp; Cohen 2022</a> estimate five-year bilateral migration flows by sex; we use their pseudo-Bayesian demographic-accounting estimates for 2015–2020, with the two sexes summed.</li>
+<li>
+<strong>Social connectedness.</strong> Meta’s country-level Social Connectedness Index, published on the <a href="https://data.humdata.org/dataset/social-connectedness-index">Humanitarian Data Exchange</a>, measures the relative probability of a friendship link between users in two countries (<a href="https://doi.org/10.1257/jep.32.3.259">Bailey et al. 2018</a>). The index divides out the size of the destination, so we multiply it by the destination’s population.</li>
+<li>
+<strong>Contiguity.</strong> Two countries are neighbours when their boundary polygons lie within 10 km of each other.</li>
+</ul>
+<p><code>download_mobility_od_sources()</code> keeps the three downloaded sources as dated snapshots. <code>process_mobility_od_data()</code> normalises each of the four overland sources so that every origin’s row sums to one and averages them with weights 0.30 (migrant stock), 0.20 (migration flows), 0.35 (social connectedness) and 0.15 (contiguity); the migrant stock and the flows share half of the weight because the flow estimates are derived from successive stock tables. The fused matrix says where travellers from each origin go, but not how many travel. The number comes from the overland departure probability <span class="math inline">\(\tau_i\)</span> (<code>est_overland_tau_prior()</code>): weekly outbound departure probabilities compiled from border-throughput counts, <a href="https://dtm.iom.int/">IOM Displacement Tracking Matrix</a> flow monitoring and national travel statistics for 26 of the 40 countries, and their median for the other 14, divided by 7 and scaled by the share of each country’s emigrants who live in one of the 40 countries (from the migrant stock). <code>rake_mobility_od_to_tau()</code> scales each origin’s row of the fused matrix to its daily overland departures, <span class="math inline">\(\tau_i N_i\)</span>, with <span class="math inline">\(N_i\)</span> the 2017 population. The sum of this overland matrix and the daily air passengers is the matrix to which we fit the gravity model of <span class="math inline">\(\pi_{ij}\)</span> (<code>est_mobility(od_source = "blend")</code>), with great-circle distances between country centroids. A matrix of overland travel times computed from the Malaria Atlas Project’s motorized friction surface (<a href="https://doi.org/10.1038/s41591-020-1059-1">Weiss et al. 2020</a>; <code>get_travel_time_matrix()</code>) can replace the great-circle distances, but the default configuration does not use it.</p>
+</div>
+<div id="climate-data" class="section level2" number="2.6">
+<h2>
+<span class="header-section-number">2.6</span> Climate data<a class="anchor" aria-label="anchor" href="#climate-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>Climate conditions, including temperature, precipitation, soil moisture, and extreme weather events, play a critical role in cholera dynamics. We assemble climate inputs from two upstream pipelines that we maintain alongside MOSAIC (both private repositories):</p>
+<ul>
+<li>
+<strong>open-meteo-pipeline</strong>: pulls daily variables for 30 uniformly distributed points within each MOSAIC country from the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a>, which serves the ERA5 reanalysis (<a href="https://doi.org/10.1002/qj.3803">Hersbach et al. 2020</a>), and from the <a href="https://open-meteo.com/en/docs/climate-api">Open-Meteo Climate Change API</a>, which serves the <a href="https://www.wdc-climate.de/ui/cmip6?input=CMIP6.HighResMIP.MRI.MRI-AGCM3-2-S.highresSST-present">MRI-AGCM3-2-S</a> climate model. MOSAIC reads them with <code>process_open_meteo_data()</code>, which uses ERA5 up to its last day (25 November 2026 in MOSAIC 2.0.0) and the climate model after it, averages the points to a country series, and aggregates the days to weeks (sums for precipitation and evapotranspiration, means otherwise). The 17 variables are 2 m air temperature, dew point and relative humidity (each as a daily mean, minimum and maximum), 10 m wind speed (mean and maximum), mean sea level pressure, cloud cover, shortwave radiation, precipitation, soil moisture at 0–7 cm (stored as <code>soil_moisture_0_to_10cm_mean</code>), and FAO reference evapotranspiration.</li>
+<li>
+<strong>enso-data</strong>: compiles monthly series of the Niño3, Niño3.4 and Niño4 indices of the El Niño Southern Oscillation (ENSO) and the Dipole Mode Index (DMI) of the Indian Ocean Dipole. Observations come from the National Oceanic and Atmospheric Administration’s Physical Sciences Laboratory (<a href="https://psl.noaa.gov/enso/">NOAA PSL</a>) and, for the months NOAA has not yet published, from the Australian Bureau of Meteorology (<a href="https://www.bom.gov.au/climate/ocean/outlooks/">BOM</a>); forecasts come from the ensemble mean of NOAA’s North American Multi-Model Ensemble (<a href="https://www.cpc.ncep.noaa.gov/products/NMME/">NMME</a>), averaged over the area of each index. All values are adjusted to NOAA’s 1991–2020 baseline. MOSAIC reads them with <code>process_enso_data()</code>. In MOSAIC 2.0.0 the Niño indices are NOAA’s to October 2026 and BOM’s for November, the DMI is NOAA’s to May 2026 and BOM’s from June to November, and the NMME forecast issued on 8 November 2026 covers December 2026 to July 2027. BOM’s Niño values are relative indices, not on NOAA’s scale, so in the suitability fit of MOSAIC 2.0.0 the November 2026 Niño values come from the NMME ensemble mean instead (see <a href="model-versions.html#known-limitations">Known limitations</a>).</li>
+</ul>
+<p>Together these two pipelines supply the inputs of the 38 covariates of the environmental suitability model for <span class="math inline">\(\psi_{jt}\)</span>: 16 local climate covariates and 12 ENSO covariates (Niño3.4 and Niño4 at lags of up to 36 weeks) directly, and 8 flood covariates through a model fitted to the EM-DAT flood records described below; the other two are seasonal cosines of the week of the year (see <a href="model-description.html#modeling-environmental-suitability">Modeling environmental suitability</a> on the Model Description page). Niño3 and the DMI enter only through the flood model.</p>
+<div id="floods-storms-and-drought" class="section level3" number="2.6.1">
 <h3>
-<span class="header-section-number">2.5.2</span> Drought<a class="anchor" aria-label="anchor" href="#drought"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.6.1</span> Floods, storms and drought<a class="anchor" aria-label="anchor" href="#floods-storms-and-drought"><i class="fas fa-link"></i></a>
 </h3>
-<p>EM-DAT drought records are too long-lasting to serve as a weekly signal, so we derive a weekly drought label from each country’s approximate standardised precipitation-evapotranspiration index: a country-week is drought-active when the 12-week rolling mean of the index is at or below <span class="math inline">\(-0.8\)</span>. A binomial GAM (<code>impute_drought_probability()</code>) maps ENSO (Niño3.4) and Indian Ocean Dipole indices at lags of 8, 16 and 24 weeks, together with <em>antecedent</em> temperature and precipitation anomalies and accumulated precipitation, onto this label and predicts a drought probability for every country-week, historical and forecast. To avoid leakage, the concurrent index that defines the label is never a predictor, and every local-climate predictor is lagged by the 12-week label window so that it describes conditions strictly before that window. The GAM is fitted only on rows up to the observed-climate horizon – the earlier of the last observed ENSO/IOD value and each country’s last ERA5 reanalysis date – so forecast-period climate never enters the fit; rows after the horizon are predicted, not fitted.</p>
+<p>Data on extreme weather events come from the EM-DAT International Disaster Database (<a href="https://www.emdat.be/">link</a>), maintained by the Centre for Research on the Epidemiology of Disasters (CRED) at UCLouvain, which records disasters worldwide. We export it by hand from the public portal; MOSAIC 2.0.0 uses the export of 30 November 2026, in which the 40 countries have 907 flood events since 2000, the latest ending on 10 October 2026. <code>impute_flood_probability()</code> fits a binomial generalised additive model (GAM) to the weekly indicator of an active EM-DAT flood in each country, with precipitation, soil moisture, humidity, wind, the ENSO indices and the DMI (at lags of up to 24 weeks) as predictors and a random effect for each country, and predicts a flood probability for every country-week, past and forecast; the 8 flood covariates of the suitability model are built from it. The suitability panel also carries weekly probabilities of a tropical cyclone (from EM-DAT’s storm records) and of drought (from a sustained deficit of each country’s approximate standardised precipitation-evapotranspiration index), from models of the same kind, but the suitability model of MOSAIC 2.0.0 does not use them.</p>
 </div>
-<div id="displacement" class="section level3" number="2.5.3">
+<div id="displacement" class="section level3" number="2.6.2">
 <h3>
-<span class="header-section-number">2.5.3</span> Displacement<a class="anchor" aria-label="anchor" href="#displacement"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.6.2</span> Displacement<a class="anchor" aria-label="anchor" href="#displacement"><i class="fas fa-link"></i></a>
 </h3>
-<p>Internal displacement events are taken from the Internal Displacement Monitoring Centre’s Internal Displacement Updates (<a href="https://www.internal-displacement.org/">IDMC</a>), downloaded as dated snapshots of the per-country mirrors on the <a href="https://data.humdata.org/">Humanitarian Data Exchange</a> (38 of the 40 MOSAIC countries have a dataset) and expanded into weekly country panels of conflict- and disaster-driven displacement. Only records with the role <em>Recommended figure</em> are used: IDMC publishes each displacement once as a recommended figure, and the additional triangulation rows describe the same displacement, so summing both would double-count it (IDMC’s own totals use recommended figures only).</p>
+<p>Internal displacement events are taken from the Internal Displacement Monitoring Centre’s Internal Displacement Updates (<a href="https://www.internal-displacement.org/">IDMC</a>), downloaded as dated snapshots of the per-country mirrors on the <a href="https://data.humdata.org/">Humanitarian Data Exchange</a> (snapshot of 3 December 2026; 38 of the 40 MOSAIC countries have a dataset) and expanded into weekly country panels of conflict- and disaster-driven displacement. Only records with the role <em>Recommended figure</em> are used: IDMC publishes each displacement once as a recommended figure, and the additional triangulation rows describe the same displacement, so summing both would double-count it (IDMC’s own totals use recommended figures only). The model of MOSAIC 2.0.0 does not use the displacement panels.</p>
 </div>
 </div>
-<div id="wash-water-sanitation-and-hygiene" class="section level2" number="2.6">
+<div id="wash-water-sanitation-and-hygiene" class="section level2" number="2.7">
 <h2>
-<span class="header-section-number">2.6</span> WASH (Water, Sanitation, and Hygiene)<a class="anchor" aria-label="anchor" href="#wash-water-sanitation-and-hygiene"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.7</span> WASH (Water, Sanitation, and Hygiene)<a class="anchor" aria-label="anchor" href="#wash-water-sanitation-and-hygiene"><i class="fas fa-link"></i></a>
 </h2>
-<p>Data on water, sanitation, and hygiene (WASH) are critical for understanding the environmental and infrastructural factors that influence cholera transmission. These data are sourced from:</p>
-<ul>
-<li>
-<strong>WHO UNICEF Joint Monitoring Program (JMP) Database</strong>: This resource (<a href="https://washdata.org/data/household">link</a>) offers detailed information on household-level access to clean water and sanitation, which is integral to cholera prevention efforts.</li>
-</ul>
+<p>Data on water, sanitation, and hygiene (WASH) are critical for understanding the environmental and infrastructural factors that influence cholera transmission. We use the country-level coverage of eight water and sanitation measures reported by <a href="https://doi.org/10.1021/acs.est.3c01317">Sikder et al. 2023</a> for sub-Saharan Africa over 2010–2016, which come from the geospatial estimates of the <a href="https://doi.org/10.1016/S2214-109X(20)30278-3">Local Burden of Disease WaSH Collaborators 2020</a>: piped water, other improved water, unimproved water and surface water; septic or sewer sanitation, other improved sanitation, unimproved sanitation and open defecation. The values are transcribed into the package (<code>get_WASH_data()</code>). They cover 38 of the 40 MOSAIC countries; for Botswana and Eritrea, <code>est_WASH_coverage()</code> imputes the weighted WASH index from the three most similar countries in the <a href="https://objectivelists.com/country-similarity-index/">Objective Lists Country Similarity Index</a>. The index gives the WASH-mediated contact <span class="math inline">\(\theta_j\)</span> (see the <a href="model-description.html#model-description">Model description</a>).</p>
 </div>
-<div id="demographics" class="section level2" number="2.7">
+<div id="demographics" class="section level2" number="2.8">
 <h2>
-<span class="header-section-number">2.7</span> Demographics<a class="anchor" aria-label="anchor" href="#demographics"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.8</span> Demographics<a class="anchor" aria-label="anchor" href="#demographics"><i class="fas fa-link"></i></a>
 </h2>
-<p>Demographic data, including population size, birth rates, and death rates, are foundational for accurate disease modeling. These data are sourced from:</p>
-<ul>
-<li>
-<strong>UN World Population Prospects 2024</strong>: This database (<a href="https://population.un.org/wpp/Download/">link</a>) provides probabilistic projections of key demographic metrics, essential for estimating population-level impacts of cholera.</li>
-</ul>
+<p>Population sizes and crude birth and death rates for each country come from the Medium variant of the <a href="https://population.un.org/wpp/">UN World Population Prospects 2024</a> (<code>download_UN_WPP_data()</code>, <code>process_UN_demographics_data()</code>): annual estimates to 2023 and projections thereafter. They give the population of each location on the first day of the simulation and its daily birth and death rates <span class="math inline">\(b_{jt}\)</span> and <span class="math inline">\(d_{jt}\)</span> (see the <a href="model-description.html#model-description">Model description</a>).</p>
 </div>
-<div id="provenance-of-raw-data-snapshots" class="section level2" number="2.8">
+<div id="provenance-of-raw-data-snapshots" class="section level2" number="2.9">
 <h2>
-<span class="header-section-number">2.8</span> Provenance of raw data snapshots<a class="anchor" aria-label="anchor" href="#provenance-of-raw-data-snapshots"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.9</span> Provenance of raw data snapshots<a class="anchor" aria-label="anchor" href="#provenance-of-raw-data-snapshots"><i class="fas fa-link"></i></a>
 </h2>
-<p>Raw inputs that MOSAIC downloads automatically (EM-DAT, IDMC, World Bank, UN World Population Prospects, the mobility origin-destination sources, the travel-time friction raster, the WHO annual cholera record and the WHO ICG vaccination table) are written to the raw data directory as dated snapshots that are never overwritten. Each download goes to a temporary file, is validated, and is then moved into place, so an interrupted fetch cannot become the newest and therefore canonical file (the IDMC and mobility readers also skip an incomplete newer snapshot). Every new snapshot appends a row to a provenance ledger (<code>PROVENANCE.md</code>) in its source directory, recording when, from where and by which function it was obtained. All other raw files are hand-curated and read-only.</p>
+<p>Raw inputs are kept in a local raw data directory that is not published; the processed files derived from them are in the public <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-data">MOSAIC-data</a> repository. Raw inputs that package functions download or write (IDMC, World Bank, UN World Population Prospects, the mobility origin-destination sources, the travel-time friction raster, the WHO annual cholera record and the WHO ICG vaccination table), and the EM-DAT exports, are kept as dated snapshots that are never overwritten. Each download goes to a temporary file, is validated, and is then moved into place, so an interrupted fetch cannot become the newest and therefore canonical file. Every new snapshot appends a row to a provenance ledger (<code>PROVENANCE.md</code>) in its source directory, recording when, from where and by which function, or by whom, it was obtained. All other raw files are hand-curated and read-only.</p>
 
 </div>
 </div>
@@ -205,20 +341,22 @@
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#data"><span class="header-section-number">2</span> Data</a></li>
-<li><a class="nav-link" href="#historical-incidence-and-deaths"><span class="header-section-number">2.1</span> Historical Incidence and Deaths</a></li>
-<li><a class="nav-link" href="#recent-incidence-and-deaths"><span class="header-section-number">2.2</span> Recent Incidence and Deaths</a></li>
-<li><a class="nav-link" href="#vaccinations"><span class="header-section-number">2.3</span> Vaccinations</a></li>
-<li><a class="nav-link" href="#human-mobility-data"><span class="header-section-number">2.4</span> Human Mobility Data</a></li>
+<li><a class="nav-link" href="#data-vintage"><span class="header-section-number">2.1</span> Data vintage</a></li>
+<li><a class="nav-link" href="#historical-incidence-and-deaths"><span class="header-section-number">2.2</span> Historical incidence and deaths</a></li>
 <li>
-<a class="nav-link" href="#climate-data"><span class="header-section-number">2.5</span> Climate Data</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#storms-and-floods"><span class="header-section-number">2.5.1</span> Storms and Floods</a></li>
-<li><a class="nav-link" href="#drought"><span class="header-section-number">2.5.2</span> Drought</a></li>
-<li><a class="nav-link" href="#displacement"><span class="header-section-number">2.5.3</span> Displacement</a></li>
+<a class="nav-link" href="#recent-incidence-and-deaths"><span class="header-section-number">2.3</span> Recent incidence and deaths</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#surveillance-reconciliation"><span class="header-section-number">2.3.1</span> Surveillance reconciliation</a></li></ul>
+</li>
+<li><a class="nav-link" href="#vaccinations"><span class="header-section-number">2.4</span> Vaccinations</a></li>
+<li><a class="nav-link" href="#human-mobility-data"><span class="header-section-number">2.5</span> Human mobility data</a></li>
+<li>
+<a class="nav-link" href="#climate-data"><span class="header-section-number">2.6</span> Climate data</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#floods-storms-and-drought"><span class="header-section-number">2.6.1</span> Floods, storms and drought</a></li>
+<li><a class="nav-link" href="#displacement"><span class="header-section-number">2.6.2</span> Displacement</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#wash-water-sanitation-and-hygiene"><span class="header-section-number">2.6</span> WASH (Water, Sanitation, and Hygiene)</a></li>
-<li><a class="nav-link" href="#demographics"><span class="header-section-number">2.7</span> Demographics</a></li>
-<li><a class="nav-link" href="#provenance-of-raw-data-snapshots"><span class="header-section-number">2.8</span> Provenance of raw data snapshots</a></li>
+<li><a class="nav-link" href="#wash-water-sanitation-and-hygiene"><span class="header-section-number">2.7</span> WASH (Water, Sanitation, and Hygiene)</a></li>
+<li><a class="nav-link" href="#demographics"><span class="header-section-number">2.8</span> Demographics</a></li>
+<li><a class="nav-link" href="#provenance-of-raw-data-snapshots"><span class="header-section-number">2.9</span> Provenance of raw data snapshots</a></li>
 </ul>
 
       <div class="book-extra">

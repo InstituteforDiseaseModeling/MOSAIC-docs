@@ -1,36 +1,25 @@
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DKRGVPD7GE');
-</script>
-
-# Rationale
+# Rationale {#rationale}
 
 ## Background
 
-The bacterium *Vibrio cholerae* was introduced to the African continent from Asia in 1967 and has since become endemic in many countries in Sub-Saharan Africa (SSA). While sporadic outbreaks have occurred each year over the past six decades, a significant surge in transmission has been observed since 2021, which is consistent with a global increase in cases and deaths during this time. This increase is likely driven by a combination of factors such as climate change, disruptions to municipal services due to conflict, population displacement, and past shortages of the Oral Cholera Vaccine (OCV). Therefore, a spatial model of endemic cholera that accounts for the many drivers of transmission and provides insights into the most impactful interventions will be a valuable tool to support cholera control.
+The seventh cholera pandemic reached Africa in 1970, and genomic evidence shows that a single expanded lineage of *Vibrio cholerae* O1 has been introduced to the continent at least 11 times since then, most recently from Asia ([Weill et al. 2017](https://doi.org/10.1126/science.aad5901)). Cholera has since become endemic in many countries in Sub-Saharan Africa (SSA). Outbreaks have occurred every year over the past five decades, and a significant surge in transmission has been observed since 2021, consistent with a global increase in cases and deaths during this time. This increase is likely driven by a combination of factors such as climate, disruptions to municipal services due to conflict, population displacement, and shortages of the Oral Cholera Vaccine (OCV). MOSAIC was built as a spatial model of endemic cholera that accounts for these drivers of transmission and gives insight into the most impactful interventions, to support cholera control.
 
 <iframe src="https://ourworldindata.org/grapher/number-reported-cases-of-cholera?tab=map" loading="lazy" style="width: 100%; height: 500px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
 
 ## OCV Stockpiles
 
-Containing cholera transmission relies primarily on improvements to Water, Sanitation, and Hygiene (WASH) and the use of the OCV. However, implementing WASH improvements takes time, and in conflict-affected areas, poor infrastructure often hinders progress. As a result, OCV remains a critical tool for slowing cholera spread in both outbreak and endemic settings. 
+Containing cholera transmission relies primarily on improvements to Water, Sanitation, and Hygiene (WASH) and the use of the OCV. However, implementing WASH improvements takes time, and in conflict-affected areas, poor infrastructure often hinders progress. As a result, OCV remains a critical tool for slowing cholera spread in both outbreak and endemic settings.
 
-The depletion of OCV stockpiles in 2024 led to a shift toward single-dose reactive OCV strategies. Increased vaccine production by multiple manufacturers is expected to improve OCV availability in 2025 and beyond. A key question now is how best to allocate OCV through preventative campaigns to reduce transmission and support the goal of reducing cholera deaths by 90% by 2030, led by the WHO Global Task Force for Cholera Control (GTFCC). The MOSAIC framework is designed to maximize the impact of regional preventative OCV strategies by assessing country prioritization, OCV dosing schedules, and overall OCV demand.
+The global OCV stockpile has repeatedly fallen short of demand. In October 2022 the International Coordinating Group on Vaccine Provision (ICG) suspended the standard two-dose regimen in outbreak response and moved to single-dose campaigns ([WHO 2022](https://www.who.int/news/item/19-10-2022-shortage-of-cholera-vaccines-leads-to-temporary-suspension-of-two-dose-strategy--as-cases-rise-worldwide)). A key question is therefore how best to allocate a limited supply of OCV, through reactive and preventive campaigns, to reduce transmission and to support the goal of the Global Task Force on Cholera Control (GTFCC) [roadmap](https://www.gtfcc.org/about-gtfcc/roadmap-2030/) of reducing cholera deaths by 90% by 2030. MOSAIC was designed to inform such choices: which countries to prioritize, which dosing schedules to use and how much OCV is needed.
 
-## Impacts of Climate Change
+## Climate and Environmental Drivers
 
-Environmental factors play a crucial role in cholera outbreaks, with extreme weather events creating local conditions that foster *V. cholerae* transmission. Models incorporating climate change can provide valuable insights into future cholera dynamics by accounting for environmentally forced transmission, which enables more accurate forecasts and scenarios that will contribute to achieving the GTFCC goal. The MOSAIC framework leverages Artificial Intelligence (AI) models and global climate model projections to predict climate change’s impact on cholera transmission and generate mid-term forecasts of high-risk areas across SSA.
+Environmental factors play a crucial role in cholera outbreaks, with extreme weather events creating local conditions that foster *V. cholerae* transmission. MOSAIC represents these conditions through an environmental suitability index, estimated by a deep-learning model from local climate, the El Niño Southern Oscillation and flood records (see [Modeling environmental suitability](#modeling-environmental-suitability)). Climate model projections and ENSO forecasts extend the index several months beyond the data, so that the model can forecast where conditions favour transmission. MOSAIC does not include scenarios of long-term climate change.
 
 ## Data and Modeling
 
 A significant challenge in controlling cholera transmission in SSA is the lack of comprehensive data sets and dynamic models designed to support ongoing policy-making. The persistent endemic nature of cholera in SSA presents a complex quantitative challenge, requiring sophisticated models to produce meaningful inferences. Models that incorporate the necessary natural history and disease dynamics, and operate at adequate spatial and temporal scales, are crucial for providing timely and actionable information to address ongoing and future cholera outbreaks.
 
-Although developing data and models at these scales is challenging, our goal with the MOSAIC framework is to create a landscape-scale transmission model for cholera in SSA (first at the country-level and then later at the district-level). Models are being developed with an array of historical and real-time data sources that include incidence and mortality reports, patterns of human movement, WASH, OCV campaigns, and climate variables.
+Our goal with the MOSAIC framework was to create a landscape-scale transmission model for cholera in SSA. Its default configuration covers 40 countries, and the model accepts any set of named locations, including subnational units. It draws on an array of historical and recent data sources that include incidence and mortality reports, patterns of human movement, WASH, OCV campaigns, and climate variables (see [Data](#data)).
 
-Key questions we aim to address include when and where to administer a limited supply of oral cholera vaccine (OCV) and how severe weather events and climate change will impact future outbreaks. Our approach will include 5-month forecasts and long-range OCV scenarios out to 2030. Model outputs will be updated biweekly or monthly based on data availability.
-
+The questions MOSAIC was built to address are when and where to administer a limited supply of OCV, and how environmental conditions such as severe weather shape outbreaks. The final model is calibrated to national surveillance data, and its forecasts are assessed by rolling-origin cross-validation (see [Model forecasting](#model-forecasting)).

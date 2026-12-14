@@ -4,46 +4,30 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>7 Code | MOSAIC: a spatial model of endemic cholera</title>
+<title>6 Code | MOSAIC: a spatial model of endemic cholera</title>
 <meta name="author" content="John R Giles">
-<meta name="description" content="The MOSAIC framework is open source. The implementation lives in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is...">
+<meta name="description" content="The MOSAIC framework is implemented in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is written in R; Python is used...">
 <meta name="generator" content="bookdown 0.46 with bs4_book()">
-<meta property="og:title" content="7 Code | MOSAIC: a spatial model of endemic cholera">
+<meta property="og:title" content="6 Code | MOSAIC: a spatial model of endemic cholera">
 <meta property="og:type" content="book">
-<meta property="og:description" content="The MOSAIC framework is open source. The implementation lives in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is...">
+<meta property="og:url" content="https://docs.idmod.org/MOSAIC-docs/code.html">
+<meta property="og:description" content="The MOSAIC framework is implemented in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is written in R; Python is used...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="7 Code | MOSAIC: a spatial model of endemic cholera">
-<meta name="twitter:description" content="The MOSAIC framework is open source. The implementation lives in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is...">
-<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="twitter:title" content="6 Code | MOSAIC: a spatial model of endemic cholera">
+<meta name="twitter:description" content="The MOSAIC framework is implemented in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is written in R; Python is used...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DKRGVPD7GE');
+    </script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  </style>
-<style type="text/css">
-    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-          margin-bottom: 0em;
-        }
-    .hanging div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -73,10 +57,7 @@
 <li><a class="" href="model-description.html"><span class="header-section-number">3</span> Model description</a></li>
 <li><a class="" href="model-calibration-1.html"><span class="header-section-number">4</span> Model calibration</a></li>
 <li><a class="" href="model-versions.html"><span class="header-section-number">5</span> Model versions</a></li>
-<li><a class="" href="scenarios.html"><span class="header-section-number">6</span> Scenarios</a></li>
-<li><a class="active" href="code.html"><span class="header-section-number">7</span> Code</a></li>
-<li><a class="" href="news.html"><span class="header-section-number">8</span> News</a></li>
-<li><a class="" href="references.html"><span class="header-section-number">9</span> References</a></li>
+<li><a class="active" href="code.html"><span class="header-section-number">6</span> Code</a></li>
 </ul>
 
         <div class="book-extra">
@@ -84,34 +65,37 @@
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="code" class="section level1" number="7">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="code" class="section level1" number="6">
 <h1>
-<span class="header-section-number">7</span> Code<a class="anchor" aria-label="anchor" href="#code"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6</span> Code<a class="anchor" aria-label="anchor" href="#code"><i class="fas fa-link"></i></a>
 </h1>
-<p>The MOSAIC framework is open source. The implementation lives in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is written in R; Python is used only by the environmental-suitability model (Keras/TensorFlow, called through <code>reticulate</code>).</p>
-<div id="source-repositories" class="section level2" number="7.1">
+<p>The MOSAIC framework is implemented in an R package that handles data assembly, parameter sampling, simulation, and Bayesian calibration. The transmission engine is written in R; Python is used only by the environmental-suitability model (Keras/TensorFlow, called through <code>reticulate</code>). The repositories below are public, but the code is not released under an open-source license: its license reads “Copyright 2024 Bill &amp; Melinda Gates Foundation. All rights reserved.”</p>
+<div id="source-repositories" class="section level2" number="6.1">
 <h2>
-<span class="header-section-number">7.1</span> Source repositories<a class="anchor" aria-label="anchor" href="#source-repositories"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.1</span> Source repositories<a class="anchor" aria-label="anchor" href="#source-repositories"><i class="fas fa-link"></i></a>
 </h2>
 <ul>
 <li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg">MOSAIC-pkg</a></strong> — the R package that prepares data, samples from priors, runs the metapopulation transmission engine (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation()</a></code>), computes importance-sampling weights, and produces every figure and table on this site. Function reference and vignettes are published at <a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/">institutefordiseasemodeling.github.io/MOSAIC-pkg</a>.</li>
+<strong><a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg">MOSAIC-pkg</a></strong> — the R package that prepares the data, samples from the priors, runs the metapopulation transmission engine (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation()</a></code>), calibrates it (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_MOSAIC.html">run_MOSAIC()</a></code>) and provides the plotting functions behind most of the figures on this site. The final release is tagged <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/releases/tag/v2.0.0"><code>v2.0.0</code></a>. Its function reference, vignettes and release notes are published at <a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/">institutefordiseasemodeling.github.io/MOSAIC-pkg</a>.</li>
 <li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/laser-cholera">laser-cholera</a></strong> — the Python metapopulation engine, built on the <a href="https://github.com/InstituteforDiseaseModeling/laser">LASER</a> platform, from which the R engine was ported. MOSAIC-pkg no longer calls it (from MOSAIC-pkg v0.69.0); it remains the historical reference implementation.</li>
+<strong><a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-data">MOSAIC-data</a></strong> — the processed inputs used by MOSAIC-pkg. Raw inputs are kept locally and are not published.</li>
 <li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-data">MOSAIC-data</a></strong> — processed inputs used by MOSAIC-pkg. Raw inputs are local-only.</li>
+<strong><a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-docs">MOSAIC-docs</a></strong> — the source of this site. <code>scripts/make_figures.R</code> in this repository rebuilds the site’s figures from the inputs shipped with MOSAIC-pkg 2.0.0, using the package’s plotting functions where they exist.</li>
 <li>
-<strong><a href="https://github.com/InstituteforDiseaseModeling/open-meteo-pipeline">open-meteo-pipeline</a></strong> and <strong><a href="https://github.com/InstituteforDiseaseModeling/enso-data">enso-data</a></strong> — upstream climate-data pipelines feeding MOSAIC (see the <a href="data.html#data">Data</a> chapter).</li>
+<strong><a href="https://github.com/InstituteforDiseaseModeling/laser-cholera">laser-cholera</a></strong> — the Python metapopulation engine, built on the <a href="https://github.com/InstituteforDiseaseModeling/laser">LASER</a> platform, from which the R engine was ported (laser-cholera 0.16.1). MOSAIC-pkg does not call it. The port was validated with the engine’s <code>rng = "replay"</code> mode, which replays the random draws recorded from a laser-cholera run and checks that the R engine requests exactly the same draws.</li>
+<li>
+<strong><a href="https://github.com/InstituteforDiseaseModeling/ai-cholera-data-mining">ai-cholera-data-mining</a></strong> — the pipeline that extracts weekly case and death counts from situation reports and other documents (see <a href="data.html#surveillance-reconciliation">Surveillance reconciliation</a>).</li>
 </ul>
+<p>The climate and ENSO inputs are assembled by two internal pipelines (<code>open-meteo-pipeline</code> and <code>enso-data</code>), and the WHO weekly surveillance series and the GTFCC vaccination log are retrieved by an internal scraper (<code>ees-cholera-mapping</code>); their outputs are part of MOSAIC-data. The Johns Hopkins surveillance series is read from its public archive on OSF (see <a href="data.html#data-vintage">Data vintage</a>). These internal repositories, and those that hold MOSAIC applications such as vaccination scenarios and country analyses, are private.</p>
 </div>
-<div id="installation" class="section level2" number="7.2">
+<div id="installation" class="section level2" number="6.2">
 <h2>
-<span class="header-section-number">7.2</span> Installation<a class="anchor" aria-label="anchor" href="#installation"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.2</span> Installation<a class="anchor" aria-label="anchor" href="#installation"><i class="fas fa-link"></i></a>
 </h2>
-<p>A complete walk-through (R, Python, JAGS, geospatial dependencies) lives in the package’s own <a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Installation.html">Installation vignette</a>. In brief:</p>
+<p>A complete walk-through (R, Python, JAGS, geospatial dependencies) lives in the package’s own <a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Installation.html">Installation vignette</a>. To install the final release:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install MOSAIC-pkg from GitHub</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"InstituteforDiseaseModeling/MOSAIC-pkg"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># Install MOSAIC-pkg 2.0.0 from GitHub</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"InstituteforDiseaseModeling/MOSAIC-pkg@v2.0.0"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Optional: the Python (Keras/TensorFlow) environment used only by the</span></span>
 <span><span class="co"># environmental-suitability model. Simulation and calibration do not need it.</span></span>
@@ -120,50 +104,57 @@
 <span><span class="co"># Verify</span></span>
 <span><span class="fu">MOSAIC</span><span class="fu">::</span><span class="fu"><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/check_dependencies.html">check_dependencies</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="running-the-model" class="section level2" number="7.3">
+<div id="running-the-model" class="section level2" number="6.3">
 <h2>
-<span class="header-section-number">7.3</span> Running the model<a class="anchor" aria-label="anchor" href="#running-the-model"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.3</span> Running the model<a class="anchor" aria-label="anchor" href="#running-the-model"><i class="fas fa-link"></i></a>
 </h2>
-<p>The driver vignettes cover the typical workflows end-to-end:</p>
+<p>The default configuration (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/config_default.html">MOSAIC::config_default</a></code>) and priors (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/priors_default.html">MOSAIC::priors_default</a></code>) ship with the package and are the ones this site describes. The main entry points are:</p>
+<ul>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation()</a></code> — one simulation of the transmission engine for a configuration (see <a href="model-description.html#engine-modes">Engine modes</a> for its <code>rng</code> argument).</li>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/sample_parameters.html">sample_parameters()</a></code> — a configuration with parameters drawn from the priors.</li>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_MOSAIC.html">run_MOSAIC()</a></code> — a calibration: prior sampling, parallel simulation, the coarsened posterior and best-fit ensemble, predictions and the calibration report (see <a href="model-calibration-1.html#model-calibration-1">Model calibration</a>).</li>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_rolling_cv.html">run_rolling_cv()</a></code> and <code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/evaluate_rolling_cv.html">evaluate_rolling_cv()</a></code> — rolling-origin cross-validation of the forecasts (see <a href="model-calibration-1.html#model-forecasting">Model forecasting</a>).</li>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/update_mosaic_data.html">update_mosaic_data()</a></code> — the data refresh that rebuilds the processed inputs (see <a href="data.html#data">Data</a>).</li>
+<li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/est_suitability.html">est_suitability()</a></code> — the environmental-suitability model (see <a href="model-description.html#modeling-environmental-suitability">Modeling environmental suitability</a>).</li>
+</ul>
+<p>The driver vignettes cover the typical workflows end to end:</p>
 <ul>
 <li>
 <strong><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Running-simulations.html">Running simulations</a></strong> — a single stochastic simulation of the metapopulation engine for a chosen configuration.</li>
 <li>
-<strong><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Running-MOSAIC.html">Running MOSAIC</a></strong> — the calibration pipeline: prior sampling, parallel forward simulation, importance-sampling weights, and the medoid and ensemble forecasts.</li>
+<strong><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Running-MOSAIC.html">Running MOSAIC</a></strong> — the calibration pipeline, from prior sampling to the ensemble predictions and the calibration report.</li>
 </ul>
 <p>A minimal simulation call from R looks like this:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/">MOSAIC</a></span><span class="op">)</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation</a></span><span class="op">(</span>config <span class="op">=</span> <span class="fu">MOSAIC</span><span class="fu">::</span><span class="va"><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/config_default.html">config_default</a></span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
-<span><span class="va">reported_cases</span> <span class="op">&lt;-</span> <span class="va">model</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">reported_cases</span></span></code></pre></div>
+<span><span class="va">reported_cases</span> <span class="op">&lt;-</span> <span class="va">model</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">reported_cases</span>   <span class="co"># locations x days</span></span></code></pre></div>
 </div>
-<div id="deployment-at-scale" class="section level2" number="7.4">
+<div id="deployment-at-scale" class="section level2" number="6.4">
 <h2>
-<span class="header-section-number">7.4</span> Deployment at scale<a class="anchor" aria-label="anchor" href="#deployment-at-scale"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.4</span> Deployment at scale<a class="anchor" aria-label="anchor" href="#deployment-at-scale"><i class="fas fa-link"></i></a>
 </h2>
 <p>Calibration runs are parallelised across the cores of one machine with a local PSOCK cluster of R worker processes; the BLAS and OpenMP thread-count environment variables are pinned to 1 in each worker so that the workers do not oversubscribe the cores. The <a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/articles/Deployment.html">Deployment vignette</a> covers setting up a large virtual machine for production runs.</p>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script><script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DKRGVPD7GE');
-</script>
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="scenarios.html"><span class="header-section-number">6</span> Scenarios</a></div>
-<div class="next"><a href="news.html"><span class="header-section-number">8</span> News</a></div>
+<div class="prev"><a href="model-versions.html"><span class="header-section-number">5</span> Model versions</a></div>
+<div class="empty"></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#code"><span class="header-section-number">7</span> Code</a></li>
-<li><a class="nav-link" href="#source-repositories"><span class="header-section-number">7.1</span> Source repositories</a></li>
-<li><a class="nav-link" href="#installation"><span class="header-section-number">7.2</span> Installation</a></li>
-<li><a class="nav-link" href="#running-the-model"><span class="header-section-number">7.3</span> Running the model</a></li>
-<li><a class="nav-link" href="#deployment-at-scale"><span class="header-section-number">7.4</span> Deployment at scale</a></li>
+<li><a class="nav-link" href="#code"><span class="header-section-number">6</span> Code</a></li>
+<li><a class="nav-link" href="#source-repositories"><span class="header-section-number">6.1</span> Source repositories</a></li>
+<li><a class="nav-link" href="#installation"><span class="header-section-number">6.2</span> Installation</a></li>
+<li><a class="nav-link" href="#running-the-model"><span class="header-section-number">6.3</span> Running the model</a></li>
+<li><a class="nav-link" href="#deployment-at-scale"><span class="header-section-number">6.4</span> Deployment at scale</a></li>
 </ul>
 
       <div class="book-extra">
