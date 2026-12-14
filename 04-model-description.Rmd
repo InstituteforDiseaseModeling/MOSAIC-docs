@@ -454,7 +454,7 @@ knitr::include_graphics("figures/zeta_1_prior.png")
 knitr::include_graphics("figures/zeta_ratio_prior.png")
 ```
 
-The table below summarizes key published estimates and assumptions regarding *V. cholerae* and related bacterial shedding rates:
+Table \@ref(tab:shedding-estimates) summarizes key published estimates and assumptions regarding *V. cholerae* and related bacterial shedding rates.
 
 <div id="shedding-table"></div>
 | Value(s)           | Units                                                | Infection     | Description                                                              | Source                       |
@@ -469,6 +469,8 @@ The table below summarizes key published estimates and assumptions regarding *V.
 | $10^{10}$--$10^{12}$ | $\text{cells}~\text{L}^{-1}~\text{stool}$          | Severe        | Concentration in rice water stool from symptomatic individuals           | [Nelson et al. (2009)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3842031/) |
 | $0.01$--$10$       | $\text{cells}~\text{mL}^{-1}~\text{person}^{-1}~\text{day}^{-1}$ | All          | Reported as general estimate across all infections                       | [Fung (2014)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3926264/) |
 | $10$--$100$        | $\text{cells}~\text{mL}^{-1}~\text{person}^{-1}~\text{day}^{-1}$ | All          | Represents shedding rates in two distinct sub-populations                | [Njagarah & Nyabadza (2014)](https://doi.org/10.1016/j.amc.2014.05.036) |
+
+Table: (\#tab:shedding-estimates) Published estimates and assumptions of the shedding rate of V. cholerae and related bacteria.
 
 ### Recovery rates
 
@@ -1092,7 +1094,7 @@ cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1"
      round(cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")], 3)
 
 kableExtra::kbl(cfr_table,
-             caption = "CFR Values and Beta Shape Parameters for AFRO Countries",
+             caption = "Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.",
              col.names = c("Country", "Cases (2014-2025)", "Deaths (2014-2025)", "CFR", "CFR Lower", "CFR Upper", "Beta Shape1", "Beta Shape2")) %>%
      kable_styling(full_width = FALSE,
                    bootstrap_options = c("hover", "condensed"))
