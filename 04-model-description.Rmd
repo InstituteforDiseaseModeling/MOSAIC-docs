@@ -652,7 +652,7 @@ knitr::include_graphics("figures/immune_decay.png")
 
 ## Spatial dynamics
 
-The parameters in the model diagram in Figure \@ref(fig:diagram) that have a $jt$ subscript denote the spatial structure of the model. Each country is modeled as an independent metapopulation that is connected to all others via the spatial force of infection $\Lambda_{jt}$ which moves contagion among metapopulations according to the connectivity provided by parameters $\tau_i$ (the probability departure) and $\pi_{ij}$ (the probability of diffusion to destination $j$). Both parameters belong to the departure-diffusion model below, but they are informed by different data. We fit the diffusion kernel $\pi_{ij}$ to a fused origin-destination matrix for all of the 40 countries included in the MOSAIC framework (Figure \@ref(fig:mobility-data)). The fused matrix is the sum of two daily person-flow matrices: average daily air passenger volume, and an overland matrix built by ensemble-averaging four bilateral sources -- migrant stock, estimated migration flows, social connectedness, and land contiguity -- and then raking each origin's row total to its overland departure estimate. We take the departure probability $\tau_i$ from those overland cross-border travel estimates rather than from the air-only fit, because air traffic captures only a minority of cross-border movement in the region.
+The parameters in the model diagram in Figure \@ref(fig:diagram) that have a $jt$ subscript denote the spatial structure of the model. Each location $j$ is one sub-population (patch) of a metapopulation, and the patches are coupled through the human force of infection $\Lambda_{jt}$ (Equation \@ref(eq:foi-human)), which moves contagion among them according to the connectivity given by $\tau_i$ (the daily probability of departing origin $i$) and $\pi_{ij}$ (the probability that a departure from $i$ travels to destination $j$). In the default configuration the locations are the 40 countries of the MOSAIC framework; the model runs equally on a subset of them or on subnational units (see [Location sets](#location-sets)). Both parameters belong to the departure-diffusion model below, but they are informed by different data. We fit the diffusion kernel $\pi_{ij}$ to a fused origin-destination matrix for the 40 countries (Figure \@ref(fig:mobility-data)), the sum of average daily air passenger volume and an overland matrix built from bilateral migrant stock, migration flows, social connectedness and land contiguity (see [Human mobility data](#human-mobility-data) on the Data page). We take the departure probability $\tau_i$ from overland cross-border travel estimates rather than from air traffic, because air traffic captures only a minority of cross-border movement in the region.
 
 ```{r mobility-data, echo=FALSE, fig.align='center', out.width="100%", fig.cap="The average number of travelers per day among all countries in the fused origin-destination matrix, which combines air passenger volume with overland movement."}
 knitr::include_graphics("figures/mobility_flight_data_config.png")
@@ -692,14 +692,14 @@ The daily probability of travel outside the origin, $\tau_i$, is given a per-cou
 $$
 \tau_i \sim \text{Lognormal}\!\left(\log \tau^{0}_i,\ \text{sd}_{\tau}\right),
 $$
-where $\tau^{0}_i$ is the resulting daily value (the prior median, and the value in the default configuration) and $\text{sd}_{\tau}$ gives a 95% interval spanning a factor of 10 ($\text{sd}_{\tau} = 0.587$) for the 26 countries with direct evidence and a factor of 30 ($\text{sd}_{\tau} = 0.868$) for the 14 countries without it, whose median is the median of the evidenced values. The wide band reflects that every underlying count is a floor (recorded crossings only). An earlier version fitted $\tau_i$ to air passenger volumes with a hierarchical Beta-Binomial model; air traffic captures only a small fraction of cross-border movement in the region, and that fit gave departure probabilities an order of magnitude lower.
+where $\tau^{0}_i$ is the resulting daily value (the prior median, and the value in the default configuration) and $\text{sd}_{\tau}$ gives a 95% interval spanning a factor of 10 ($\text{sd}_{\tau} = 0.587$) for the 26 countries with direct evidence and a factor of 30 ($\text{sd}_{\tau} = 0.868$) for the 14 countries without it, whose median is the median of the evidenced values. The wide band reflects that every underlying count is a floor (recorded crossings only). Across the 40 locations the default $\tau_i$ ranges from $5.0 \times 10^{-5}$ per day (Ethiopia, which has a low recorded crossing rate and only 35% of its emigrants in the other 39 countries) to $7.1 \times 10^{-4}$ per day (the Democratic Republic of the Congo).
 
 
 
 
 
 ### Estimating the diffusion process
-We use a normalized formulation of the power law gravity model to defined the diffusion process, the probability of travelling to destination $j$ given travel outside origin $i$ ($\pi_{ij}$) which is defined as:
+We use a normalized formulation of the power law gravity model to define the diffusion process, the probability of travelling to destination $j$ given travel outside origin $i$ ($\pi_{ij}$) which is defined as:
 
 \begin{equation}
 \pi_{ij} = \frac{
@@ -710,7 +710,7 @@ N_j^{\omega^{\text{mob}}} d_{ij}^{-\gamma^{\text{mob}}}
 (\#eq:gravity)
 \end{equation}
 
-Where, $\omega^{\text{mob}}$ scales the attractive force of each $j$ destination based on its population size $N_j$. The kernel function $d_{ij}^{-\gamma^{\text{mob}}}$ serves as a penalty on the proportion of travel from $i$ to $j$ based on distance. (The superscript distinguishes these gravity-model exponents, code-names `mobility_omega` and `mobility_gamma`, from the vaccine waning rates $\omega_1, \omega_2$ and the recovery rates $\gamma_1, \gamma_2$.) We fit $\omega^{\text{mob}}$ and $\gamma^{\text{mob}}$ to the fused origin-destination matrix described above, which gives $\hat\omega^{\text{mob}} = 0.627$ and $\hat\gamma^{\text{mob}} = 1.900$ (the values in the default configuration). In calibration both are sampled from Gamma priors with rate 2 whose modes equal the fitted values:
+Where, $\omega^{\text{mob}}$ scales the attractive force of each $j$ destination based on its population size $N_j$. The kernel function $d_{ij}^{-\gamma^{\text{mob}}}$ serves as a penalty on the proportion of travel from $i$ to $j$ based on distance. (The superscript distinguishes these gravity-model exponents, code-names `mobility_omega` and `mobility_gamma`, from the vaccine waning rates $\omega_1, \omega_2$ and the recovery rates $\gamma_1, \gamma_2$.) We fit $\omega^{\text{mob}}$ and $\gamma^{\text{mob}}$ to the fused origin-destination matrix (see [Human mobility data](#human-mobility-data) on the Data page), which gives $\hat\omega^{\text{mob}} = 0.627$ and $\hat\gamma^{\text{mob}} = 1.900$ (the values in the default configuration). In calibration both are sampled from Gamma priors with rate 2 whose modes equal the fitted values:
 $$
 \begin{aligned}
 \omega^{\text{mob}} &\sim \text{Gamma}(2.25, 2)\\
@@ -718,7 +718,7 @@ $$
 \end{aligned} 
 $$
 
-We fit $\pi_{ij}$ to the fused origin-destination matrix described above, which adds air traffic data from [OAG](https://www.oag.com/flight-data-sets) to the raked overland matrix, using the `mobility` R package ([Giles 2020](https://covid-19-mobility-data-network.github.io/mobility/)). The departure probability $\tau_i$ is taken from the overland cross-border travel estimates described above. Estimates for mobility model parameters are shown in Figures \@ref(fig:mobility-departure) and \@ref(fig:mobility-diffusion).
+We fit $\pi_{ij}$ to the fused matrix, which adds air traffic data from [OAG](https://www.oag.com/flight-data-sets) to the overland matrix, using the `mobility` R package ([Giles 2020](https://covid-19-mobility-data-network.github.io/mobility/)). The engine does not read $\pi_{ij}$ from the configuration: it computes Equation \@ref(eq:gravity) once at the start of each simulation from the configuration's coordinates (great-circle distances $d_{ij}$ between them), the populations of its locations on the first day and the values of $\omega^{\text{mob}}$ and $\gamma^{\text{mob}}$, with a zero diagonal and each row normalised over the other locations, and holds it fixed for the rest of the simulation. The departure probability $\tau_i$ is taken from the overland cross-border travel estimates of the previous subsection. The mobility parameters of the default configuration are shown in Figures \@ref(fig:mobility-departure) and \@ref(fig:mobility-diffusion).
 
 ```{r mobility-departure, echo=FALSE, fig.align='center', out.width="100%", fig.cap="(A) The daily departure probability $\\tau_i$ of each location in the default configuration, which is the median of its prior, with the 95% prior interval; the red dashed line is the mean across the 40 locations. (B) The expected number of daily departures from each origin, $N_i \\tau_i$, on a square-root axis."}
 knitr::include_graphics("figures/mobility_travel_prob_tau_config.png")
@@ -731,19 +731,19 @@ knitr::include_graphics("figures/mobility_diffusion_pi_config.png")
 
 ### The spatial hazard
 
-Although cholera is endemic in the MOSAIC framework, onward spread across sub-populations can occur whenever infectious individuals travel. We quantify this cross-border seeding risk with a spatial importation hazard adapted from [Bjørnstad & Grenfell (2008)](http://link.springer.com/10.1007/s10651-007-0059-3).
+Onward spread across locations can occur whenever infectious individuals travel. We quantify this cross-border seeding risk with a spatial importation hazard adapted from [Bjørnstad & Grenfell (2008)](http://link.springer.com/10.1007/s10651-007-0059-3).
 
-Let $\mathcal{H}_{jt}\in[0,1]$ denote the daily probability that at least one new infection is introduced into destination location $j$ on day $t$. In our implementation the estimated travel probability and gravity-model weights are folded directly into the prevalence terms, and both local and non-local infectious contributions are included:
+Let $\mathcal{H}_{jt}\in[0,1)$ denote the daily probability that at least one new infection is introduced into destination location $j$ on day $t$. In our implementation the travel probability and gravity-model weights are folded directly into the prevalence terms, and both local and non-local infectious contributions are included:
 \begin{equation}
 \mathcal{H}_{jt} =
 \frac{\displaystyle
-  \beta_{jt}\,S^{*}_{jt}
+  \beta_{jt}^{\text{hum}}\,S^{*}_{jt}
   \left[1-\exp\left(-x_{jt}\,\bar y_{jt}\right)\right]}
-     {\displaystyle 1+\beta_{jt}\,S^{*}_{jt}}
+     {\displaystyle 1+\beta_{jt}^{\text{hum}}\,S^{*}_{jt}}
 (\#eq:spatial-hazard)
 \end{equation}
 
-The locally susceptible pool is
+Here $\beta_{jt}^{\text{hum}}$ is the human-to-human transmission rate that the engine applies on day $t$ in the force of infection (Equation \@ref(eq:foi-human)): the seasonal rate of Equation \@ref(eq:beta1) floored at zero, so that a day on which the seasonal pattern dips below zero has no human-to-human transmission and a zero hazard, and multiplied by the configuration's optional `beta_jt_multiplier` where one is given. The locally susceptible pool is
 \begin{equation}
 S^{*}_{jt}
   = \left(1-\tau_{j}\right) S_{jt},
@@ -759,37 +759,46 @@ The gravity-weighted mean infection prevalence across the metapopulation is
      {\displaystyle \sum_{k} N_{kt}},
 (\#eq:grav-prevalence)
 \end{equation}
-where $I_{1,it}$ and $I_{2,it}$ denote symptomatic and asymptomatic infections in origin $i$.  These are weighted by the mobility matrix $\pi_{ij}$ and the travel probability $\tau_{i}$, and the denominator normalizes by the total metapopulation size $\sum_{k}N_{kt}$.
+where $I_{1,it}$ and $I_{2,it}$ denote symptomatic and asymptomatic infections in origin $i$. These are weighted by the mobility matrix $\pi_{ij}$ and the travel probability $\tau_{i}$, and the denominator normalizes by the total metapopulation size $\sum_{k}N_{kt}$.
 
-In the numerator of Equation \@ref(eq:spatial-hazard) the factor $1-\exp(-x_{jt}\,\bar y_{jt})$ converts a per-capita arrival rate into a daily hazard, while the denominator $1+\beta_{jt}\,S^{*}_{jt}$ keeps $\mathcal{H}_{jt}$ strictly between 0 and 1. This formulation therefore yields the daily probability there is at least one human-derived infection in location $j$ on day $t$, conditional on the local susceptible pool and infection prevalence across all other locations. Note that this does not include infection hazard from the local environmental reservoir, however our aim is to include this in future versions.
+In the numerator of Equation \@ref(eq:spatial-hazard) the factor $1-\exp(-x_{jt}\,\bar y_{jt})$ converts a per-capita arrival rate into a daily hazard, while the denominator $1+\beta_{jt}^{\text{hum}}\,S^{*}_{jt}$ keeps $\mathcal{H}_{jt}$ below 1. This formulation therefore yields the daily probability that there is at least one human-derived infection in location $j$ on day $t$, conditional on the local susceptible pool and on infection prevalence across the metapopulation. It does not include infection from the local environmental reservoir.
+
+The engine computes $\mathcal{H}_{jt}$ for every location and day once a simulation has finished, from the simulated states at the end of each day ($S_{jt}$, $I_{1,jt}$, $I_{2,jt}$ and $N_{jt}$ after that day's transitions) and that day's applied rate $\beta_{jt}^{\text{hum}}$. It is a diagnostic output: nothing in the simulation reads it back. A calibration summarises it over the posterior ensemble by the element-wise median across members (`spatial_hazard_ensemble.rds`, plotted in `spatial_hazard.png`). The exported helper `calc_spatial_hazard()` computes a quantity of the same name for analysis, but not the engine's: it adds vaccinated people whose protection has waned to the susceptible pool and uses the transmission rates it is given as they are.
 
 
 ### Coupling among locations
 
-To characterize how strongly infection dynamics in one country reflect those in another we follow the spatial–correlation metric of [Keeling & Rohani (2002)](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1461-0248.2002.00268.x). For each pair of locations $i$ and $j$ observed over days $t = \{1,\dots ,T\}$ we define the prevalence for each location over time as
+To characterize how strongly infection dynamics in one location reflect those in another we follow the spatial–correlation metric of [Keeling & Rohani (2002)](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1461-0248.2002.00268.x). For each pair of locations $i$ and $j$, simulated over days $t = 1, \dots, T$ from the initial state at $t = 0$, we define the prevalence for each location over time as
 \begin{equation}
-y_{it} = \frac{I_{1,it}+I_{2,it}}{N_i}
+y_{it} = \frac{I_{1,it}+I_{2,it}}{N_{it}}
 \qquad \text{and} \qquad
-y_{jt} = \frac{I_{1,jt}+I_{2,jt}}{N_j},
+y_{jt} = \frac{I_{1,jt}+I_{2,jt}}{N_{jt}},
 (\#eq:location-prevalence)
 \end{equation}
-and the corresponding mean prevalence as  
+with the population $N_{jt}$ of the same day, and the corresponding mean prevalence over the $T+1$ states as
 \begin{equation}
-\bar y_i = \frac{1}{T}\sum_{t=1}^{T} y_{it}
+\bar y_i = \frac{1}{T+1}\sum_{t=0}^{T} y_{it}
 \qquad \text{and} \qquad
-\bar y_j = \frac{1}{T}\sum_{t=1}^{T} y_{jt}.
+\bar y_j = \frac{1}{T+1}\sum_{t=0}^{T} y_{jt}.
 (\#eq:location-mean-prevalence)
 \end{equation}
 
 Using these quantities, we write the spatial–correlation coefficient as a set of explicit sums:
 \begin{equation}
 \mathcal{C}_{ij} = 
-\frac{ \sum_{t=1}^{T}\bigl(y_{it}-\bar y_i\bigr)\bigl(y_{jt}-\bar y_j\bigr) }
-     { \sqrt{\sum_{t=1}^{T}\bigl(y_{it}-\bar y_i\bigr)^{2}}
-       \;\sqrt{\sum_{t=1}^{T}\bigl(y_{jt}-\bar y_j\bigr)^{2}} }.
+\frac{ \sum_{t=0}^{T}\bigl(y_{it}-\bar y_i\bigr)\bigl(y_{jt}-\bar y_j\bigr) }
+     { \sqrt{\sum_{t=0}^{T}\bigl(y_{it}-\bar y_i\bigr)^{2}}
+       \;\sqrt{\sum_{t=0}^{T}\bigl(y_{jt}-\bar y_j\bigr)^{2}} }.
 (\#eq:correlation)
 \end{equation}
-The coefficient $\mathcal{C}_{ij}\in[-1,1]$ therefore measures the degree to which fluctuations in infection prevalence are synchronized between metapopulations—providing a complementary view of spatial heterogeneity alongside the importation hazard $\mathcal{H}_{jt}$.
+The coefficient $\mathcal{C}_{ij}\in[-1,1]$ therefore measures the degree to which fluctuations in infection prevalence are synchronized between locations, a complementary view of spatial heterogeneity alongside the importation hazard $\mathcal{H}_{jt}$. Like $\mathcal{H}_{jt}$, the engine computes $\mathcal{C}_{ij}$ from each finished simulation as a diagnostic. A location whose prevalence never changes, typically one that no infection reached, has no defined correlation, and its row and column are left undefined rather than set to zero. A calibration summarises $\mathcal{C}_{ij}$ over the posterior ensemble by the element-wise median across members (`coupling_ensemble.rds`, plotted in `spatial_coupling.png`).
+
+
+### Location sets {#location-sets}
+
+The locations of a simulation are whatever the configuration names in `location_name`: the 40 countries of the default configuration, a subset of them (`get_location_config()` and `get_location_priors()` extract the configuration and priors of any subset), or subnational units such as provinces or districts in a configuration built for them. Names need not be ISO country codes. Any set of unique names that start with a letter and contain only letters (of any script), digits, `_`, `.` or `-` is accepted, for example `MOZ_Cabo_Delgado` or `Lusaka-1`. The names `all` and `global`, and any name ending in `_all` (in any case), are reserved because output files use them, and a name that cannot be encoded in Latin-1 raises a warning because it prints as dots in the PDF figures. `run_MOSAIC()` checks the names before it writes anything and stops on names that are empty, duplicated (also ignoring case), contain other characters, clash with a parameter or output column, or would make parameter names ambiguous (such as `X` together with `tot_X`, since `beta_j0_tot_X` could then be read as `beta_j0` at `tot_X`).
+
+Nothing in the model is tied to the 40-country set. The diffusion kernel $\pi_{ij}$ is rebuilt at run time from the coordinates and first-day populations of the configuration's own locations (see [Estimating the diffusion process](#estimating-the-diffusion-process)), so a subset or a subnational set has its own row-normalised kernel. The departure probabilities $\tau_i$ are per-location configuration values and are not rescaled: the default values are scaled to each country's share of emigrants living in the other 39 countries, so a subset of countries keeps that share and routes it among the countries it includes. A configuration with a single location, such as a country fitted on its own, has no other location to exchange infections with: its $\pi_{ij}$ is zero, so no infection is imported, and the departing share $\tau_j$ of its residents (below $10^{-3}$ per day in the default configuration) neither infects nor is infected.
 
 
 
@@ -799,7 +808,7 @@ The coefficient $\mathcal{C}_{ij}\in[-1,1]$ therefore measures the degree to whi
 
 The presentation of infection with *V. cholerae* can be extremely variable. The severity of infection depends many factors such as the amount of the infectious dose, the age of the host, the level of immunity of the host either through vaccination or previous infection, and naivety to the particular strain of *V. cholerae*. Additional circumstantial factors such as nutritional status and overall pathogen burden may also impact infection severity. At the population level, the observed proportion of infections that are symptomatic is also dependent on the endemicity of cholera in the region. Highly endemic areas (e.g. parts of Bangladesh; [Hegde et al 2024](https://www.nature.com/articles/s41591-024-02810-4)) may have a very low proportion of symptomatic infections due to many previous exposures. Inversely, populations that are largely naive to *V. cholerae* will exhibit a relatively higher proportion of symptomatic infections (e.g. Haiti; [Finger et al 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10635253/)).
 
-Accounting for all of these nuances in the first version of the model is not possible, but past studies do contain useful information that can help set sensible bounds on the proportion of infections that are symptomatic ($\sigma$). We have therefore compiled a short list of sero-surveys and cohort studies that assess the likelihood of symptomatic infection in different locations, summarised in Table \@ref(tab:symptomatic-table).
+The model does not resolve these factors: the proportion of infections that are symptomatic ($\sigma$) is a single value shared by all locations. Past studies do, however, contain useful information that can help set sensible bounds on it. We have therefore compiled a short list of sero-surveys and cohort studies that assess the likelihood of symptomatic infection in different locations, summarised in Table \@ref(tab:symptomatic-table).
 
 To provide a reasonably informed prior for the proportion of infections that are symptomatic, we calculated the combined mean and confidence intervals of all studies in Table \@ref(tab:symptomatic-table) and fit a Beta distribution that corresponds to these quantiles using least-squares and a Nelder-Mead algorithm. The resulting prior distribution for the symptomatic proportion $\sigma$ is:
 
@@ -807,14 +816,14 @@ To provide a reasonably informed prior for the proportion of infections that are
 \sigma \sim \text{Beta}(3.75, 7.12)
 \end{equation}
 
-which has a mean of approximately 0.35 (95% interval approximately 0.11--0.64). This prior replaces $\text{Beta}(4.30, 13.51)$ (mean 0.24), used before MOSAIC-pkg v0.100.1, which was fitted to a version of the table in which the [Harris et al. (2008)](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0000221) row was mistranscribed as 0.184: that household cohort reports 127 of 202 culture-confirmed infections as symptomatic (0.629, exact binomial 95% CI 0.558--0.695).
+which has a mean of 0.34, the value of $\sigma$ in the default configuration, and a median of 0.33 (95% interval 0.11--0.64). The [Harris et al. (2008)](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0000221) household cohort enters the table as 127 of 202 culture-confirmed infections symptomatic (0.629, exact binomial 95% CI 0.558--0.695).
 
 
 ```{r symptomatic-table, echo=FALSE, message=FALSE, warning=FALSE}
 
 df <- data.frame(
      mean     = c(0.430,       # Nelson et al (2009)
-                  0.75,        # Lueng and Matrajt (2021): 0.25 symptomatic (point value)
+                  0.75,        # Leung and Matrajt (2021): 0.25 symptomatic (point value)
                   NA,          # Harris et al (2012)
                   0.762,       # Finger et al (2024)
                   0.787,       # Jackson et al (2013)
@@ -824,7 +833,7 @@ df <- data.frame(
                   1-0.0005996  # Hegde et al (2023)
      ),
      ci_lo    = c(NA,          # Nelson et al (2009)
-                  NA,          # Lueng and Matrajt (2021)
+                  NA,          # Leung and Matrajt (2021)
                   0.8,         # Harris et al (2012)
                   0.773,       # Finger et al (2024)
                   0.806,       # Jackson et al (2013)
@@ -834,7 +843,7 @@ df <- data.frame(
                   1-0.0004998  # Hegde et al (2023)
      ),
      ci_hi    = c(NA,          # Nelson et al (2009)
-                  NA,          # Lueng and Matrajt (2021)
+                  NA,          # Leung and Matrajt (2021)
                   0.4,         # Harris et al (2012)
                   0.75,        # Finger et al (2024)
                   0.769,       # Jackson et al (2013)
@@ -844,7 +853,7 @@ df <- data.frame(
                   1-0.0007994  # Hegde et al (2023)
      ),
      source   = c("[Nelson et al (2009)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3842031/)",           # Nelson et al (2009)
-                  "[Lueng & Matrajt (2021)](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0009383)",      # Lueng and Matrajt (2021)
+                  "[Leung & Matrajt (2021)](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0009383)",      # Leung and Matrajt (2021)
                   "[Harris et al (2012)](https://www.sciencedirect.com/science/article/pii/S014067361260436X)",           # Harris et al (2012)
                   "[Finger et al (2024)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10635253/)",           # Finger et al (2024)
                   "[Jackson et al (2013)](https://www.ajtmh.org/view/journals/tpmd/89/4/article-p654.xml)",          # Jackson et al (2013)
@@ -854,7 +863,7 @@ df <- data.frame(
                   "[Hegde et al (2024)](https://www.nature.com/articles/s41591-024-02810-4)"             # Hegde et al (2023)
      ),
      location = c(NA,                            # Nelson et al (2009)
-                  NA,                            # Lueng and Matrajt (2021)
+                  NA,                            # Leung and Matrajt (2021)
                   "Endemic regions",             # Harris et al (2012)
                   "Haiti",                       # Finger et al (2024)
                   "Haiti",                       # Jackson et al (2013)
@@ -864,7 +873,7 @@ df <- data.frame(
                   "Bangladesh"                   # Hegde et al (2023)
      ),
      year     = c(2009,        # Nelson et al (2009)
-                  2021,        # Lueng and Matrajt (2021)
+                  2021,        # Leung and Matrajt (2021)
                   2012,        # Harris et al (2012)
                   2024,        # Finger et al (2024)
                   2013,        # Jackson et al (2013)
@@ -874,7 +883,7 @@ df <- data.frame(
                   2023         # Hegde et al (2023)
      ),
      note     = c("Review",                                     # Nelson et al (2009)
-                  "Review",                                     # Lueng and Matrajt (2021)
+                  "Review",                                     # Leung and Matrajt (2021)
                   "Review",                                     # Harris et al (2012)
                   "Sero-survey and clinical data",              # Finger et al (2024)
                   "Cross-sectional sero-survey",                # Jackson et al (2013)
@@ -892,8 +901,11 @@ df$ci_hi <- 1-df$ci_hi
 df <- df[, -which(names(df) == "year")]
 df <- df[,c(1:3,5,4,6)]
 
-knitr::kable(df, caption = "Summary of studies of the proportion of cholera infections that are symptomatic.", digits = 3,
+old_opts <- options(knitr.kable.NA = "")  # show missing values as empty cells
+symptomatic_tab <- knitr::kable(df, format = "pipe", caption = "Summary of studies of the proportion of cholera infections that are symptomatic.", digits = 3,
              col.names = c("Mean", "Low CI", "High CI", "Location", "Source", "Note"))
+options(old_opts)
+symptomatic_tab
 ```
 
 
@@ -906,27 +918,27 @@ knitr::include_graphics("figures/proportion_symptomatic.png")
 
 ### Suspected cases, reported cases, and deaths
 
-The clinical presentation of cholera-like illness is similar across diarrhoeal pathogens, so reported case counts are a noisy function of the true symptomatic incidence in the model -- the daily inflow $\sigma\,\iota\,E_{jt}$ of newly symptomatic infections (all symptomatic onsets, including the fatal onsets that never enter $I_1$; see the [Case fatality rate](#case-fatality-rate) subsection). We resolve this with a two-stage observation model. In the *care-seeking* stage, each incident symptomatic infection is independently presented to the surveillance system as a suspected case with probability $\rho$, a Binomial thinning of the daily incidence. In the *confirmation* stage, a suspected case is classified as true cholera with probability $\chi$, the positive predictive value (PPV) of the suspected-case definition. Combining the two stages and accounting for a reporting lag of $l_{\text{cases}}$ days from symptom onset, the modelled count of reported cases at destination $j$ on day $t+1$ is
+The clinical presentation of cholera-like illness is similar across diarrhoeal pathogens, so reported case counts are a noisy function of the true symptomatic incidence in the model. We write $\text{onsets}_{jt}$ for the symptomatic onsets of day $t$ in location $j$ (the engine's `new_symptomatic`): each of the $E_{jt}$ exposed people still alive after the day's background deaths becomes infectious with probability $1-e^{-\iota}$, and each of those is symptomatic with probability $\sigma$, so that $\mathbb{E}[\text{onsets}_{jt}] = \sigma\,(1-e^{-\iota})\,E_{jt}$ up to those deaths. The onsets include the fatal ones, which never enter $I_1$ (see the [Case fatality rate](#case-fatality-rate) subsection). We resolve the reporting with a two-stage observation model. In the *care-seeking* stage, each onset is independently presented to the surveillance system as a suspected case with probability $\rho$, a Binomial thinning of the daily onsets. In the *confirmation* stage, a suspected case is classified as true cholera with probability $\chi$, the positive predictive value (PPV) of the suspected-case definition. Combining the two stages and accounting for a reporting lag of $l_{\text{cases}}$ days from symptom onset, the modelled count of reported cases at location $j$ on day $t+1$ is
 
 \begin{equation}
-\text{reported cases}_{j,t+1} \;=\; \text{round}\!\left[\, \frac{\text{Binom}\!\left(\sigma\,\iota\,E_{j,\,t - l_{\text{cases}}},\ \rho\right)}{\chi_{jt}^{\text{eff}}} \,\right],
+\text{reported cases}_{j,t+1} \;=\; \text{round}\!\left[\, \frac{\text{Binom}\!\left(\text{onsets}_{j,\,t - l_{\text{cases}}},\ \rho\right)}{\chi_{j,t+1}^{\text{eff}}} \,\right],
 (\#eq:reported-cases)
 \end{equation}
 
-where $\rho$ is the per-infection probability of the Binomial care-seeking stage applied to the incident symptomatic infections $\sigma\,\iota\,E_{j,\,t - l_{\text{cases}}}$, and $\chi_{jt}^{\text{eff}}$ enters the denominator as a deterministic back-correction for the PPV. Note that $\rho$ is the only true probability here; $1/\chi_{jt}^{\text{eff}}$ is a multiplicative gross-up (true cholera plus false positives among suspected cases) and so stays outside the Binomial. This is the unique relationship consistent with the joint probability of being both truly cholera-positive and presenting as a suspected case:
+where $\rho$ is the per-onset probability of the Binomial care-seeking stage, and $\chi_{j,t+1}^{\text{eff}}$ enters the denominator as a deterministic back-correction for the PPV. Note that $\rho$ is the only true probability here; $1/\chi_{j,t+1}^{\text{eff}}$ is a multiplicative gross-up (true cholera plus false positives among suspected cases) and so stays outside the Binomial. This is the unique relationship consistent with the joint probability of being both truly cholera-positive and presenting as a suspected case:
 
 $$
 P(\text{true}\cap\text{suspected}) = P(\text{true}\mid\text{suspected})\,P(\text{suspected}) = P(\text{suspected}\mid\text{true})\,P(\text{true}).
 $$
 
-This incidence-based reporting was introduced in [laser-cholera issue #67](https://github.com/InstituteforDiseaseModeling/laser-cholera/issues/67) (shipped in laser-cholera v0.14.0, consumed by MOSAIC-pkg from version 0.41.0); earlier versions applied $\rho$ to the symptomatic prevalence $I_{1,jt}$, which multiply-counted each individual across the days they remained symptomatic and inflated reported cases by approximately the mean symptomatic infectious period $\gamma_1^{-1}$.
+Reporting thins the onsets rather than the symptomatic stock $I_{1,jt}$, which would count each person on every day they remain symptomatic (about $\gamma_1^{-1} = 10$ days). In the engine's mean-field `expected` mode the Binomial draw is replaced by its mean and the count is not rounded (see [Engine modes](#engine-modes)).
 
-The effective PPV $\chi_{jt}^{\text{eff}}$ switches between an endemic and an epidemic value depending on whether local prevalence is below or above a per-location threshold $\eta_j$:
+The effective PPV $\chi_{j,t+1}^{\text{eff}}$ switches between an endemic and an epidemic value depending on whether the local symptomatic prevalence at the end of the onset day, when the reported onsets have joined $I_1$, is below or above a per-location threshold $\eta_j$:
 
 \begin{equation}
-\chi_{jt}^{\text{eff}} =
+\chi_{j,t+1}^{\text{eff}} =
 \begin{cases}
-\chi^{\text{end}}, & \text{if} \ \ I_{1,\,j,t - l_{\text{cases}}} \big/ N_{j,\,t - l_{\text{cases}}} < \eta_j,\\[3pt]
+\chi^{\text{end}}, & \text{if} \ \ I_{1,\,j,t+1 - l_{\text{cases}}} \big/ N_{j,\,t+1 - l_{\text{cases}}} < \eta_j,\\[3pt]
 \chi^{\text{epi}}, & \text{otherwise}.
 \end{cases}
 (\#eq:chi-eff)
@@ -956,26 +968,26 @@ l_{\text{cases}} \sim \text{Truncnorm}(1,\ 1.5,\ 0,\ 7) \ \ \text{(days)}.
 (\#eq:reporting-lag-cases)
 $$
 
-The epidemic threshold $\eta_j$ is a per-country daily symptomatic prevalence above which the location is considered to be in an epidemic regime. It is set from each country's observed historical median outbreak prevalence with a truncated-normal prior whose mean and standard deviation are location-specific, and is bounded above by 0.01 (a hard cap of 1% daily symptomatic prevalence).
+The epidemic threshold $\eta_j$ is a per-location daily symptomatic prevalence $I_1/N$ above which the location is in the epidemic regime. Its prior is a truncated normal centred on a location-specific value, with standard deviation 0.65 times that centre, truncated below at one tenth of the centre and above at ten times the centre or 0.01, whichever is smaller. The centre converts the location's median weekly reported incidence per person, over its weeks with a positive WHO, JHU or supplementary case count, into a symptomatic prevalence by the steady-state relation of the reporting chain: it is multiplied by $\chi^{\text{end}}/\rho$ and divided by $7\gamma_1$, at the default values of $\rho$, $\chi^{\text{end}}$ and $\gamma_1$. A location with fewer than 10 such weeks takes instead 0.7 reported cases per 100,000 people per week, a sub-Saharan reference value from [Zheng et al. 2022](https://doi.org/10.1016/j.ijid.2022.05.039). In the default configuration 11 locations use this fallback, and the centres, which are the default values of $\eta_j$, range from $6.7 \times 10^{-8}$ to $3.2 \times 10^{-5}$, so the upper bound is ten times the centre in every location.
 
-A parallel observation process applies to cholera-attributable deaths. In the current engine (MOSAIC-pkg v0.96.0 onward) the outcome of a symptomatic infection is decided **at symptom onset**: each new symptomatic onset is fatal with probability $p^{\text{fatal}}_{jt}$ (Eq. \@ref(eq:p-fatal) in the [Case fatality rate](#case-fatality-rate) subsection), and fatal onsets never enter $I_1$. Each true cholera death is then captured by surveillance with probability $\rho_{\text{deaths}}$ and reported on the *case* lag $l_{\text{cases}}$, so a death is reported on the same day as its case, as the surveillance data record it. With the same indexing as Eq. \@ref(eq:reported-cases):
+A parallel observation process applies to cholera-attributable deaths. The outcome of a symptomatic infection is decided **at symptom onset**: each onset is fatal with probability $p^{\text{fatal}}_{jt}$ (Eq. \@ref(eq:p-fatal) in the [Case fatality rate](#case-fatality-rate) subsection), and fatal onsets never enter $I_1$. Each true cholera death is then captured by surveillance with probability $\rho_{\text{deaths}}$ and reported on the *case* lag $l_{\text{cases}}$, so a death is reported on the same day as its case, as the surveillance data record it. With the same indexing as Eq. \@ref(eq:reported-cases):
 
 \begin{equation}
 \begin{aligned}
-\text{true deaths}_{jt} \ &\sim\ \text{Binom}\!\left(\sigma\,\iota\,E_{jt},\ p^{\text{fatal}}_{jt}\right),\\[3pt]
+\text{true deaths}_{jt} \ &\sim\ \text{Binom}\!\left(\text{onsets}_{jt},\ p^{\text{fatal}}_{jt}\right),\\[3pt]
 \text{reported deaths}_{j,t+1} \ &\sim\ \text{Binom}\!\left(\text{true deaths}_{j,\,t - l_{\text{cases}}},\ \rho_{\text{deaths}}\right),
 \end{aligned}
 (\#eq:reported-deaths)
 \end{equation}
 
-where the first line thins the same symptomatic onsets $\sigma\,\iota\,E_{jt}$ that feed the reported cases. The separate death-event-to-report lag $l_{\text{deaths}}$ of earlier versions is retired, because deaths no longer occur some days after onset. The death-detection probability has a literature prior,
+where the first line thins the same onsets that feed the reported cases. The death-detection probability has a literature prior,
 
 $$
 \rho_{\text{deaths}} \ \sim\ \text{Beta}(36.95,\ 51.02) \quad \text{(mean} \approx 0.42,\ \text{sd} \approx 0.05\text{)},
 (\#eq:rho-deaths)
 $$
 
-fit by quantile-matching a random-effects meta-analysis (DerSimonian-Laird, logit scale) of three SSA studies that directly measure cholera-death surveillance capture: [Routh et al. 2017](https://doi.org/10.3201/eid2313.170529) (Tanzania, 0.48), [Shikanga et al. 2009](https://doi.org/10.4269/ajtmh.2009.09-0400) (Kenya, 0.34), and [Bwire et al. 2013](https://doi.org/10.1371/journal.pntd.0002545) (Uganda, 0.50). The pooled mean is 0.42 with a 95% prediction interval of [0.16, 0.73] ($\tau^2 = 0.046$, $I^2 = 32\%$); see Figure \@ref(fig:rho-deaths-prior). The prior is the **informative variant** Beta(36.95, 51.02), fit to the 95% CI of the pooled mean (ESS $\approx$ 88, sd $\approx$ 0.05); the wider variant Beta(6.30, 8.52), kept for sensitivity analysis, reflects the between-study heterogeneity. Note that $\rho_{\text{deaths}}$ is **pinned at 0.42 rather than sampled** in calibration. It cancels exactly from the expected number of reported deaths: the per-onset fatality probability of Eq. \@ref(eq:p-fatal) divides by $\rho_{\text{deaths}}$ and the reporting draw of Eq. \@ref(eq:reported-deaths) multiplies by it, so $\mathbb{E}[\text{reported deaths}] = \mu_{jt}\,(\rho/\chi^{\text{epi}})\,\sigma\,\iota\,E_{jt}$ whatever value is drawn. The cancellation holds in distribution, not only in expectation: a Binomial thinning of a Binomial draw is itself Binomial, so given the onsets the reported deaths are $\text{Binom}\big(\sigma\,\iota\,E_{jt},\ \mu_{jt}\,\rho/\chi^{\text{epi}}\big)$. The prior therefore fixes the *interpretation* of the true-death stage -- what fraction of true cholera deaths the surveillance product is taken to represent, and hence the scale of the modelled true deaths -- rather than being informed by the deaths data. It is not entirely inert: it sets how many fatal onsets are withheld from $I_1$ (a transmission effect of at most a few percent, see the $R_0$ remark below) and where the bound $p^{\text{fatal}}_{jt} < 1$ falls. The conceptual framework separating facility CFR from community deaths comes from [Finger et al. 2024](https://doi.org/10.1016/S1473-3099(24)00237-8) (*Lancet Infect Dis*).
+fit by quantile-matching a random-effects meta-analysis (DerSimonian-Laird, logit scale) of three SSA studies that directly measure cholera-death surveillance capture: [Routh et al. 2017](https://doi.org/10.3201/eid2313.170529) (Tanzania, 0.48), [Shikanga et al. 2009](https://doi.org/10.4269/ajtmh.2009.09-0400) (Kenya, 0.34), and [Bwire et al. 2013](https://doi.org/10.1371/journal.pntd.0002545) (Uganda, 0.50). The pooled mean is 0.42 with a 95% prediction interval of [0.16, 0.73] ($\tau^2 = 0.046$, $I^2 = 32\%$); see Figure \@ref(fig:rho-deaths-prior). The prior is the **informative variant** Beta(36.95, 51.02), fit to the 95% CI of the pooled mean (ESS $\approx$ 88, sd $\approx$ 0.05); the wider variant Beta(6.30, 8.52), kept for sensitivity analysis, reflects the between-study heterogeneity. Note that $\rho_{\text{deaths}}$ is **pinned at 0.42 rather than sampled** in calibration. It cancels exactly from the expected number of reported deaths: the per-onset fatality probability of Eq. \@ref(eq:p-fatal) divides by $\rho_{\text{deaths}}$ and the reporting draw of Eq. \@ref(eq:reported-deaths) multiplies by it, so the expected reported deaths from the onsets of day $t$ are $\mu_{jt}\,(\rho/\chi^{\text{epi}})\,\text{onsets}_{jt}$ whatever value is drawn. The cancellation holds in distribution, not only in expectation: a Binomial thinning of a Binomial draw is itself Binomial, so given the onsets the reported deaths are $\text{Binom}\big(\text{onsets}_{jt},\ \mu_{jt}\,\rho/\chi^{\text{epi}}\big)$. The prior therefore fixes the *interpretation* of the true-death stage -- what fraction of true cholera deaths the surveillance product is taken to represent, and hence the scale of the modelled true deaths -- rather than being informed by the deaths data. It is not entirely inert: it sets how many fatal onsets are withheld from $I_1$ (a transmission effect of at most a few percent, see the $R_0$ remark below) and where the bound $p^{\text{fatal}}_{jt} < 1$ falls. The conceptual framework separating facility CFR from community deaths comes from [Finger et al. 2024](https://doi.org/10.1016/S1473-3099(24)00237-8) (*Lancet Infect Dis*).
 
 ```{r rho-deaths-prior, echo=FALSE, fig.align='center', out.width="100%", fig.cap="Prior for the cholera death-detection probability $\\rho_{\\text{deaths}}$. (A) Informative variant Beta(36.95, 51.02) (plum, solid) fit by quantile-matching the 95% CI of the pooled mean from a random-effects meta-analysis of three SSA direct-capture studies (ESS $\\approx$ 88, sd $\\approx$ 0.05); its mean, 0.42, is the value $\\rho_{\\text{deaths}}$ is pinned at. The wider variant Beta(6.30, 8.52) (blue, dashed), kept for sensitivity analysis, reflects the between-study heterogeneity. Neither is sampled in calibration, because $\\rho_{\\text{deaths}}$ cancels from the expected reported deaths: the per-onset fatality probability divides by it and the reporting draw multiplies by it. (B) Per-study estimates, the pooled random-effects estimate and its 95% prediction interval (logit-scale DerSimonian-Laird, k = 3, $\\tau^2$ = 0.046, $I^2$ = 32%)."}
 knitr::include_graphics("figures/rho_deaths_prior.png")
@@ -990,20 +1002,20 @@ Apart from the noise of the transmission process itself, the reported cases and 
 
 ### Case fatality rate {#case-fatality-rate}
 
-We parameterise cholera mortality directly by the time-varying **reported case fatality ratio** $\mu_{jt}$: the expected number of reported deaths per reported suspected case in location $j$ on day $t$, which is the quantity that surveillance measures. It replaces the per-day mortality hazard on the symptomatic stock, with its baseline, time-trend and epidemic-escalation factors ($\mu_{j,0}$, $\mu_{j,1}$, $\mu_{j,\text{epi}}$) and the target CFR from which the baseline was derived, used by MOSAIC-pkg versions before 0.96.0; those parameters are retired. The engine converts $\mu_{jt}$ on each day into the probability that a symptomatic onset is fatal:
+We parameterise cholera mortality directly by the time-varying **reported case fatality ratio** $\mu_{jt}$: the expected number of reported deaths per reported suspected case in location $j$ on day $t$, which is the quantity that surveillance measures. The engine converts $\mu_{jt}$ on each day into the probability that a symptomatic onset is fatal:
 
 \begin{equation}
 p^{\text{fatal}}_{jt} \;=\; \mu_{jt}\,\frac{\rho}{\rho_{\text{deaths}}\,\chi^{\text{epi}}}.
 (\#eq:p-fatal)
 \end{equation}
 
-Where, $\rho$ is the care-seeking probability, $\chi^{\text{epi}}$ the epidemic-period PPV and $\rho_{\text{deaths}}$ the death-detection probability defined in the previous subsection. A configuration for which $p^{\text{fatal}}_{jt} \ge 1$ at any location and day is refused rather than clamped. Because reported cases (Eq. \@ref(eq:reported-cases)) and reported deaths (Eq. \@ref(eq:reported-deaths)) are drawn from the same onsets $\sigma\,\iota\,E_{jt}$, taking expectations gives
+Where, $\rho$ is the care-seeking probability, $\chi^{\text{epi}}$ the epidemic-period PPV and $\rho_{\text{deaths}}$ the death-detection probability defined in the previous subsection. A configuration for which $p^{\text{fatal}}_{jt} \ge 1$ at any location and day is refused rather than clamped. Because reported cases (Eq. \@ref(eq:reported-cases)) and reported deaths (Eq. \@ref(eq:reported-deaths)) are drawn from the same onsets, taking expectations over the reports of one day's onsets gives
 
 $$
-\frac{\mathbb{E}[\text{reported deaths}]}{\mathbb{E}[\text{reported cases}]} \;=\; \frac{\rho_{\text{deaths}}\,p^{\text{fatal}}_{jt}}{\rho\,/\,\chi^{\text{eff}}_{jt}} \;=\; \mu_{jt}\,\frac{\chi^{\text{eff}}_{jt}}{\chi^{\text{epi}}},
+\frac{\mathbb{E}[\text{reported deaths}]}{\mathbb{E}[\text{reported cases}]} \;=\; \frac{\rho_{\text{deaths}}\,p^{\text{fatal}}_{jt}}{\rho\,/\,\chi^{\text{eff}}} \;=\; \mu_{jt}\,\frac{\chi^{\text{eff}}}{\chi^{\text{epi}}},
 $$
 
-up to the rounding in Eq. \@ref(eq:reported-cases). Thus, in the epidemic regime ($\chi^{\text{eff}}_{jt} = \chi^{\text{epi}}$) the modelled reported CFR equals $\mu_{jt}$ exactly, and in the endemic regime it is $\mu_{jt}\,\chi^{\text{end}}/\chi^{\text{epi}}$ (approximately $0.69\,\mu_{jt}$ at the prior means). Neither $\sigma$, $\gamma_1$ nor $\rho_{\text{deaths}}$ enters this ratio, so no derivation through the recovery dwell or the symptomatic stock is needed. At the default configuration $p^{\text{fatal}}_{jt}$ has a median of 2.8% of symptomatic onsets (range 0.2--10%). Fatal onsets leave the population at onset and never enter $I_1$, so they neither shed into $W$ nor contribute to the force of infection. (The engine's `replay` mode, which exists only to verify the R engine draw for draw against laser-cholera 0.16.1, retains that engine's daily-hazard form; the production `rng` mode is the form described here.)
+up to the rounding in Eq. \@ref(eq:reported-cases), where $p^{\text{fatal}}_{jt}$ and $\mu_{jt}$ are those of the onset day $t$ and $\chi^{\text{eff}}$ is the PPV of Eq. \@ref(eq:chi-eff) applied to the reports of these onsets. Thus, in the epidemic regime ($\chi^{\text{eff}} = \chi^{\text{epi}}$) the modelled reported CFR equals $\mu_{jt}$ exactly, and in the endemic regime it is $\mu_{jt}\,\chi^{\text{end}}/\chi^{\text{epi}}$ (approximately $0.69\,\mu_{jt}$ at the prior means). Neither $\sigma$, $\gamma_1$ nor $\rho_{\text{deaths}}$ enters this ratio, so no derivation through the recovery dwell or the symptomatic stock is needed. At the default configuration $p^{\text{fatal}}_{jt}$ has a median of 2.8% of symptomatic onsets (range 0.2--10%). Fatal onsets leave the population at onset and never enter $I_1$, so they neither shed into $W$ nor contribute to the force of infection. (The engine's `replay` mode, which exists to verify the engine draw for draw against laser-cholera, keeps that engine's daily mortality hazard on $I_1$; the production `rng` mode and the mean-field `expected` mode use the form described here. See [Engine modes](#engine-modes).)
 
 **Prior for $\mu_{jt}$.** The prior centre of $\mu_{jt}$ comes from a hierarchical binomial GAM (`est_CFR_hierarchical()`) fit by fREML with `mgcv::bam()` to every country-year of the WHO annual cholera record from 1970 onward, for every country in the file (not only the 40 MOSAIC locations, so that the additional countries inform the global curve). For country $j$ in calendar year $\text{yr}$, with $D_{j,\text{yr}}$ reported deaths among $C_{j,\text{yr}}$ reported cases,
 
@@ -1013,11 +1025,11 @@ D_{j,\text{yr}} \sim \text{Binom}\!\left(C_{j,\text{yr}},\ p_{j,\text{yr}}\right
 (\#eq:cfr-gam)
 \end{equation}
 
-where $f$ is a global smooth trend, $u_j \sim \mathcal{N}(0,\ \text{sd}_{\text{country}}^2)$ is a country random intercept, $g_j$ is a country-specific penalised trend (a factor smooth, shrunk toward the global curve), and $e_{j,\text{yr}} \sim \mathcal{N}(0,\ \text{sd}_{\text{year}}^2)$ is a country-year random effect that absorbs the large year-to-year scatter of annual CFR. A calendar year still in progress when its WHO dashboard snapshot was taken is excluded, because its deaths lag its cases. The point estimate for a country-year excludes $e_{j,\text{yr}}$, so it is the mean of that year's reported CFR on the logit scale (the median, not the mean, on the probability scale), and each estimate carries the standard error $\text{se}_{j,\text{yr}}$ of $f + u_j + g_j$. Years after the data are carried forward: the global trend is held flat after the last year in the data, and each country's trend after that country's own last WHO-annual year. In the current fit $\text{sd}_{\text{year}} \approx 0.70$ on the logit scale; $\text{sd}_{\text{country}}$ is weakly identified (the factor smooth carries its own per-country intercept) but no MOSAIC location depends on it, since all 40 appear in the WHO annual data.
+where $f$ is a global smooth trend, $u_j \sim \mathcal{N}(0,\ \text{sd}_{\text{country}}^2)$ is a country random intercept, $g_j$ is a country-specific penalised trend (a factor smooth, shrunk toward the global curve), and $e_{j,\text{yr}} \sim \mathcal{N}(0,\ \text{sd}_{\text{year}}^2)$ is a country-year random effect that absorbs the large year-to-year scatter of annual CFR. A calendar year still in progress when its WHO dashboard snapshot was taken is excluded, because its deaths lag its cases. The point estimate for a country-year excludes $e_{j,\text{yr}}$, so it is the mean of that year's reported CFR on the logit scale (the median, not the mean, on the probability scale), and each estimate carries the standard error $\text{se}_{j,\text{yr}}$ of $f + u_j + g_j$. Years after the data are carried forward: the global trend is held flat after the last year in the data, and each country's trend after that country's own last WHO-annual year. In the fit behind the default configuration $\text{sd}_{\text{year}} \approx 0.70$ on the logit scale; $\text{sd}_{\text{country}}$ is weakly identified (the factor smooth carries its own per-country intercept) but no MOSAIC location depends on it, since all 40 appear in the WHO annual data.
 
-The annual centres are expanded to the daily \[location $\times$ day\] matrix $\mu^{0}_{jt}$ that the engine reads as `config$mu_jt` by `make_mu_jt()`: the logit-scale centres are interpolated linearly between 1 July anchors of consecutive years and held flat before the 1 July anchor of the first estimated year and after that of the last (the estimated years include three carried-forward years past the last WHO-annual year). A simulation run from a configuration draws its deaths at $\mu_{jt} = \mu^{0}_{jt}$.
+The annual centres are expanded to the daily matrix $\mu^{0}_{jt}$ (locations $\times$ days) that the engine reads as `config$mu_jt` by `make_mu_jt()`: the logit-scale centres are interpolated linearly between 1 July anchors of consecutive years and held flat before the 1 July anchor of the first estimated year and after that of the last (the estimated years include three carried-forward years past the last WHO-annual year). A simulation run from a configuration draws its deaths at $\mu_{jt} = \mu^{0}_{jt}$.
 
-**Integrating $\mu_{jt}$ out of the deaths likelihood.** In calibration $\mu_{jt}$ is not sampled. Given one simulated path, the expected reported deaths on each day are $\mu_{jt}$ times a known exposure, $(\rho/\chi^{\text{epi}})\,\sigma\,\iota\,E_{jt}$ evaluated at the path's simulated symptomatic onsets on the onset day, so the level of the reported CFR can be solved for per path (`calc_log_likelihood_deaths_integrated()`). The reported CFR is modelled as the prior centre shifted on the logit scale by a location offset and one level per calendar year:
+**Integrating $\mu_{jt}$ out of the deaths likelihood.** In calibration $\mu_{jt}$ is not sampled. Given one simulated path, the expected reported deaths on each day are $\mu_{jt}$ times a known exposure, $(\rho/\chi^{\text{epi}})\,\text{onsets}_{jt}$, the path's simulated symptomatic onsets on the onset day, so the level of the reported CFR can be solved for per path (`calc_log_likelihood_deaths_integrated()`). The reported CFR is modelled as the prior centre shifted on the logit scale by a location offset and one level per calendar year:
 
 \begin{equation}
 \text{logit}\,\mu_{jt} \;=\; \text{logit}\,\mu^{0}_{jt} \;+\; \xi_j \;+\; \sum_{\text{yr}} B_{\text{yr}}(t)\, e_{j,\text{yr}},
@@ -1038,7 +1050,7 @@ Where, $\xi_j$ is the location offset, whose prior variance adds $\text{sd}_{\te
 Deaths are scored at the weekly reporting cadence with a quasi-Poisson likelihood. For location $j$ and reporting week $w$ (the week boundary is detected per location; a week cut by the edge of the scored window is scored on its own days), let $D_{jw}$ be the observed deaths and
 
 $$
-m_{jw} \;=\; \sum_{t \in w} \mu_{jt}\,\frac{\rho}{\chi^{\text{epi}}}\,\sigma\,\iota\,E_{jt} \;+\; m^{\text{bg}}_j
+m_{jw} \;=\; \sum_{t \in w} \mu_{jt}\,\frac{\rho}{\chi^{\text{epi}}}\,\text{onsets}_{jt} \;+\; m^{\text{bg}}_j
 $$
 
 the expected reported deaths, with the CFR and onsets both taken at the onset day of the deaths reported in week $w$. The deaths log-likelihood of location $j$ given $(\xi_j, e_{j,\cdot})$ is
@@ -1048,19 +1060,19 @@ the expected reported deaths, with the CFR and onsets both taken at the onset da
 (\#eq:deaths-quasipoisson)
 \end{equation}
 
-Where, $\bar{w}_{jw}$ is the mean scoring weight of the week's days (the per-observation confidence weights are rescaled so that they redistribute, but do not change, the location's total weight); $m^{\text{bg}}_j = \max\!\left(10^{-4},\ 0.02\,\bar{D}_j\right)$ is a small additive background, 2% of the location's mean scored weekly deaths (the cases channel's relative floor, `control$likelihood$eps_rel_cases`), so that a week with observed deaths but no simulated onsets costs a bounded amount; and $\varphi_j \ge 1$ is a per-location dispersion, the quasi-Poisson dispersion of observed weekly deaths about a year-specific multiple of observed weekly cases (a log-link fit with the cases as offset and one effect per year), floored at 1 and set to 1 when a location's weeks with a positive case count hold fewer than 10 deaths or number fewer than their calendar years plus three; weeks that fall in a single calendar year are fitted with one year effect (MOSAIC-pkg v0.101.0; earlier versions set $\varphi_j = 1$ there). When the configuration carries the surveillance trust tiers `reported_tier` (see [Surveillance reconciliation](#surveillance-reconciliation) on the Data page), $\varphi_j$ is estimated from the observed weeks only, those whose days are all observed: a reconstructed week (a WHO multi-week report spread over its weeks, deaths and cases alike) or an imputed one has a synthetic shape, so its scatter about the cases is not the reporting noise that $\varphi_j$ describes. A location whose observed weeks alone are too few keeps the estimate from all its scored weeks rather than taking $\varphi_j = 1$, and every scored week is still scored. The Poisson score for the CFR level is total-preserving up to the prior shrinkage, the background and the logit link's $(1-\mu_{jt})$ factor, so given a path the fitted reported CFR approximately reproduces the observed deaths totals; a negative-binomial score would weight low-count weeks far above the peak weeks and bias the level. For each location the offsets are fitted by Newton's method, and the deaths contribution to the calibration log-likelihood is the Laplace approximation to the marginal likelihood at the mode $(\hat\xi_j, \hat{e}_{j,\cdot})$, which has $K_j$ components (the offset and one deviation per calendar year of the simulation window),
+Where, $\bar{w}_{jw}$ is the mean scoring weight of the week's days (the per-observation confidence weights are rescaled so that they redistribute, but do not change, the location's total weight); $m^{\text{bg}}_j = \max\!\left(10^{-4},\ 0.02\,\bar{D}_j\right)$ is a small additive background, 2% of the location's mean scored weekly deaths (the cases channel's relative floor, `control$likelihood$eps_rel_cases`), so that a week with observed deaths but no simulated onsets costs a bounded amount; and $\varphi_j \ge 1$ is a per-location dispersion, the quasi-Poisson dispersion of observed weekly deaths about a year-specific multiple of observed weekly cases (a log-link fit with the cases as offset and one effect per year), floored at 1 and set to 1 when a location's weeks with a positive case count hold fewer than 10 deaths or number fewer than their calendar years plus three; weeks that fall in a single calendar year are fitted with one year effect. When the configuration carries the surveillance trust tiers `reported_tier` (see [Surveillance reconciliation](#surveillance-reconciliation) on the Data page), $\varphi_j$ is estimated from the observed weeks only, those whose days are all observed: a reconstructed week (a WHO multi-week report spread over its weeks, deaths and cases alike) or an imputed one has a synthetic shape, so its scatter about the cases is not the reporting noise that $\varphi_j$ describes. A location whose observed weeks alone are too few keeps the estimate from all its scored weeks rather than taking $\varphi_j = 1$, and every scored week is still scored. The Poisson score for the CFR level is total-preserving up to the prior shrinkage, the background and the logit link's $(1-\mu_{jt})$ factor, so given a path the fitted reported CFR approximately reproduces the observed deaths totals; a negative-binomial score would weight low-count weeks far above the peak weeks and bias the level. For each location the offsets are fitted by Newton's method, and the deaths contribution to the calibration log-likelihood is the Laplace approximation to the marginal likelihood at the mode $(\hat\xi_j, \hat{e}_{j,\cdot})$, which has $K_j$ components (the offset and one deviation per calendar year of the simulation window),
 
 $$
 \log \mathcal{L}^{\text{deaths}}_j \;\approx\; \ell_j(\hat\xi_j, \hat{e}_{j,\cdot}) + \log P(\hat\xi_j, \hat{e}_{j,\cdot}) + \tfrac{K_j}{2}\log 2\pi - \tfrac{1}{2}\log\det\!\left(-\mathbf{H}_j\right),
 $$
 
-where $\mathbf{H}_j$ is the Hessian of the log posterior at the mode. This term replaces the per-day negative-binomial deaths term used before MOSAIC-pkg v0.96.0 and enters the total log-likelihood of the calibration chapter weighted by $w_{\text{deaths}}$ and $w_j$; when the reported CFR is integrated out, the level-dependent deaths shape terms (peak magnitude, cumulative progression and WIS) are dropped, because they would score engine deaths drawn at the prior $\mu^{0}_{jt}$.
+where $\mathbf{H}_j$ is the Hessian of the log posterior at the mode. This term enters the total log-likelihood of the calibration chapter weighted by $w_{\text{deaths}}$ and $w_j$; when the reported CFR is integrated out, the level-dependent deaths shape terms (peak magnitude, cumulative progression and WIS) are dropped, because they would score engine deaths drawn at the prior $\mu^{0}_{jt}$.
 
 **Posterior deaths and forecasts.** Because fatal onsets are the only route by which deaths feed back on transmission, the deaths of each posterior ensemble member can be redrawn after its simulation. For each stochastic run of each member and each location we fit $(\xi_j, e_{j,\cdot})$ to the observed deaths given that member's onsets, draw them from the Laplace posterior, rebuild the daily $\mu_{jt}$ with the same year basis, and draw true and reported deaths with Eqs. \@ref(eq:p-fatal) and \@ref(eq:reported-deaths). A draw that would need $p^{\text{fatal}}_{jt} \ge 1$ is redrawn (up to 20 times, then the mode is used); a location whose posterior mode itself is infeasible -- a path with far too few onsets for the observed deaths -- keeps the engine's deaths at the prior $\mu^{0}_{jt}$ and is counted and reported, rather than the member being dropped. The redraw ignores the small transmission effect of the difference between the prior and posterior $p^{\text{fatal}}_{jt}$. The resulting reported CFR by location and year (the weighted median and 95% interval, over members and their stochastic runs, of each run's mean daily $\mu_{jt}$ in that year, beside the prior's mean daily $\mu^{0}_{jt}$) is written to `cfr_posterior.csv`; it is conditional on each member's modelled cases, so a year whose cases a member over-predicts receives a lower CFR. The medoid configuration's $\mu_{jt}$ is shifted per calendar year on the logit scale, with the same blend, so that each year's mean daily reported CFR matches the posterior median from the medoid's own stochastic ensemble (the run-level `cfr_posterior.csv` is used only if that ensemble fails).
 
 Forecast years carry the ensemble's latest calibrated CFR rather than reverting to the prior level. After calibration, one stochastic run of each posterior member gives its posterior-mode deviation for $\text{yr}^{\ast}_j$, and the forecast shift $\bar{e}_j$ is the weighted mean of these over members. Averaging keeps the CFR change the members share while discarding each member's own case error in $\text{yr}^{\ast}_j$, which its deviation also absorbs. The same $\bar{e}_j$ centres every forecast year's deviation in the ensemble, the medoid, `cfr_posterior.csv` and any post hoc re-run from the saved deaths integration.
 
-A configuration carrying any of the retired mortality fields `mu_j_baseline`, `mu_j_epidemic_factor`, `CFR_target` or `mu_j` is converted when it has a `CFR_target`, which becomes a constant $\mu_{jt}$ (with a warning, and ignoring any `mu_jt` matrix the legacy configuration carries), and is otherwise refused. The retired `delta_reporting_deaths` and `mu_j_slope` fields do not mark a configuration as legacy; they are accepted and ignored.
+A configuration that carries the mortality fields of the hazard-based mortality model (`mu_j_baseline`, `mu_j_epidemic_factor`, `CFR_target` or `mu_j`) is run with its `CFR_target` as a constant $\mu_{jt}$, with a warning and ignoring any `mu_jt` matrix it carries, and is refused if it has no `CFR_target`. The fields `delta_reporting_deaths` and `mu_j_slope` are accepted and ignored.
 
 The table and figures below summarise the observed WHO AFRO reported CFR from 2014 onward. They are descriptive: the per-country Beta shapes are not used as model priors.
 
@@ -1077,7 +1089,7 @@ filtered_data <- cholera_data_recent[!is.na(cholera_data_recent$cases_total), ]
 
 cfr_table <- filtered_data[, c("country", "cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")]
 
-# Round all numeric values to 2 decimal places
+# Round all numeric values to 3 decimal places
 cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")] <- 
      round(cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")], 3)
 
@@ -1106,27 +1118,30 @@ knitr::include_graphics("figures/case_fatality_ratio_beta_distributions.png")
 
 ## Demographics
 
-The model includes basic demographic change by using reported birth and death rates for each of the $j$ countries, $b_j$ and $d_j$ respectively. These rates are static and defined by the United Nations Department of Economic and Social Affairs Population Division [World Population Prospects 2024](https://population.un.org/wpp/Download/Standard/CSV/). Values for $b_j$ and $d_j$ are derived from crude rates and converted to birth rate per day and death rate per day (shown in Table \@ref(tab:demographics)).
+The model includes demographic change through a birth rate $b_{jt}$ and a background death rate $d_{jt}$ for each location, both per person per day. They are derived from the crude birth and death rates of the United Nations Department of Economic and Social Affairs Population Division [World Population Prospects 2024](https://population.un.org/wpp/), held constant within each calendar year, so that they change on each 1 January; the death rate excludes the reported cholera deaths of the WHO annual record, which the model produces itself. Each day the engine adds births to $S_{jt}$ as a Poisson draw with mean $b_{jt} N_{jt}$, and removes background deaths from every compartment, each person dying with probability $1 - e^{-d_{jt}}$. The population $N_j$ on the first day is the World Population Prospects estimate for the starting year. Table \@ref(tab:demographics) lists the values of the default configuration at its start.
 
 ```{r demographics, echo=FALSE, message=FALSE, warning=FALSE}
 
-library(kableExtra)
+cfg <- MOSAIC::config_default
 
-dem <- read.csv(file.path(getwd(), "data/demographics_afro_2023.csv"), stringsAsFactors = FALSE)
+dem <- data.frame(
+     country    = MOSAIC::convert_iso_to_country(cfg$location_name),
+     population = formatC(cfg$N_j_initial, format = "d", big.mark = ","),
+     birth      = sprintf("%.1f", cfg$b_jt[, 1] * 1000 * 365),
+     death      = sprintf("%.1f", cfg$d_jt[, 1] * 1000 * 365),
+     stringsAsFactors = FALSE
+)
 
-dem <- dem[order(dem$country),]
-
-dem <- dem[,c("country", "population", "birth_rate_per_day", "death_rate_per_day")]
-
+dem <- dem[order(dem$country), ]
 row.names(dem) <- NULL
 
-kableExtra::kbl(
+knitr::kable(
      dem,
-     caption = "Demographics for AFRO countries in 2023. Data include: total population as of January 1, 2023, daily birth rate, and daily death rate. Values are calculated from crude birth and death rates from UN World Population Prospects 2024.",
-     col.names = c("Country", "Population", "Birth rate", "Death rate")
-) %>%
-     kable_styling(full_width = FALSE,
-                   bootstrap_options = c("hover", "condensed"))
+     format = "pipe",
+     align = c("l", "r", "r", "r"),
+     caption = "Demographics of the 40 locations of the default configuration on its first day, 1 January 2018: the population, and the birth and background death rates of 2018 expressed per 1,000 people per year (the engine uses them per person per day). Source: UN World Population Prospects 2024.",
+     col.names = c("Country", "Population", "Births per 1,000 per year", "Deaths per 1,000 per year")
+)
 ```
 
 
@@ -1136,7 +1151,7 @@ kableExtra::kbl(
 
 To evaluate the *intrinsic* transmission potential of *Vibrio cholerae* in each country \(j\), we compute a location‐specific basic reproductive number.  Vaccination, susceptible depletion, and cross-border travel are set to zero; only baseline contact rates and local WASH coverage remain.
 
-> **What the pipeline computes.** This basic reproductive number \(R_{0,j}\) and the mechanistic effective reproductive number \(R_{jt}^{\mathrm{mech}}\) that follows are presented here as **reference theory**. MOSAIC computes and reports only the **Cori** effective reproductive number \(R_{jt}^{\mathrm{cori}}\) (see the Cori section below), post hoc from a calibration's output with `add_reproductive_numbers()`. \(R_{0,j}\) and \(R_{jt}^{\mathrm{mech}}\) are documented for completeness and are not produced as model outputs.
+> **What MOSAIC computes.** This basic reproductive number \(R_{0,j}\) and the mechanistic effective reproductive number \(R_{jt}^{\mathrm{mech}}\) that follows are presented here as **reference theory**. MOSAIC computes neither. The reproductive number it reports is the **Cori** effective reproductive number \(R_{jt}^{\mathrm{cori}}\) (see the Cori section below), computed post hoc from a calibration's output with `add_reproductive_numbers()`.
 
 ### Effective removal rate
 
@@ -1151,21 +1166,22 @@ The mean infectious period combines symptomatic (\(\gamma_1^{-1}\)) and asymptom
 
 ### Worst-case environmental persistence
 
-Following the "upper-bound" convention for \(R_0\), the pathogen-decay rate is fixed at its **slowest** plausible value, taken as the modal upper bound of the v1.0 decay prior $\text{days}_{\text{long}} = \text{days}_{\text{short}} + \text{days}_{\text{spread}}$:
+Following the "upper-bound" convention for \(R_0\), the pathogen-decay rate is fixed at its **slowest** value for the given parameters, the decay at full suitability (\(\psi_{jt} = 1\) in Eq. \@ref(eq:delta)):
 
 \[
 \widehat{\delta}_j
-  = \frac{1}{\text{days}_{\text{long}}}
-  \approx \frac{1}{196}\;\text{day}^{-1},
+  = \frac{1}{\text{days}_{\text{long}}},
+  \qquad
+  \text{days}_{\text{long}} = \text{days}_{\text{short}} + \text{days}_{\text{spread}}.
 \]
 
-corresponding to a survival time of approximately 196 days in water (16-day mode of $\text{days}_{\text{short}}$ plus 180-day mode of $\text{days}_{\text{spread}}$; see Equation \@ref(eq:decay-priors)).
+In the default configuration $\text{days}_{\text{long}} = 200$ days, so \(\widehat{\delta}_j = 1/200\;\text{day}^{-1}\). This is a central value of its prior, not a high one: the sum of the priors of $\text{days}_{\text{short}}$ and $\text{days}_{\text{spread}}$ (Equation \@ref(eq:decay-priors)) has a median of about 197 days and a 95% interval of about 42--353 days.
 
-Because \(R_{0,j}^{\text{env}}\propto 1/\widehat{\delta}_j\), fixing \(\widehat{\delta}_j\) at its **slowest** plausible value (longest persistence) **maximizes** the environmental contribution. \(R_{0,j}^{\text{env}}(\widehat{\delta}_j)\) is therefore a deliberate **sensitivity ceiling**, not the realized environmental reproduction number: the decay rate that actually governs dynamics is the time-varying, suitability-driven \(\delta_{jt}\) of Eq. \@ref(eq:delta), which is typically faster (\(\delta_{jt}\ge\widehat{\delta}_j\)) and shortens reservoir persistence below the 196-day worst case. \(R_{0,j}^{\text{env}}(\widehat{\delta}_j)\) should be presented as an upper envelope on intrinsic environmental potential, not as an operative rate.
+Because \(R_{0,j}^{\text{env}}\propto 1/\widehat{\delta}_j\), fixing \(\widehat{\delta}_j\) at the slowest decay (longest persistence) **maximizes** the environmental contribution. \(R_{0,j}^{\text{env}}(\widehat{\delta}_j)\) is therefore a deliberate **sensitivity ceiling**, not the realized environmental reproduction number: the decay rate that actually governs dynamics is the time-varying, suitability-driven \(\delta_{jt}\) of Eq. \@ref(eq:delta), which is never slower (\(\delta_{jt}\ge\widehat{\delta}_j\) at every suitability) and shortens reservoir persistence whenever \(\psi_{jt} < 1\). \(R_{0,j}^{\text{env}}(\widehat{\delta}_j)\) should be presented as an upper envelope on intrinsic environmental potential, not as an operative rate.
 
 ### Decomposition of \(R_{0,j}\)
 
-*Human-to-human contribution*
+*Human-to-human contribution (reference case \(\alpha_1 = \alpha_2 = 1\))*
 
 \[
 R_{0,j}^{\text{hum}}
@@ -1173,6 +1189,8 @@ R_{0,j}^{\text{hum}}
     \left[\frac{\sigma}{\gamma_1}
           +\frac{1-\sigma}{\gamma_2}\right].
 \]
+
+This expression holds for the mass-action reference case \(\alpha_1 = \alpha_2 = 1\) of the human force of infection (Eq. \@ref(eq:foi-human)), not for the engine's exponents. With \(\alpha_1 < 1\) (0.27 in the default configuration) the force of infection is not linear in \(I\) near the disease-free state, where its derivative grows without bound, so no next-generation \(R_0\) exists for the human route; and with \(\alpha_2 \neq 1\) (0.5 by default) the human route scales with \(N_j^{1-\alpha_2}\). \(R_{0,j}^{\text{hum}}\) is therefore a reference scale for \(\beta_{j0}^{\text{hum}}\), not the engine's invasion threshold.
 
 *Environment-to-human contribution*
 
@@ -1184,7 +1202,7 @@ R_{0,j}^{\text{env}}
           +\zeta_2\frac{1-\sigma}{\gamma_2}\right].
 \]
 
-The \(1/\kappa\) factor here is the *linearization* of the saturating per-capita dose-response \((W/N)/(\kappa+W/N)\) (Eq. \@ref(eq:foi-environment)) evaluated at the **disease-free equilibrium**, where the reservoir is empty (\(W\!\to\!0\)) and the population is fully susceptible (\(S_j\!\approx\!N_j\)): the derivative of the dose-response is \(\partial\,[(W/N_j)/(\kappa+W/N_j)]/\partial W = 1/(\kappa N_j)\), and multiplying by the \(S_j \approx N_j\) susceptibles it acts on gives \(1/\kappa\). (Under the raw-\(W\) dose-response used before MOSAIC-pkg v0.89.0 the same linearization gave \(N_j/\kappa\).) The same cancellation applies to the mechanistic numbers below, where the susceptible fraction \(f_{jt}\) carries the \(S_{jt}/N_{jt}\) factor. Consequently \(R_{0,j}^{\text{env}}\) measures the *invasion potential* of *V. cholerae* into a pathogen-free reservoir — the secondary infections a single introduction would seed before the reservoir has accumulated. It is **not** the operative environmental transmission during an established outbreak: once \(W/N_j\) is large compared with \(\kappa\) the dose-response saturates near unity, the marginal effect of additional shedding collapses, and the effective environmental transmission is far below the \(1/\kappa\)-scaled invasion value. \(R_{0,j}^{\text{env}}\) should therefore be read as an introduction-phase quantity, not as the realised environmental reproduction number mid-epidemic.
+The \(1/\kappa\) factor here is the *linearization* of the saturating per-capita dose-response \((W/N)/(\kappa+W/N)\) (Eq. \@ref(eq:foi-environment)) evaluated at the **disease-free equilibrium**, where the reservoir is empty (\(W\!\to\!0\)) and the population is fully susceptible (\(S_j\!\approx\!N_j\)): the derivative of the dose-response is \(\partial\,[(W/N_j)/(\kappa+W/N_j)]/\partial W = 1/(\kappa N_j)\), and multiplying by the \(S_j \approx N_j\) susceptibles it acts on gives \(1/\kappa\). The same cancellation applies to the mechanistic numbers below, where the susceptible fraction \(f_{jt}\) carries the \(S_{jt}/N_{jt}\) factor. Consequently \(R_{0,j}^{\text{env}}\) measures the *invasion potential* of *V. cholerae* into a pathogen-free reservoir — the secondary infections a single introduction would seed before the reservoir has accumulated. It is **not** the operative environmental transmission during an established outbreak: once \(W/N_j\) is large compared with \(\kappa\) the dose-response saturates near unity, the marginal effect of additional shedding collapses, and the effective environmental transmission is far below the \(1/\kappa\)-scaled invasion value. \(R_{0,j}^{\text{env}}\) should therefore be read as an introduction-phase quantity, not as the realised environmental reproduction number mid-epidemic.
 
 *Total basic reproductive number*
 
@@ -1193,31 +1211,33 @@ R_{0,j}
   = R_{0,j}^{\text{hum}} + R_{0,j}^{\text{env}}.
 \]
 
-This additive decomposition is **exact**, not an approximation: because both transmission routes — the human force of infection \(\Lambda\) and the environmental force of infection \(\Psi\) — deposit newly infected individuals into the *single* Exposed compartment \(E\), the next-generation transmission matrix \(F\) is rank one. The spectral radius of a rank-one matrix equals its trace, so \(R_{0,j}\) is simply the sum of the two route-specific contributions, with no square-root or dominant-eigenvalue coupling between them. This exactness is contingent on the current compartment topology (a single infection-entry compartment); if the infection-entry structure changes — e.g. separate exposed compartments per route — the next-generation matrix is no longer rank one and the decomposition must be re-derived as a dominant eigenvalue.
+This additive decomposition is **exact**, not an approximation: because both transmission routes — the human force of infection \(\Lambda\) and the environmental force of infection \(\Psi\) — deposit newly infected individuals into the *single* Exposed compartment \(E\), the next-generation transmission matrix \(F\) is rank one. The spectral radius of a rank-one matrix equals its trace, so \(R_{0,j}\) is simply the sum of the two route-specific contributions, with no square-root or dominant-eigenvalue coupling between them. (With separate exposed compartments per route the matrix would not be rank one, and \(R_{0,j}\) would be its dominant eigenvalue.)
 
-This \(R_{0,j}\) also drops two small losses. Background mortality \(d_j\) removes individuals from \(E\), \(I_1\) and \(I_2\), and including it would scale each route by factors of order \(\iota/(\iota+d_j)\) and \(\gamma_k/(\gamma_k+d_j)\). Cholera mortality does not act as an exit rate from \(I_1\): a fatal symptomatic onset is removed at onset and never enters \(I_1\) (Eq. \@ref(eq:p-fatal)), so it would multiply the symptomatic terms \(\sigma/\gamma_1\) and \(\zeta_1\sigma/\gamma_1\) by \((1-p^{\text{fatal}}_{jt})\), a reduction of about 3% at the median default \(p^{\text{fatal}}_{jt}\) (at most about 10%). The removal terms therefore use \(\iota\) and \(\gamma_{1},\gamma_{2}\) alone, and both omitted factors are close to 1 for cholera.
+The durations \(1/\gamma_k\) are those of continuous time. In the engine's daily steps a person leaves \(I_1\) with daily probability \(1-e^{-\gamma_1}\), so the expected time in \(I_1\) is \(1/(1-e^{-\gamma_1})\) days, 10.5 rather than 10 days at \(\gamma_1 = 0.1\) (2.5 rather than 2 days in \(I_2\) at \(\gamma_2 = 0.5\)), which raises the bracket of the human route by about 11% and that of the environmental route by about 5% at the default parameters (compare \(D_{\mathrm{hum}}\) in Eq. \@ref(eq:gen-time-human)).
+
+This \(R_{0,j}\) also drops two small losses. Background mortality \(d_{jt}\) removes individuals from \(E\), \(I_1\) and \(I_2\), and including it would scale each route by factors of order \(\iota/(\iota+d_{jt})\) and \(\gamma_k/(\gamma_k+d_{jt})\). Cholera mortality does not act as an exit rate from \(I_1\): a fatal symptomatic onset is removed at onset and never enters \(I_1\) (Eq. \@ref(eq:p-fatal)), so it would multiply the symptomatic terms \(\sigma/\gamma_1\) and \(\zeta_1\sigma/\gamma_1\) by \((1-p^{\text{fatal}}_{jt})\), a reduction of about 3% at the median default \(p^{\text{fatal}}_{jt}\) (at most about 10%). The removal terms therefore use \(\iota\) and \(\gamma_{1},\gamma_{2}\) alone, and both omitted factors are close to 1 for cholera.
 
 ### Interpretation
 
 * **\(R_{0,j}^{\text{hum}}\)** dominates in settings with high baseline contact (\(\beta_{j0}^{\text{hum}}\)) and short infectious periods.  
-* **\(R_{0,j}^{\text{env}}\)** grows when WASH access is poor (\(\theta_j\!\to\!0\)) and pathogen survival is long (\(\widehat{\delta}_j \approx 1/196\)).
+* **\(R_{0,j}^{\text{env}}\)** grows when WASH access is poor (\(\theta_j\!\to\!0\)) and pathogen survival is long (small \(\widehat{\delta}_j\), \(1/200\;\text{day}^{-1}\) in the default configuration).
   Because the WASH factor appears squared, improving basic services reduces both contamination and ingestion, driving \(R_{0,j}^{\text{env}}\) down rapidly.
 
-\(R_{0,j}\) is a strictly **within-patch** quantity: the stated convention zeroes cross-border travel, so each \(R_{0,j}\) describes invasion in patch \(j\) treated in isolation. The per-patch \(R_{0,j}\) values therefore **cannot be summed or averaged into a single metapopulation \(R_0\)** — that operation has no epidemiological meaning here. A true network-level \(R_0\) would be the spectral radius of the *full* multi-patch next-generation matrix, in which patches are coupled through the mobility terms \(\tau_i\pi_{ij}\) (Eq. \@ref(eq:foi-human)) and through any shared environmental exposure; that coupled eigenvalue is not computed in this spec. The \(R_{0,j}\) reported here are patch-isolated reference scales, and metapopulation-level invasion should be assessed from the coupled system directly rather than aggregated from them.
+\(R_{0,j}\) is a strictly **within-patch** quantity: the stated convention zeroes cross-border travel, so each \(R_{0,j}\) describes invasion in patch \(j\) treated in isolation. The per-patch \(R_{0,j}\) values therefore **cannot be summed or averaged into a single metapopulation \(R_0\)** — that operation has no epidemiological meaning here. A true network-level \(R_0\) would be the spectral radius of the *full* multi-patch next-generation matrix, in which patches are coupled through the mobility terms \(\tau_i\pi_{ij}\) (Eq. \@ref(eq:foi-human)) and through any shared environmental exposure; MOSAIC does not compute that coupled eigenvalue. The \(R_{0,j}\) reported here are patch-isolated reference scales, and metapopulation-level invasion should be assessed from the coupled system directly rather than aggregated from them.
 
-These patch-specific numbers serve as a reference scale for the effective reproductive numbers reported later. They provide an upper ceiling only **conditionally** — when the susceptible fraction satisfies \(f_{jt}\le 1\) and the time-varying rates stay at or below baseline (\(\beta_{jt}\le\beta_{j0}\), \(\delta_{jt}\ge\widehat{\delta}_j\)); seasonal/suitability forcing can push \(\beta_{jt}>\beta_{j0}\) (and \(\delta_{jt}<\widehat{\delta}_j\)) at peak season, in which case the mechanistic \(R_{jt}^{\mathrm{mech}}\) can exceed \(R_{0,j}\) (see the mechanistic-number section below).
+These patch-specific numbers serve as a reference scale for the effective reproductive numbers reported later. They provide an upper ceiling only **conditionally** — when the susceptible fraction satisfies \(f_{jt}\le 1\) and the time-varying transmission rates stay at or below baseline (\(\beta_{jt}\le\beta_{j0}\); the decay always satisfies \(\delta_{jt}\ge\widehat{\delta}_j\)); seasonal and suitability forcing can push \(\beta_{jt}>\beta_{j0}\) at peak season, in which case the mechanistic \(R_{jt}^{\mathrm{mech}}\) can exceed \(R_{0,j}\) (see the mechanistic-number section below).
 
 
 
 
 ## The mechanistic effective reproductive number \(R_{jt}^{\mathrm{mech}}\)
 
-The model spec defines **two distinct effective-reproductive-number estimands** that answer different questions and will **not** be numerically equal in general (of these, only the Cori estimator is computed by the calibration pipeline — see the note in the basic reproductive number section above):
+We distinguish **two effective-reproductive-number estimands** that answer different questions and will **not** be numerically equal in general (MOSAIC computes only the Cori estimator; see the note in the basic reproductive number section above):
 
 * **\(R_{jt}^{\mathrm{mech}}\)** (this section) — the *mechanistic* (next-generation-matrix–scaled) number. It is the basic reproductive number \(R_{0,j}\) re-evaluated with the current susceptible fraction \(f_{jt}=(1-\tau_j)S_{jt}/N_{jt}\), the time-varying transmission rates \(\beta_{jt}^{\text{hum}},\beta_{jt}^{\text{env}}\), and the time-varying environmental decay \(\delta_{jt}\). It is a *forward* quantity derived from the model's parameters and current state, and answers: *given the model mechanism and the present state, how many secondary infections does a typical case produce?*
 * **\(R_{jt}^{\mathrm{cori}}\)** (next section) — the *Cori* instantaneous estimator (Cori et al. 2013), computed from the realised route incidence and route-specific generation-interval kernels, as \(R_{jt}^{\mathrm{hum}} + R_{jt}^{\mathrm{env}}\). It is a *backward/observational* quantity and answers: *given the incidence trajectory and an assumed generation interval, what reproductive number is consistent with the observed growth?*
 
-The two are different estimands, not two estimators of the same number. The mechanistic form documented below comes in an **intrinsic** variant (resident–resident transmission only) and an **extrinsic** variant (adding cross-border importation); it is provided as **reference theory** and is not produced by `run_MOSAIC()`, which reports the Cori estimator of the next section.
+The two are different estimands, not two estimators of the same number. The mechanistic form documented below comes in an **intrinsic** variant (resident–resident transmission only) and an **extrinsic** variant (adding cross-border importation); it is provided as **reference theory**, and MOSAIC does not compute it. Like \(R_{0,j}^{\text{hum}}\), its human-route terms are written for the reference case \(\alpha_1 = \alpha_2 = 1\) of Eq. \@ref(eq:foi-human); under the engine's exponents the human transmission per infection depends on prevalence, scaling with \(I^{\alpha_1-1}\) (see the caveats of the Cori section), and the durations are the continuous-time ones discussed above.
 
 ### Intrinsic mechanistic number \(R_{jt}^{\mathrm{mech,intr}}\)
 
@@ -1249,7 +1269,7 @@ f_{jt}
 \[
 R_{jt}^{\mathrm{mech,intr}}
   = f_{jt}\Bigl[
-        \beta_{jt}^{\text{hum}}
+        \beta_{jt}^{\text{hum}}\,(1-\tau_j)
         \Bigl(\frac{\sigma}{\gamma_1}
               +\frac{1-\sigma}{\gamma_2}\Bigr)
       + \frac{\beta_{jt}^{\text{env}}\,(1-\theta_j)^{2}}
@@ -1259,7 +1279,7 @@ R_{jt}^{\mathrm{mech,intr}}
     \Bigr].
 \]
 
-When \(R_{jt}^{\mathrm{mech,intr}}<1\) local transmission would fade out in the absence of new importations.
+The factor \((1-\tau_j)\) of the human term is the share of the location's infectious residents who stay at home; it is close to 1, since \(\tau_j < 10^{-3}\) per day in the default configuration. When \(R_{jt}^{\mathrm{mech,intr}}<1\) local transmission would fade out in the absence of new importations.
 
 ---
 
@@ -1278,7 +1298,7 @@ The **extrinsic** mechanistic number augments the human‐to‐human term with i
 \[
 R_{jt}^{\mathrm{mech,extr}}
   = f_{jt}\Bigl[
-        \beta_{jt}^{\text{hum}}
+        \beta_{jt}^{\text{hum}}\,(1-\tau_j)
         \bigl(1+\Phi_{jt}\bigr)
         \Bigl(\frac{\sigma}{\gamma_1}
               +\frac{1-\sigma}{\gamma_2}\Bigr)
@@ -1292,8 +1312,8 @@ R_{jt}^{\mathrm{mech,extr}}
 *Key points*
 
 * \(R_{jt}^{\mathrm{mech,extr}} \ge R_{jt}^{\mathrm{mech,intr}}\); equality holds when imported prevalence is negligible \((\Phi_{jt}\approx0)\).
-* **The linear \((1+\Phi_{jt})\) add-in is an \(\alpha_1=1\) approximation.** In the human force of infection (Eq. \@ref(eq:foi-human)) the resident and imported infectious pressures are summed *inside* a bracket raised to the exponent \(\alpha_1\), i.e. \([(1-\tau_j)(I_{1,jt}+I_{2,jt}) + \sum_{i\neq j}\pi_{ij}\tau_i(I_{1,it}+I_{2,it})]^{\alpha_1}\). Factoring out the resident term gives a multiplier of \((1+\Phi_{jt})^{\alpha_1}\), not \((1+\Phi_{jt})\). With \(\alpha_1\) pinned at \(0.27\) the concave exponent substantially damps the import contribution, so the linear form here **overstates** it. The exact mechanistic multiplier is \((1+\Phi_{jt})^{\alpha_1}\); the linear expression above is retained only as the \(\alpha_1=1\) limiting case. For spatial settings where importation matters, note that the Cori estimator \(R_{jt}^{\mathrm{cori}}\) (next section) does not resolve this either: it reads transmission from local incidence, so imported infectiousness is not in its denominator and infections caused by visitors are credited to local infectiousness, and the \(\alpha_1\) exponent makes its human-route value depend on prevalence (see the caveats there).
-* When \(f_{jt}\le 1\) **and** \(\beta_{jt}^{\text{hum}}\le\beta_{j0}^{\text{hum}}\), \(\beta_{jt}^{\text{env}}\le\beta_{j0}^{\text{env}}\), the mechanistic numbers are bounded above by the local basic value \(R_{0,j}\). This bound is **conditional**: seasonal/suitability forcing can drive \(\beta_{jt}>\beta_{j0}\) at peak season (and \(\delta_{jt}<\widehat{\delta}_j\) raises the environmental term), so \(R_{jt}^{\mathrm{mech}}\) can *exceed* \(R_{0,j}\) during favourable periods. There is no unconditional ceiling at \(R_{0,j}\).
+* **The linear \((1+\Phi_{jt})\) add-in is an \(\alpha_1=1\) approximation.** In the human force of infection (Eq. \@ref(eq:foi-human)) the resident and imported infectious pressures are summed *inside* a bracket raised to the exponent \(\alpha_1\), i.e. \([(1-\tau_j)(I_{1,jt}+I_{2,jt}) + \sum_{i\neq j}\pi_{ij}\tau_i(I_{1,it}+I_{2,it})]^{\alpha_1}\). Factoring out the resident term gives a multiplier of \((1+\Phi_{jt})^{\alpha_1}\), not \((1+\Phi_{jt})\). With \(\alpha_1\) fixed at \(0.27\) in the default calibration the concave exponent substantially damps the import contribution, so the linear form here **overstates** it. The exact mechanistic multiplier is \((1+\Phi_{jt})^{\alpha_1}\); the linear expression above is retained only as the \(\alpha_1=1\) limiting case. For spatial settings where importation matters, note that the Cori estimator \(R_{jt}^{\mathrm{cori}}\) (next section) does not resolve this either: it reads transmission from local incidence, so imported infectiousness is not in its denominator and infections caused by visitors are credited to local infectiousness, and the \(\alpha_1\) exponent makes its human-route value depend on prevalence (see the caveats there).
+* When \(f_{jt}\le 1\) **and** \(\beta_{jt}^{\text{hum}}\le\beta_{j0}^{\text{hum}}\), \(\beta_{jt}^{\text{env}}\le\beta_{j0}^{\text{env}}\), the intrinsic number is bounded above by the local basic value \(R_{0,j}\) (the decay always satisfies \(\delta_{jt}\ge\widehat{\delta}_j\)). This bound is **conditional**: seasonal and suitability forcing can drive \(\beta_{jt}>\beta_{j0}\) at peak season, and importation adds the factor \(1+\Phi_{jt}\) to the extrinsic number, so \(R_{jt}^{\mathrm{mech}}\) can *exceed* \(R_{0,j}\). There is no unconditional ceiling at \(R_{0,j}\).
 
 
 
@@ -1364,7 +1384,7 @@ where $\widehat{W}$ is the reservoir (in normalised shedding units) implied by p
 \[
 \mathbb{E}[g^{\mathrm{env}}] \approx \frac{1}{\iota} + \frac{w_1\sigma/\gamma_1^{2} + w_2(1-\sigma)/\gamma_2^{2}}{w_1\sigma/\gamma_1 + w_2(1-\sigma)/\gamma_2} + \frac{1}{\delta},
 \]
-so the survival term $1/\delta_{jt}$ (from `decay_days_short` $\approx 16$ d at low suitability to `decay_days_long` $\approx 200$ d at high suitability) dominates: environmental generation intervals are tens to hundreds of days, against about ten days for the human route (Figure \@ref(fig:generation-time)). A single human-timed kernel applied to waterborne transmission therefore compresses $R$ strongly toward 1: the same growth rate implies a much larger $R$ under a long generation interval. (The survival bound used here, `decay_days_long` $=200$ d in the default configuration, is the value sampled around; the $R_{0,j}$ section's worst case of 196 d is the modal upper bound of the same prior.)
+so the survival term $1/\delta_{jt}$ (from `decay_days_short` $\approx 16$ d at low suitability to `decay_days_long` $\approx 200$ d at high suitability) dominates: environmental generation intervals are tens to hundreds of days, against about ten days for the human route (Figure \@ref(fig:generation-time)). A single human-timed kernel applied to waterborne transmission therefore compresses $R$ strongly toward 1: the same growth rate implies a much larger $R$ under a long generation interval. (`decay_days_long` is 200 days in the default configuration, the survival behind the $R_{0,j}$ section's \(\widehat{\delta}_j\); its prior median is about 197 days.)
 
 ```{r generation-time, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', out.width='95%', fig.cap='Route generation-interval kernels at the default timing parameters. Orange: human-to-human route. Teal and blue: environmental route at fast decay (low suitability, 1/decay\\_days\\_short) and slow decay (high suitability, 1/decay\\_days\\_long). Vertical lines mark each kernel mean. The square-root probability axis keeps the long environmental tail visible.'}
 knitr::include_graphics("figures/generation_time_routes.png")
@@ -1377,41 +1397,36 @@ People already latent or infectious when the simulation starts cause infections 
 Three caveats apply to the reported values:
 
 * $R_{jt}^{\mathrm{cori}}$ is computed on **simulated** incidence, so it describes the model trajectory (and is comparable to a surveillance-derived Cori estimate computed the same way). It is not a first-principles invasion threshold.
-* The renewal equation assumes transmission is linear in infectiousness. The human force of infection uses $I^{\alpha_1}$ with $\alpha_1\approx0.27$, so $R^{\mathrm{hum}}_{jt} \propto S_{jt}\,I_{jt}^{\alpha_1-1}/N_{jt}^{\alpha_2}$: it *rises* as prevalence falls (about sevenfold for a tenfold drop in prevalence) and peaks in inter-epidemic troughs, so it must not be compared across prevalence levels. The environmental dose saturates when $W/N$ approaches $\kappa$, which genuinely lowers $R^{\mathrm{env}}_{jt}$ during large outbreaks. Both route values are therefore trajectory descriptors, not per-contact constants.
+* The renewal equation assumes transmission is linear in infectiousness. The human force of infection uses $I^{\alpha_1}$ with $\alpha_1\approx0.27$, so $R^{\mathrm{hum}}_{jt} \propto S_{jt}\,I_{jt}^{\alpha_1-1}/N_{jt}^{\alpha_2}$: it *rises* as prevalence falls (about fivefold for a tenfold drop in prevalence at $\alpha_1 = 0.27$, since $10^{0.73} \approx 5.4$) and peaks in inter-epidemic troughs, so it must not be compared across prevalence levels. The environmental dose saturates when $W/N$ approaches $\kappa$, which genuinely lowers $R^{\mathrm{env}}_{jt}$ during large outbreaks. Both route values are therefore trajectory descriptors, not per-contact constants.
 * Infectiousness imported through mobility ($\tau_i\pi_{ij}$) is not in $\Lambda_{jt}$ (and residents' travel away is not removed from it); the estimate uses local incidence only, so in importation-driven patches $R^{\mathrm{hum}}_{jt}$ credits visitors' transmission to local infectiousness.
 
-The pipeline reports $R^{\mathrm{hum}}_{jt}$, $R^{\mathrm{env}}_{jt}$ and their sum through `calc_Reff()` and `add_reproductive_numbers()` in MOSAIC-pkg (the latter also re-simulates the posterior members for a credible interval and a per-member peak statistic).
+MOSAIC computes $R^{\mathrm{hum}}_{jt}$, $R^{\mathrm{env}}_{jt}$ and their sum post hoc: `add_reproductive_numbers()` applies `calc_Reff()` to the output directory of a finished calibration (`run_MOSAIC()` does not call it). It writes the values by location, day and estimand to `3_results/posterior/reproductive_numbers.csv` (and `.rds`), with figures in `3_results/figures/reproductive_number/`. By default it evaluates the renewal equations on the weighted-median route incidence of the posterior ensemble, which gives a central line; its credible-interval columns stay empty for the strided trajectories that a calibration saves by default. With `recompute_ci = TRUE` it computes $R$ for every posterior member and reports the medoid member's values with per-day weighted quantiles across members, and the distribution of each member's peak 7-day $R$. This needs a calibration run with `control$io$persist_ensemble_arrays = TRUE`, for which `run_MOSAIC()` captures each member's route incidence, decay rates and initial stocks; they are checked against the member's saved cases and used directly, and an ensemble saved without them is re-simulated from its members' seeds, with a check that the re-simulation reproduces the saved cases. Each route's value is reported only on days whose infectiousness ($\Lambda^{\mathrm{hum}}_{jt}$ or $\Lambda^{\mathrm{env}}_{jt}$) reaches `infectiousness_floor`, by default one effective past infection, which suppresses the spike of the first days and the ratios of near-empty troughs (a floor of 0 gives the unguarded estimator). A route below the floor contributes zero to $R^{\mathrm{cori}}_{jt}$ on a day without infections of its own, and leaves it unreported on a day with some.
 
-> **Legacy kernel.** `get_generation_time_distribution()` in MOSAIC-pkg still tabulates a *fixed* $\mathrm{Gamma}(\text{shape}=0.5,\ \text{rate}=0.1)$ kernel (mean $\approx 5$ days) for the model-input tables:
-> \begin{equation}
-> g(\cdot) \sim \text{Gamma}(\text{shape} = 0.5,\ \text{rate} = 0.1).
-> (\#eq:generation-time)
-> \end{equation}
-> It is not derived from the model's parameters and is not used for $R_{jt}^{\mathrm{cori}}$. Earlier MOSAIC versions computed $R_{jt}^{\mathrm{cori}}$ with a single moment-matched Gamma kernel of mean $1/\iota + 1/\gamma_{\mathrm{eff}}$ applied to total incidence; that kernel omitted the environmental survival delay and used the mean infectious duration rather than the transmission-weighted mean infectious age, which pulled $R_{jt}^{\mathrm{cori}}$ toward $1$ wherever waterborne transmission dominates.
+The fixed $\mathrm{Gamma}(\text{shape}=0.5,\ \text{rate}=0.1)$ generation-time table (mean 5 days) that `get_generation_time_distribution()` writes for the model inputs is not derived from the model's parameters, and no reproductive-number calculation uses it.
 
 
 
-## Initial conditions
+## Initial conditions {#initial-conditions}
 
-The default MOSAIC configuration begins on 1 January 2018 (`config_default` v7.0 and `priors_default` v18.0, MOSAIC-pkg v0.103.0; earlier versions began on 1 January 2023), so each compartment must be initialised at $t = 0$. The start is the earliest date of the production environmental suitability series $\psi_{jt}$, and it adds five years before the WHO dashboard's weekly series, which is uniformly available across the AFRO region only from January 2023. Those five years come from the other sources of the [surveillance reconciliation](#surveillance-reconciliation): of the 2018--2022 country-weeks that carry a case count, 57% are weekly counts of the Johns Hopkins back-history, 6% AI-extracted weekly counts or documented zeros, 1% supplementary line lists and 35% imputed weeks of the AI pipeline, which spread an annual or multi-week total over weeks along a seasonal template. The likelihood scores each day at its confidence weight, which averages 0.81 over the 2018--2022 case cells (0.48 over the imputed ones) and 0.95 from 2023 onward. Two caveats apply to this part of the window. First, 35% of its case cells are imputed, against 1.8% from 2023 onward. Second, its deaths are under-captured: the surveillance deaths of 2018--2022 are 0.79 of the WHO annual totals (Cameroon 0.28, Kenya 0.40, Zimbabwe 0.49), against 1.02 over 2023--2025. A calibration scores deaths over the whole scored window unless `control$likelihood$deaths_score_start` sets a later start.
+The default MOSAIC configuration (`config_default` v8.0, with the priors `priors_default` v19.0) runs from 1 January 2018 to 1 July 2027, with surveillance data up to 22 November 2026, so each compartment must be initialised at $t = 0$, on 1 January 2018. The start is the earliest date of the production environmental suitability series $\psi_{jt}$, and it adds five years before the WHO dashboard's weekly series, which is uniformly available across the AFRO region only from January 2023. Those five years come from the other sources of the [surveillance reconciliation](#surveillance-reconciliation): of the 2018--2022 country-weeks that carry a case count, 35% are weekly counts of the Johns Hopkins back-history, 34% AI-extracted weekly counts or documented zeros, 1% supplementary line lists and 30% imputed weeks of the AI pipeline, which either infer a zero (18%) or spread an annual or multi-week total over weeks along a seasonal template (13%). The likelihood scores each day at its confidence weight, which averages 0.82 over the 2018--2022 case cells (0.58 over the imputed ones) and 0.87 from 2023 onward. Two caveats apply to this part of the window. First, 30% of its case cells are imputed, against 17% from 2023 onward; seasonal-template reconstructions make up 13% of the earlier cells and 2% of the later ones, where most imputed cells are inferred zeros. Second, its deaths are under-captured: the surveillance deaths of 2018--2022 are 0.74 of the WHO annual totals (Cameroon 0.29, Kenya 0.16, Zimbabwe 0.49), against 1.0 over 2023--2025. A calibration scores deaths over the whole scored window unless `control$likelihood$deaths_score_start` sets a later start.
 
-The initial-condition priors are estimated at the simulation start, so the seeding epoch $t_0$ is the start date itself (1 January 2018 for the default configuration). Versions of MOSAIC-pkg before v0.100.1 estimated them at the month within the first year in which the most countries reported active cases (1 February 2023, when the default window began in 2023), which left countries whose outbreaks were already under way on the start date without initial infections. Rather than treating the initial counts as free fit parameters, we derive informative per-country priors on the *proportions* of the population in each compartment from independent data sources, then sample the priors as part of the BFRS workflow and normalise so that the six proportions sum to unity within each location. The Monte Carlo draws behind the $E$, $I$, $R$ and $S$ priors use a seed derived from each country's code, so rebuilding the priors from the same inputs reproduces them exactly.
+The initial-condition priors are estimated at the simulation start, so the seeding epoch $t_0$ is the start date itself (1 January 2018 for the default configuration). Rather than treating the initial counts as free fit parameters, we derive informative per-country priors on the *proportions* of the population in each compartment from independent data sources. Calibration samples $V_1$, $V_2$, $E$, $I$ and $R$ from these priors, takes $S$ as the residual and converts the proportions to counts (see the end of this section). The Monte Carlo draws behind the $E$, $I$, $R$ and $S$ priors use a seed derived from each country's code, so rebuilding the priors from the same inputs reproduces them exactly.
 
 ### Vaccinated initial conditions ($V_1, V_2$)
 
-The proportions in $V_1$ and $V_2$ at $t = 0$ are derived from each country's OCV campaign history before $t_0$ as recorded in the campaign log of the [GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc): the doses of each campaign round administered before $t_0$, while a request none of whose rounds reports its doses enters through its deliveries before $t_0$, counted as first-round doses. Campaigns are classified by vaccine product: single-dose Euvichol-S campaigns contribute only to $V_1$, while for all other products (and campaigns with no recorded product) the first and second rounds of each campaign are paired within the request that records them. As in the engine (Equation \@ref(eq:system)), only effective doses enter a vaccinated compartment: the fraction $\phi_1$ of first-round doses enters $V_1$. Second-round doses are capped at the number of effective first-dose recipients, $\phi_1$ times the first-round doses, and move the fraction $\phi_2$ of their recipients from $V_1$ to $V_2$, with $\phi_1$ and $\phi_2$ at their prior means. Each round then contributes a residual immune fraction at $t = 0$, its effective coverage multiplied by an exponential waning factor $e^{-\omega_k \Delta t}$ where $\omega_k$ is the per-dose waning rate (Equation \@ref(eq:effectiveness)) and $\Delta t$ is the time from the onset of protection, 14 days after the round, to $t_0$. The number of dose recipients is capped at 70% of the population, consistent with reported maximum reachable coverage in mass-administration settings (Abubakar et al. 2018). The resulting means are then moment-matched to Beta priors with coefficient of variation 0.40 to honestly reflect campaign-record uncertainty:
+The proportions in $V_1$ and $V_2$ at $t = 0$ are derived from each country's OCV campaign history before $t_0$ as recorded in the campaign log of the [GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc): the doses of each campaign round administered before $t_0$, while a request none of whose rounds reports its doses enters through its deliveries before $t_0$, counted as first-round doses. Campaigns are classified by vaccine product: single-dose Euvichol-S campaigns contribute only to $V_1$, while for all other products (and campaigns with no recorded product) the first and second rounds of each campaign are paired within the request that records them. As in the engine (Equation \@ref(eq:system)), only effective doses enter a vaccinated compartment: the fraction $\phi_1$ of first-round doses enters $V_1$. Second-round doses are capped at the number of effective first-dose recipients, $\phi_1$ times the first-round doses, and move the fraction $\phi_2$ of their recipients from $V_1$ to $V_2$, with $\phi_1$ and $\phi_2$ at their prior means. Each round then contributes a residual immune fraction at $t = 0$, its effective coverage multiplied by an exponential waning factor $e^{-\omega_k \Delta t}$ where $\omega_k$ is the per-dose waning rate (Equation \@ref(eq:effectiveness)) and $\Delta t$ is the time from the onset of protection, 14 days after the round, to $t_0$. The number of dose recipients is capped at 70% of the population, consistent with the highest coverage reported for mass campaigns (for example, 82% of the target population with at least one dose and 67% with two in Kalemie, Democratic Republic of the Congo; [Massing et al. 2018](https://doi.org/10.1371/journal.pntd.0006369)). The resulting means are then moment-matched to Beta priors with coefficient of variation 0.40 to honestly reflect campaign-record uncertainty:
 
 $$
 \text{prop}V_{1,j} \sim \text{Beta}(s_{1,j}^{V_1},\ s_{2,j}^{V_1}), \quad \text{prop}V_{2,j} \sim \text{Beta}(s_{1,j}^{V_2},\ s_{2,j}^{V_2}),
 $$
 
-with shape parameters $(s_1, s_2)$ derived per country (e.g. for Zambia the prior means are approximately 0.016 for $V_1$ and 0.015 for $V_2$). At the 2018 start, 13 countries have doses before $t_0$, and the prior mean of $\text{prop}V_{1,j}$ ranges from about 0.1% (Ethiopia) to 19% of the population (South Sudan); only Nigeria (0.3%) and Zambia (1.5%) have second-round doses before $t_0$, and so a data-based $\text{prop}V_{2,j}$. A country with no doses before $t_0$ keeps the weakly informative template priors $\text{Beta}(0.5, 49.5)$ for $\text{prop}V_{1,j}$ and $\text{Beta}(0.5, 99.5)$ for $\text{prop}V_{2,j}$ (means 1% and 0.5%, modes at zero), as does either compartment that receives no effective doses (e.g. $V_2$ in a country whose campaigns were all single-dose or report no second-round doses). At the 2018 start 27 countries carry the template for $V_1$ and 38 for $V_2$, which places about 8 million people in $V_1$ and $V_2$ where the campaign log has no doses for them: 4.1 million in $V_1$, in the countries without doses before $t_0$, and 4.05 million in $V_2$, in the countries without second-round doses before $t_0$. This replaces the static Beta priors used in earlier MOSAIC versions, which placed identical, weakly informative shapes on $V_1$ and $V_2$ regardless of country history.
+with shape parameters $(s_1, s_2)$ derived per country (e.g. for Zambia the prior means are approximately 0.016 for $V_1$ and 0.015 for $V_2$). At the 2018 start, 13 countries have doses before $t_0$, and the prior mean of $\text{prop}V_{1,j}$ ranges from about 0.1% (Ethiopia) to 19% of the population (South Sudan); only Nigeria (0.3%) and Zambia (1.5%) have second-round doses before $t_0$, and so a data-based $\text{prop}V_{2,j}$. A country with no doses before $t_0$ keeps the weakly informative template priors $\text{Beta}(0.5, 49.5)$ for $\text{prop}V_{1,j}$ and $\text{Beta}(0.5, 99.5)$ for $\text{prop}V_{2,j}$ (means 1% and 0.5%, modes at zero), as does either compartment that receives no effective doses (e.g. $V_2$ in a country whose campaigns were all single-dose or report no second-round doses). At the 2018 start 27 countries carry the template for $V_1$ and 38 for $V_2$, which places about 8 million people in $V_1$ and $V_2$ where the campaign log has no doses for them: 4.1 million in $V_1$, in the countries without doses before $t_0$, and 4.05 million in $V_2$, in the countries without second-round doses before $t_0$.
 
-The vaccinated initial conditions carry three further approximations, which we disclose here and plan to remove after MOSAIC 1.0 by deriving $V_1$ and $V_2$ from the same delivery-dated dose series as $\nu_{1,jt}$ and $\nu_{2,jt}$ (an expected-value replay of the engine's vaccination step):
+The vaccinated initial conditions carry three further approximations. Each would disappear if $V_1$ and $V_2$ were derived from the same delivery-dated dose series as $\nu_{1,jt}$ and $\nu_{2,jt}$ (an expected-value replay of the engine's vaccination step):
 
 - *Second-round effectiveness.* Capping second-round doses at the effective first-dose recipients applies vaccine effectiveness twice, whereas the engine moves about $\phi_2$ times the second doses from $V_1$ to $V_2$, up to the $V_1$ stock (see [Estimating vaccination rates](#estimating-vaccination-rates)). For campaigns whose second round reached 90--100% of the first, the initial $V_2$ is therefore about 12--21% below what the engine produces from the same doses; $V_1 + V_2$ is unchanged.
 - *Rounds filed under different requests.* Rounds are paired only within one request, so a second round filed under a request of its own enters $V_2$ without leaving $V_1$. Relative to pairing them, this adds about 0.66 million people at the 2018 start for Nigeria's requests 2017-I11 and 2017-I14, and about 0.22 million for Zambia's 2016-I04 and 2016-I08.
-- *Doses counted twice at $t_0$.* The initial conditions count every round administered before $t_0$ in full, while $\nu_{jt}$ releases each request's shipped doses from their delivery dates at 20,000 a day, so doses released after $t_0$ from deliveries made before it are counted in both. At the 2018 start this concerns Nigeria's request 2017-I14 (256,900 doses after $t_0$, all second doses, which move people from $V_1$ to $V_2$ but add no protected people) and South Sudan's 2017-G04 (37,800 doses, about 30,000 people, 0.3% of the population). At a 2023 start the overlap is larger: Malawi's single-dose request 2022-I13 alone counts about 1.4 million people, nearly 7% of the population, in both.
+- *Doses counted twice at $t_0$.* The initial conditions count every round administered before $t_0$ in full, while $\nu_{jt}$ releases each request's shipped doses from their delivery dates at 20,000 a day, so doses released after $t_0$ from deliveries made before it are counted in both. At the 2018 start this concerns Nigeria's request 2017-I14 (256,900 doses after $t_0$, all second doses, which move people from $V_1$ to $V_2$ but add no protected people) and South Sudan's 2017-G04 (37,800 doses, about 30,000 people, 0.3% of the population). The overlap depends on the start date and is larger for a start that follows a large campaign closely.
 
 ### Susceptible and recovered initial conditions ($S, R$)
 
@@ -1433,23 +1448,25 @@ and the resulting per-country values are fit to a Beta prior. Across the 40 MOSA
 
 ### Exposed and infected initial conditions ($E, I_1, I_2$)
 
-The proportions in $E$ and the combined infectious pool $I = I_1 + I_2$ at $t = 0$ are derived from the reported cases in a 28-day window straddling $t_0$ (the 14 days before it and the 14 days from it onward) by inverting the observation pipeline (Equation \@ref(eq:reported-cases)): a case reported on day $d$ is a symptomatic onset on day $d - l_{\text{cases}}$, and all onsets, symptomatic and asymptomatic, number $\text{reported cases} \times \chi^{\text{end}} / (\rho\,\sigma)$. The window straddles $t_0$ because surveillance is reported weekly, so a country whose outbreak is under way at $t_0$ can report no cases in the days just before it (several did at the former 1 January 2023 start). Only dated reports enter the window (`est_initial_E_I()` 1.3.0, MOSAIC-pkg v0.103.0). Where the window holds any observed or reconstructed count, an observed zero included, its imputed rows are set aside: an imputed row spreads an annual or multi-week total along a seasonal template, so its date is not a report date and its level can sit several-fold off the observed weeks around it (Kenya's imputed weeks in late December 2017 ran at about 290 cases a week, between observed weeks of 44 and 101). A window without such a count is read from its imputed rows if they follow the country's own seasonal template; such countries are listed in `priors_default$metadata$imputed_window_fallback` (Ethiopia at the 2018 start), and imputed rows that borrow a regional seasonal shape never count. With $\lambda_j$ the resulting mean daily onset rate over the window days that carry a count (a day without one is unobserved, not a zero),
+The proportions in $E$ and the combined infectious pool $I = I_1 + I_2$ at $t = 0$ are derived from the reported cases in a 28-day window straddling $t_0$ (the 14 days before it and the 14 days from it onward) by inverting the observation pipeline (Equation \@ref(eq:reported-cases)): a case reported on day $d$ is a symptomatic onset on day $d - l_{\text{cases}}$, and all onsets, symptomatic and asymptomatic, number $\text{reported cases} \times \chi^{\text{end}} / (\rho\,\sigma)$. The window straddles $t_0$ because surveillance is reported weekly, so a country whose outbreak is under way at $t_0$ can report no cases in the days just before it. Only dated reports enter the window. Where the window holds any observed or reconstructed count, an observed zero included, its imputed rows are set aside: an imputed row either infers a zero or spreads an annual or multi-week total along a seasonal template, so its date is not a report date and its level is a modelled value rather than a count. A window without such a count is read from its imputed rows if they follow the country's own seasonal template; such countries are listed in `priors_default$metadata$imputed_window_fallback` (Ethiopia at the 2018 start), and imputed rows that borrow a regional seasonal shape never count. With $\lambda_j$ the resulting mean daily onset rate over the window days that carry a count (a day without one is unobserved, not a zero),
 
 $$
 E_{j} \;=\; \frac{\lambda_j}{1 - e^{-\iota}},
 $$
 
-the exposed stock in balance with that onset rate under the engine's daily progression probability $1 - e^{-\iota}$ (a reported case has already left $E$, so $E$ is not built from the reports themselves). $I_j$ is the sum of the onsets reported before $t_0$ that have not yet recovered by $t_0$, each surviving with daily probability $e^{-\gamma_1}$ for the symptomatic share $\sigma$ and $e^{-\gamma_2}$ for the rest; onsets the reports before $t_0$ cannot place (those in the last $l_{\text{cases}}$ days before $t_0$, which are reported on or after it, those on window days before $t_0$ without a count, and those older than the window) are filled in at the same rate $\lambda_j$, so reports from $t_0$ onward enter only through $\lambda_j$. Each of 1000 Monte Carlo draws samples $\sigma$, $\iota$, $\gamma_1$, $\gamma_2$, $\rho$, $\chi^{\text{end}}$ and $l_{\text{cases}}$ from their priors. The Beta prior for each country keeps the Monte Carlo mean $m$ and is given a 95% interval of approximately $[m/10,\ 10m]$ on the logit scale, reflecting the combined uncertainty of the reporting chain and the dwell times. Per-country prior medians vary by orders of magnitude across the AFRO region, in line with the surveillance signal. The combined $I$ is split into $I_1$ and $I_2$ at $t = 0$ by a binomial draw with the symptomatic proportion $\sigma$ as the probability.
+the exposed stock in balance with that onset rate under the engine's daily progression probability $1 - e^{-\iota}$ (a reported case has already left $E$, so $E$ is not built from the reports themselves). $I_j$ is the sum of the onsets reported before $t_0$ that have not yet recovered by $t_0$, each surviving with daily probability $e^{-\gamma_1}$ for the symptomatic share $\sigma$ and $e^{-\gamma_2}$ for the rest. The onsets that the reports before $t_0$ cannot place are filled in at the same rate $\lambda_j$: those that join $I$ from $l_{\text{cases}}$ days before $t_0$ up to $t_0$ itself, which are reported on or after $t_0$ (the engine draws a day's recoveries before that day's onsets join $I$, so the onsets that join $I$ at $t_0$ are all still in it), those on window days before $t_0$ without a count, and those older than the window. Reports from $t_0$ onward therefore enter only through $\lambda_j$, and under constant incidence $I_j$ is the infectious stock that the engine holds in balance with the onsets,
+$$
+I_j \;=\; \lambda_j\left[\frac{\sigma}{1-e^{-\gamma_1}} + \frac{1-\sigma}{1-e^{-\gamma_2}}\right].
+$$
+Each of 1000 Monte Carlo draws samples $\sigma$, $\iota$, $\gamma_1$, $\gamma_2$, $\rho$, $\chi^{\text{end}}$ and $l_{\text{cases}}$ from their priors. The Beta prior for each country keeps the Monte Carlo mean $m$ and is given a 95% interval of approximately $[m/10,\ 10m]$ on the logit scale, reflecting the combined uncertainty of the reporting chain and the dwell times. Per-country prior medians vary by orders of magnitude across the AFRO region, in line with the surveillance signal. The combined $I$ is split into $I_1$ and $I_2$ at $t = 0$ by a binomial draw with the symptomatic proportion $\sigma$ as the probability (its mean in the engine's `expected` mode). The shipped priors (`priors_default` v19.0) were built before the onsets that join $I$ on the start date were counted, so their $I$ is about 1.23 times smaller at the prior centres than the estimator described here gives (about 0.81 of the balanced stock); their $E$ is unaffected.
 
-A country whose window reports no cases, and which reports no observed or reconstructed cases later in the simulation window either, receives the near-zero template prior $\text{Beta}(0.01, 99999.99)$ for both $\text{prop}E_{,j}$ and $\text{prop}I_{,j}$. A *quiet-start* country is one that reports observed or reconstructed cases later in the simulation window (after the initial-condition window and up to the end date, however late; imputed rows do not count) but either reports none in the window or so few that its window-based priors imply fewer than one expected initial infection, $N_j\,(\mathbb{E}[\text{prop}E_{,j}] + \mathbb{E}[\text{prop}I_{,j}]) < 1$, with $N_j$ the population at $t_0$. A quiet-start country instead receives the weak seeding prior $\text{Beta}(1, 10^5)$ for both $\text{prop}E_{,j}$ and $\text{prop}I_{,j}$ (mean $10^{-5}$ of the population in each compartment, mode at zero). The seed stands in for undetected circulation or importation: a single-location fit has no importation mechanism, so without it a country that starts with no infections cannot reproduce its later outbreak. In the default configuration the 18 quiet-start countries are Benin, Burkina Faso, Burundi, Cameroon, the Central African Republic, Chad, Côte d'Ivoire, Eswatini, Ghana, Guinea, Namibia, Niger, Rwanda, South Africa, South Sudan, Togo, Uganda and Zimbabwe, listed in `priors_default$metadata$quiet_start_seeded`; all 18 qualify by the first criterion, Burundi because its window holds only imputed rows beside observed zeros and Rwanda because its window holds only imputed rows on a regional seasonal shape. Nine countries keep the template: the eight that report no cases at all in the window or later (Botswana, Equatorial Guinea, Eritrea, Gabon, the Gambia, Guinea-Bissau, Mauritania and Senegal) and Mali, whose later cases are all imputed. The seed must carry a quiet-start country to an outbreak that may come years after $t_0$ (Namibia's first reported cases come in the week of 24 February 2025, more than seven years after $t_0$). More generally, because the engine has no importation term, a country fitted on its own must bridge every silent stretch by transmission below detection: over the 2018--2027 window many countries must re-ignite after a year or more without a week of five or more reported cases, after gaps of up to 435 weeks (the Central African Republic, from $t_0$ to May 2026).
+A country whose window reports no cases, and which reports no observed or reconstructed cases later in the simulation window either, receives the near-zero template prior $\text{Beta}(0.01, 99999.99)$ for both $\text{prop}E_{,j}$ and $\text{prop}I_{,j}$. A *quiet-start* country is one that reports observed or reconstructed cases later in the simulation window (after the initial-condition window and up to the end date, however late; imputed rows do not count) but either reports none in the window or so few that its window-based priors imply fewer than one expected initial infection, $N_j\,(\mathbb{E}[\text{prop}E_{,j}] + \mathbb{E}[\text{prop}I_{,j}]) < 1$, with $N_j$ the population at $t_0$. A quiet-start country instead receives the weak seeding prior $\text{Beta}(1, 10^5)$ for both $\text{prop}E_{,j}$ and $\text{prop}I_{,j}$ (mean $10^{-5}$ of the population in each compartment, mode at zero). The seed stands in for undetected circulation or importation: a single-location fit has no importation mechanism, so without it a country that starts with no infections cannot reproduce its later outbreak. In the default configuration the 18 quiet-start countries are Benin, Burkina Faso, Burundi, Cameroon, the Central African Republic, Chad, Côte d'Ivoire, Eswatini, Ghana, Guinea, Mali, Namibia, Niger, South Africa, South Sudan, Togo, Uganda and Zimbabwe, listed in `priors_default$metadata$quiet_start_seeded`; all 18 qualify by the first criterion, Burundi because its window holds only imputed rows beside observed zeros. Eight countries keep the template, those that report no observed or reconstructed case in the window or later: Botswana, Equatorial Guinea, Eritrea, Gabon, the Gambia, Guinea-Bissau, Mauritania and Senegal (the positive weeks of Eritrea and the Gambia are all imputed). The seed must carry a quiet-start country to an outbreak that may come years after $t_0$ (Namibia's first reported cases come in the week of 24 February 2025, more than seven years after $t_0$). More generally, because a country fitted on its own receives no importations, it must bridge every silent stretch by transmission below detection: up to the end of the surveillance, 23 of the 40 countries go a year or more without a week of five or more observed or reconstructed cases before reporting such a week again, after gaps of up to 435 weeks (the Central African Republic, from $t_0$ to May 2026). In the engine's stochastic `rng` mode a small seed can die out before the outbreak it must carry, whereas the mean-field `expected` mode cannot go extinct (see [Engine modes](#engine-modes)).
 
-After sampling, $\text{prop}S_{,j}$ is set to one minus the sum of the other five proportions (if they sum to one or more, it is set to zero and they are rescaled to sum to unity), and the six proportions are converted to integer compartment counts that sum exactly to the country's $t = 0$ population (largest-remainder rounding).
+As an alternative to the $E$ and $I$ priors, `sample_parameters(ic_moment_match = TRUE)` derives $E$ and $I$ in each draw from the location's first week of reported cases that starts within the first 28 days of the simulation, through that draw's own $\sigma$, $\rho$, $\chi^{\text{end}}$, $\iota$, $\gamma_1$ and $\gamma_2$. With $\lambda_j$ now the daily onsets implied by that week's mean daily reported count, $E_j = \lambda_j/(1-e^{-\iota})$ and $I_j$ is the balanced stock of the equation above, the stocks the engine holds in balance with that incidence; $E + I$ is capped at 10% of the population, and each is at least one person. A location with no reported case in its first 28 days keeps the $E$ and $I$ drawn from its priors. The option is off by default (`control$sampling$ic_moment_match = FALSE`).
+
+After sampling, $\text{prop}S_{,j}$ is set to one minus the sum of the other five proportions (if they sum to one or more, it is set to zero and they are rescaled to sum to unity), and the six proportions are converted to integer compartment counts that sum exactly to the country's $t = 0$ population (largest-remainder rounding). The calibration itself is described on the [Model calibration](#model-calibration-1) page.
 
 ---
-
-## Model calibration
-
-After the transmission model is fully specified, we tune its numerical parameters by maximizing the log-likelihood of the observed cholera cases and deaths in a Bayesian inference framework that uses brute-force random-sampling approach to parameter estimation. A detailed walk-through---including likelihood equations, importance-sampling weights, and convergence diagnostics---is provided on the dedicated [Model Calibration page](#model-calibration-1).
 
 
 <div id="mosaic-table"></div>
