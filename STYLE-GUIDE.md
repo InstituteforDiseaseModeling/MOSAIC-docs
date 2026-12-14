@@ -61,7 +61,7 @@ These are the canonical assignments used throughout the model description. Do no
 | $\alpha_1, \alpha_2$ | Force-of-infection exponents |
 | $\Lambda_{j,t+1}, \Psi_{j,t+1}$ | Human / environmental force of infection (uppercase) |
 | $\boldsymbol{\Theta}$ | Parameter vector (bold italic uppercase theta) |
-| $\mathcal{L}, \mathcal{B}, \mathcal{H}_{jt}, \mathcal{C}_{ij}, \mathcal{G}, \mathcal{z}$ | Calligraphic: likelihood, best subset, hazard, coupling, generation interval, shedding ratio |
+| $\mathcal{L}, \mathcal{B}, \mathcal{H}_{jt}, \mathcal{C}_{ij}, \mathcal{G}^{\mathrm{hum}}, \mathcal{G}^{\mathrm{env}}, \mathcal{z}$ | Calligraphic: likelihood, best subset, hazard, coupling, route generation-interval kernels (human, environmental), shedding ratio |
 | $\mathcal{V}^{\text{src}}$ | Set of compartments eligible for first-dose vaccination (subset of $\{S, E, I_1, I_2, R\}$); code-name `nu_jt_sources` |
 | $\zeta_{\text{ratio}}$ | Symptomatic-to-asymptomatic shedding ratio, $\zeta_1 / \zeta_2$ |
 | $\chi^{\text{end}}, \chi^{\text{epi}}$ | Diagnostic / reporting rate in endemic vs. epidemic periods |
@@ -85,6 +85,10 @@ These are the canonical assignments used throughout the model description. Do no
 | $K_j$ | Number of integrated CFR quantities at location $j$ (the offset plus one deviation per calendar year) |
 | $\tau^{0}_i, \text{sd}_{\tau}$ | Median and log-scale SD of the overland departure-probability prior |
 | $\text{days}_{\text{short}}, \text{days}_{\text{long}}, \text{days}_{\text{spread}}$ | Environmental survival times; $\text{days}_{\text{long}} = \text{days}_{\text{short}} + \text{days}_{\text{spread}}$ |
+| $\delta_{\text{min}}$ | Slowest environmental decay rate, $1/\text{days}_{\text{long}}$, reached at $\psi_{jt} = 1$; it bounds the environmental part of $R_{0,j}$ from above |
+| $\text{days}_{\text{inf}}$ | Expected number of days one infection spends infectious: the normaliser of the human generation-interval kernel $\mathcal{G}^{\mathrm{hum}}$ |
+| $\text{shed}_{\text{tot}}$ | Expected total shedding of one infection, in normalised shedding units: the normaliser of the environmental route infectiousness |
+| $\text{prop}S_j, \text{prop}E_j, \text{prop}I_j, \text{prop}R_j, \text{prop}V_{1,j}, \text{prop}V_{2,j}$ | Initial-condition proportions of location $j$; a comma only where a dose index precedes $j$ |
 | $\psi^{\ast}_{jt}$ | EWMA-smoothed environmental suitability (raw output is $\psi_{jt}$) |
 | $a_{\psi^{\ast}}, b_{\psi^{\ast}}, z_{\psi^{\ast}}, k_{\psi^{\ast}}$ | Shape parameters for the $\psi \to \psi^{\ast}$ transformation |
 | $\beta_{j0}^{\text{tot}}$ | Total baseline transmission rate, sampled in calibration; $\beta_{j0}^{\text{hum}} = p_\beta\,\beta_{j0}^{\text{tot}}$ and $\beta_{j0}^{\text{env}} = (1-p_\beta)\,\beta_{j0}^{\text{tot}}$ are derived (code-name `beta_j0_tot`) |
@@ -121,7 +125,7 @@ These are the canonical assignments used throughout the model description. Do no
 
 **Report names.** The calibration report (`metric_glossary.yml`) writes $\mathcal{B}$, $q$ and $\text{ESS}_{\text{best}}$ as $E$, $|E|$ and $\text{ESS}_E$. The docs keep $\mathcal{B}$, $q$ and $\text{ESS}_{\text{best}}$ because $E$ is the Exposed compartment; `05-model-calibration.Rmd` states the mapping once.
 
-**Retired symbols (do not reuse):** $w_{\text{gibbs}}$ (now the bare $\eta$); $V^{\text{imm}}, V^{\text{sus}}, V^{\text{inf}}$ (vaccinated sub-compartments of early diagrams; the model has single $V_1$ and $V_2$ compartments); the AIC parameter count $k$ (every draw has the same parameters, so it cancels).
+**Retired symbols (do not reuse):** $w_{\text{gibbs}}$ (now the bare $\eta$); $V^{\text{imm}}, V^{\text{sus}}, V^{\text{inf}}$ (vaccinated sub-compartments of early diagrams; the model has single $V_1$ and $V_2$ compartments); the AIC parameter count $k$ (every draw has the same parameters, so it cancels); $\widehat{\delta}_j$ (now $\delta_{\text{min}}$); $S_w$, $D_{\mathrm{hum}}$, $g^{\mathrm{hum}}$ and $g^{\mathrm{env}}$ of the generation-interval kernels (now $\text{shed}_{\text{tot}}$, $\text{days}_{\text{inf}}$, $\mathcal{G}^{\mathrm{hum}}$ and $\mathcal{G}^{\mathrm{env}}$); $\text{prop}S_{,j}$ and the other comma-led proportions (now $\text{prop}S_j$ and so on).
 
 **Decided without a symbol.** `beta_jt_multiplier`, the optional location-by-day multiplier of both transmission rates, is named by its config field in prose. The dose caps of the engine (first doses at the donor pool; second doses at $V_1$, applied before first doses) are stated in prose beside the equation system, not written as $\min(\cdot)$ terms.
 
@@ -150,7 +154,7 @@ The corpus is not uniform on this. Match the local section rather than retroacti
 
 | Decoration | Meaning | Example |
 |---|---|---|
-| $\hat{x}$ / $\widehat{x}$ | Best-fit / estimated | $\hat{\boldsymbol{\Theta}}$, $\widehat{\text{ESS}}$, $\widehat{\delta}_j$ |
+| $\hat{x}$ / $\widehat{x}$ | Best-fit / estimated | $\hat{\boldsymbol{\Theta}}$, $\widehat{\text{ESS}}$, $\widehat{W}_{jt}$ |
 | $\bar{x}$ | Mean | $\bar y_{jt}, \bar\psi_j, \bar w, \bar\varepsilon$ |
 | $\tilde{x}$ | Truncated / normalized weight | $\tilde{w}_i$, $\mathbf{\tilde{w}}$ |
 | $x^{*}$ or $x^{\ast}$ | Pooled / effective compound quantity | $S^{*}_{jt}$, $I_{jt}^{\ast}$ |
