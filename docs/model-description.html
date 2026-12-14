@@ -2634,7 +2634,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left"><span class="math inline">\(t\)</span></td>
 <td align="left">Time step of one day.</td>
 <td align="left"></td>
-<td align="left">Model window of the default configuration: 1 January 2018 to 1 July 2027, 3,469 days (<code>date_start</code>, <code>date_stop</code>).</td>
+<td align="left">Model window of the default configuration: 1 January 2018 to 1 July 2027, 3,469 days.</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
@@ -2655,49 +2655,49 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left"><span class="math inline">\(S_{jt}\)</span></td>
 <td align="left">Susceptible individuals.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated (Eq. <a href="model-description.html#eq:system">(3.1)</a>) from <code>S_j_initial</code>, which calibration sets from the initial-condition priors below.</td>
+<td align="left">Simulated (Eq. <a href="model-description.html#eq:system">(3.1)</a>) from its initial count, which calibration sets from the initial-condition priors below.</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(V_{1,jt}\)</span></td>
 <td align="left">Individuals protected by one OCV dose.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated from <code>V1_j_initial</code>.</td>
+<td align="left">Simulated from its initial count.</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(V_{2,jt}\)</span></td>
 <td align="left">Individuals protected by two OCV doses.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated from <code>V2_j_initial</code>.</td>
+<td align="left">Simulated from its initial count.</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(E_{jt}\)</span></td>
 <td align="left">Exposed individuals: infected, not yet infectious.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated from <code>E_j_initial</code>.</td>
+<td align="left">Simulated from its initial count.</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(I_{1,jt}\)</span></td>
 <td align="left">Symptomatic infectious individuals.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated; at <span class="math inline">\(t = 0\)</span>, a binomial draw from <code>I_j_initial</code> with probability <span class="math inline">\(\sigma\)</span>.</td>
+<td align="left">Simulated; at <span class="math inline">\(t = 0\)</span>, a binomial draw from the initial count of infected people with probability <span class="math inline">\(\sigma\)</span>.</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(I_{2,jt}\)</span></td>
 <td align="left">Asymptomatic infectious individuals.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated; at <span class="math inline">\(t = 0\)</span>, the rest of <code>I_j_initial</code>.</td>
+<td align="left">Simulated; at <span class="math inline">\(t = 0\)</span>, the rest of the initial count of infected people.</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(R_{jt}\)</span></td>
 <td align="left">Recovered (immune) individuals.</td>
 <td align="left">Derived</td>
-<td align="left">Simulated from <code>R_j_initial</code>.</td>
+<td align="left">Simulated from its initial count.</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
@@ -2734,42 +2734,42 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left">Proportion of the population in <span class="math inline">\(V_1\)</span> at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Sampled</td>
 <td align="left">Beta per location: from the OCV campaigns before the start date in the 13 countries that had them (means from 0.09% in Ethiopia to 18.8% in South Sudan); <span class="math inline">\(\text{Beta}(0.5, 49.5)\)</span>, mean 1%, in the other 27.</td>
-<td align="left">GTFCC OCV request log (<code>est_initial_V1_V2()</code>; see <a href="model-description.html#initial-conditions">Initial conditions</a>)</td>
+<td align="left">GTFCC OCV request log (see <a href="model-description.html#initial-conditions">Initial conditions</a>)</td>
 </tr>
 <tr class="odd">
 <td align="left"><code>prop_V2_initial</code></td>
 <td align="left">Proportion in <span class="math inline">\(V_2\)</span> at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Sampled</td>
 <td align="left">Beta per location: from the second-round doses before the start date in Nigeria (mean 0.34%) and Zambia (1.55%); <span class="math inline">\(\text{Beta}(0.5, 99.5)\)</span>, mean 0.5%, in the other 38.</td>
-<td align="left">GTFCC OCV request log (<code>est_initial_V1_V2()</code>)</td>
+<td align="left">GTFCC OCV request log</td>
 </tr>
 <tr class="even">
 <td align="left"><code>prop_E_initial</code></td>
 <td align="left">Proportion in <span class="math inline">\(E\)</span> at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Sampled</td>
 <td align="left">Beta per location: back-calculated from the cases reported in the 14 days either side of the start date in 14 countries; the seeding prior <span class="math inline">\(\text{Beta}(1, 10^5)\)</span> in the 18 countries with no cases then but cases later (quiet starts); and <span class="math inline">\(\text{Beta}(0.01, 99999.99)\)</span>, near zero, in the 8 countries with no observed case in the model window.</td>
-<td align="left">Reported cases (<code>est_initial_E_I()</code>)</td>
+<td align="left">Reported cases</td>
 </tr>
 <tr class="odd">
 <td align="left"><code>prop_I_initial</code></td>
 <td align="left">Proportion infected, <span class="math inline">\(I_1\)</span> and <span class="math inline">\(I_2\)</span> together, at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Sampled</td>
 <td align="left">As for <code>prop_E_initial</code>.</td>
-<td align="left">Reported cases (<code>est_initial_E_I()</code>)</td>
+<td align="left">Reported cases</td>
 </tr>
 <tr class="even">
 <td align="left"><code>prop_R_initial</code></td>
 <td align="left">Proportion in <span class="math inline">\(R\)</span> at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Sampled</td>
 <td align="left">Beta per location, with first shape parameter at least 1; means from <span class="math inline">\(1.6 \times 10^{-5}\)</span> (Botswana) to 0.057 (Somalia).</td>
-<td align="left">WHO annual cases before the start date (<code>est_initial_R()</code>)</td>
+<td align="left">WHO annual cases before the start date</td>
 </tr>
 <tr class="odd">
 <td align="left"><code>prop_S_initial</code></td>
 <td align="left">Proportion in <span class="math inline">\(S\)</span> at <span class="math inline">\(t = 0\)</span>.</td>
 <td align="left">Derived</td>
-<td align="left">One minus the other five; if they reach 1, it is 0 and they are rescaled to sum to 1. Its Beta prior in <code>priors_default</code> is not used. The six proportions become whole numbers of people that sum to the population (largest-remainder rounding).</td>
-<td align="left"><code>sample_parameters()</code></td>
+<td align="left">One minus the other five; if they reach 1, it is 0 and they are rescaled to sum to 1. Its template Beta prior is not used. The six proportions become whole numbers of people that sum to the population (largest-remainder rounding).</td>
+<td align="left"></td>
 </tr>
 <tr class="even">
 <td align="left"><strong>Human-to-human transmission</strong></td>
@@ -2819,7 +2819,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left"><span class="math inline">\(\max(0,\ \beta_{jt}^{\text{hum}})\)</span></td>
 <td align="left">Human transmission rate in effect. A draw of the seasonal coefficients can take the envelope of Eq. <a href="model-description.html#eq:beta1">(3.4)</a> below zero on some days; the human force of infection is then floored at zero, so there is no human-to-human transmission on those days.</td>
 <td align="left">Derived</td>
-<td align="left">The output series <code>beta_jt_human</code> and the spatial hazard (Eq. <a href="model-description.html#eq:spatial-hazard">(3.16)</a>) carry the floored rate.</td>
+<td align="left">The reported transmission-rate series and the spatial hazard (Eq. <a href="model-description.html#eq:spatial-hazard">(3.16)</a>) use the floored rate.</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
@@ -2892,7 +2892,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left"><span class="math inline">\(\psi_{jt}\)</span></td>
 <td align="left">Environmental suitability for <em>V. cholerae</em>, between 0 and 1.</td>
 <td align="left">Data</td>
-<td align="left">Daily series predicted by the suitability model (the <code>psi_jt</code> field of a configuration); calibration uses <span class="math inline">\(\psi^{\ast}_{jt}\)</span> in its place.</td>
+<td align="left">Daily series predicted by the suitability model; calibration uses <span class="math inline">\(\psi^{\ast}_{jt}\)</span> in its place.</td>
 <td align="left">LSTM suitability model (Eq. <a href="model-description.html#eq:psi">(3.8)</a>; see <a href="model-description.html#modeling-environmental-suitability">Modeling environmental suitability</a>)</td>
 </tr>
 <tr class="odd">
@@ -3108,7 +3108,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left">
 <span class="math inline">\(\nu_{1,jt} + \nu_{2,jt}\)</span>; 207.00 million doses in the model window, in 20 countries.</td>
 <td align="left">
-<a href="https://apps.epicentre-msf.org/public/app/gtfcc">GTFCC OCV Dashboard</a> campaign log and <a href="https://www.who.int/groups/icg">WHO ICG</a> shipments; <code>est_vaccination_rate()</code> (see <a href="model-description.html#estimating-vaccination-rates">Estimating vaccination rates</a>)</td>
+<a href="https://apps.epicentre-msf.org/public/app/gtfcc">GTFCC OCV Dashboard</a> campaign log and <a href="https://www.who.int/groups/icg">WHO ICG</a> shipments (see <a href="model-description.html#estimating-vaccination-rates">Estimating vaccination rates</a>)</td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\nu_{1,jt}\)</span></td>
@@ -3126,7 +3126,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\mathcal{V}^{\text{src}}\)</span></td>
-<td align="left">Compartments eligible for first doses (<code>nu_jt_sources</code>).</td>
+<td align="left">Compartments eligible for first doses.</td>
 <td align="left">Pinned</td>
 <td align="left">
 <span class="math inline">\(\{S, E, I_1, I_2, R\}\)</span>.</td>
@@ -3187,7 +3187,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left">Sampled</td>
 <td align="left">
 <span class="math inline">\(\text{Lognormal}(\log \tau^{0}_i,\ \text{sd}_{\tau})\)</span> per location, with median <span class="math inline">\(\tau^{0}_i\)</span>, the default value (<span class="math inline">\(5.0 \times 10^{-5}\)</span> to <span class="math inline">\(7.1 \times 10^{-4}\)</span>); <span class="math inline">\(\text{sd}_{\tau} = 0.587\)</span> in the 26 countries with direct evidence and 0.868 in the other 14.</td>
-<td align="left">Overland cross-border travel evidence (<code>est_overland_tau_prior()</code>)</td>
+<td align="left">Overland cross-border travel evidence</td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\pi_{ij}\)</span></td>
@@ -3201,7 +3201,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left">Great-circle (haversine) distance between locations <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, in km.</td>
 <td align="left">Derived</td>
 <td align="left">141 to 6,887 km between the 40 locations.</td>
-<td align="left">Location coordinates (<code>latitude</code>, <code>longitude</code>)</td>
+<td align="left">Location coordinates</td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\omega^{\text{mob}}\)</span></td>
@@ -3294,11 +3294,10 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(\mu^{0}_{jt}\)</span></td>
-<td align="left">Prior centre of <span class="math inline">\(\mu_{jt}\)</span>: the annual centres of the hierarchical GAM (Eq. <a href="model-description.html#eq:cfr-gam">(3.30)</a>), interpolated daily on the logit scale between 1 July anchors (the <code>mu_jt</code> field of a configuration).</td>
+<td align="left">Prior centre of <span class="math inline">\(\mu_{jt}\)</span>: the annual centres of the hierarchical GAM (Eq. <a href="model-description.html#eq:cfr-gam">(3.30)</a>), interpolated daily on the logit scale between 1 July anchors.</td>
 <td align="left">Data</td>
 <td align="left">0.13% to 7.5% in the default configuration.</td>
-<td align="left">WHO annual cholera record 1970 onward (<a href="https://ourworldindata.org/grapher/number-reported-cases-of-cholera">Our World in Data</a>, <a href="https://www.who.int/publications/journals/weekly-epidemiological-record">WHO Weekly Epidemiological Record</a>, <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and AWD Dashboard</a>); <code>est_CFR_hierarchical()</code>, <code>make_mu_jt()</code>
-</td>
+<td align="left">WHO annual cholera record 1970 onward (<a href="https://ourworldindata.org/grapher/number-reported-cases-of-cholera">Our World in Data</a>, <a href="https://www.who.int/publications/journals/weekly-epidemiological-record">WHO Weekly Epidemiological Record</a>, <a href="https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/">WHO Global Cholera and AWD Dashboard</a>)</td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(p^{\text{fatal}}_{jt}\)</span></td>
@@ -3333,14 +3332,14 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 <td align="left"><span class="math inline">\(\varphi_j\)</span></td>
 <td align="left">Quasi-Poisson dispersion of weekly observed deaths in location <span class="math inline">\(j\)</span>.</td>
 <td align="left">Data</td>
-<td align="left">At least 1; estimated from observed weekly deaths and cases, from the observed weeks only when the configuration carries <code>reported_tier</code> (Eq. <a href="model-description.html#eq:deaths-quasipoisson">(3.32)</a>).</td>
+<td align="left">At least 1; estimated from observed weekly deaths and cases, from the observed weeks only when the surveillance data carry trust tiers (Eq. <a href="model-description.html#eq:deaths-quasipoisson">(3.32)</a>).</td>
 <td align="left">Observed surveillance</td>
 </tr>
 <tr class="even">
 <td align="left">
 <code>reported_cases</code>, <code>reported_deaths</code>
 </td>
-<td align="left">Observed daily suspected cases and deaths by location, the targets of calibration, with their confidence weights (<code>reported_cases_weight</code>, <code>reported_deaths_weight</code>; 0.09 to 1) and surveillance tiers (<code>reported_tier</code>: 1 observed, 2 reconstructed, 3 imputed).</td>
+<td align="left">Observed daily suspected cases and deaths by location, the targets of calibration, with their confidence weights (0.09 to 1) and surveillance tiers (1 observed, 2 reconstructed, 3 imputed).</td>
 <td align="left">Data</td>
 <td align="left">Over the model window, with data up to 22 November 2026; days without data are missing, not zero.</td>
 <td align="left">See <a href="data.html#surveillance-reconciliation">Surveillance reconciliation</a> on the Data page</td>
@@ -3354,7 +3353,7 @@ Each of 1000 Monte Carlo draws samples <span class="math inline">\(\sigma\)</spa
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(\eta\)</span></td>
-<td align="left">Coarsening exponent of the calibration posterior, <span class="math inline">\(\eta = \alpha / n_{\text{obs}}\)</span> (code name <code>eta</code>); not the epidemic threshold <span class="math inline">\(\eta_j\)</span>.</td>
+<td align="left">Coarsening exponent of the calibration posterior, <span class="math inline">\(\eta = \alpha / n_{\text{obs}}\)</span>; not the epidemic threshold <span class="math inline">\(\eta_j\)</span>.</td>
 <td align="left">Derived</td>
 <td align="left">Set by the coarsening strength <span class="math inline">\(\alpha\)</span> (default 10) and the number of scored observations <span class="math inline">\(n_{\text{obs}}\)</span> (see <a href="model-calibration-1.html#the-coarsened-posterior">The coarsened posterior</a>).</td>
 <td align="left">
