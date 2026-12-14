@@ -295,10 +295,13 @@ Linked from prose as `[Table of model parameters](#parameters-table)`.
 ### 3.4 Figure chunks
 
 ```r
-{r label, echo=FALSE, message=FALSE, warning=FALSE, cache=TRUE, fig.align='center', out.width="100%", fig.cap="Caption. Reference equations with \\@ref(eq:name) and inline math with \\$\\psi_{jt}\\$. Italicize *V. cholerae*."}
+(ref:label-cap) Caption. Reference equations with \@ref(eq:name) and use inline math such as $\psi_{jt}$. Italicize *V. cholerae*.
+
+{r label, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', out.width="100%", fig.cap="(ref:label-cap)"}
 knitr::include_graphics("figures/filename.png")
 ```
 
+- A caption that cross-references anything (`\@ref()`) goes in a bookdown text reference: one paragraph on one line, `(ref:label-cap) ...`, just before the chunk, and the chunk sets `fig.cap="(ref:label-cap)"`. With `out.width` or `fig.align`, knitr writes the PDF caption as raw LaTeX, where a `\\@ref()` inside the R string prints as literal text (the HTML hides the fault). A caption without references can stay in `fig.cap`.
 - Captions: 1–3 sentences.
 - Re-reference relevant equation.
 - Italicize *V. cholerae* and use math symbols inline.
@@ -306,11 +309,10 @@ knitr::include_graphics("figures/filename.png")
 
 ### 3.5 Tables
 
-- Built with `knitr::kable` + `kableExtra::kable_styling`
-- Options: `bootstrap_options = c("striped"/"hover", "condensed")`, `full_width = FALSE`
-- Math inside cells requires `escape = FALSE` and `$...$` delimiters
-- `add_header_above()` for grouped columns
-- Captions match figure-caption tone
+- Built with `knitr::kable(format = "pipe")`, which renders as a pandoc pipe table in both the HTML and the PDF. Do not use `kableExtra`: its LaTeX tables reach the PDF as raw LaTeX, where a `\@ref()` or a `%` in the caption breaks.
+- Math inside cells uses `$...$`; a hand-written markdown table (with a `Table: (\#tab:label) Caption.` line) is used where the column widths need setting.
+- No grouped column headers; say what the columns group in the caption.
+- Captions match figure-caption tone; keep `_` and `$` out of them.
 
 ### 3.6 Cautions and notes
 

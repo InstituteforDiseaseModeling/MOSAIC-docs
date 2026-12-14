@@ -50,7 +50,7 @@ Rscript -e "bookdown::serve_book()"
 
 The built site in `docs/` is committed; GitHub Pages serves `main:/docs` at https://docs.idmod.org/MOSAIC-docs/. Outputs are HTML (`bookdown::bs4_book`) and one PDF (`bookdown::pdf_book`, xelatex with `preamble.tex`). Google Analytics is included once, from `_analytics.html`, by `_output.yml`.
 
-Tables are built with `knitr::kable()` and render as pandoc pipe tables in both outputs: math in cells needs `escape = FALSE`, and captions must not contain `_` or `$` (they break the PDF).
+Tables are built with `knitr::kable()` and render as pandoc pipe tables in both outputs: math in cells needs `escape = FALSE`, and captions must not contain `_` or `$` (they break the PDF). A figure caption that holds a `\@ref()` goes in a text reference, `(ref:label-cap)`, with `fig.cap="(ref:label-cap)"` (STYLE-GUIDE §3.4); written straight into `fig.cap` it prints as raw text in the PDF.
 
 ## Figures and tables
 

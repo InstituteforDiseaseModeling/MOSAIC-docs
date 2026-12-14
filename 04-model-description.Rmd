@@ -13,7 +13,9 @@ knitr::include_graphics("figures/africa_map.png")
 
 The model has a metapopulation structure with familiar compartments for Susceptible, Exposed, Infected, and Recovered individuals with SEIRS dynamics. The model also contains compartments for one- and two-dose vaccination ($V_1$ and $V_2$) and Water & environment based transmission (W) which we refer to as SVEIWRS.
 
-```{r diagram, echo=FALSE, fig.align='center', out.width="100%", fig.cap="The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location $j$ (Equation \\@ref(eq:system)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir $W$; effective first doses move their recipients to $V_1$ from any compartment inside the dashed box $\\mathcal{V}^{\\text{src}}$, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs $\\nu_{1,jt}$ and $\\nu_{2,jt}$, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths."}
+(ref:diagram-cap) The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location $j$ (Equation \@ref(eq:system)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir $W$; effective first doses move their recipients to $V_1$ from any compartment inside the dashed box $\mathcal{V}^{\text{src}}$, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs $\nu_{1,jt}$ and $\nu_{2,jt}$, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths.
+
+```{r diagram, echo=FALSE, fig.align='center', out.width="100%", fig.cap="(ref:diagram-cap)"}
 knitr::include_graphics("diagrams/v_2_0.drawio.png")
 ```
 
@@ -165,7 +167,9 @@ knitr::include_graphics("figures/seasonal_precip_ward.D2_cluster.png")
 
 Using the model fitting methods described above, and the cluster-based approach for inferring the seasonal Fourier series pattern in countries without reported cholera cases, we modeled the seasonal dynamics for all 40 countries in the MOSAIC framework. These dynamics are visualized in Figure \@ref(fig:seasonal-all), with the corresponding Fourier model coefficients presented in Table \@ref(tab:seasonal-table).
 
-```{r seasonal-all, echo=FALSE, warning=FALSE, cache=TRUE, fig.align='center', out.width="100%", fig.cap="Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation \\@ref(eq:beta1). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases."}
+(ref:seasonal-all-cap) Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation \@ref(eq:beta1). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases.
+
+```{r seasonal-all, echo=FALSE, warning=FALSE, cache=TRUE, fig.align='center', out.width="100%", fig.cap="(ref:seasonal-all-cap)"}
 knitr::include_graphics("figures/seasonal_transmission_all.png")
 ```
 
@@ -173,7 +177,6 @@ knitr::include_graphics("figures/seasonal_transmission_all.png")
 
 library(readr)
 library(knitr)
-library(kableExtra)
 library(dplyr)
 library(tidyr)
 
@@ -195,12 +198,10 @@ table_data_cases <- filtered_param_values_cases %>%
 final_table_data_cases <- table_data_cases %>%
      select(country_name, a_1, a_2, b_1, b_2)
 
-kableExtra::kbl(final_table_data_cases,
+knitr::kable(final_table_data_cases,
+      format = "pipe",
       col.names = c("Country", "$a_1$", "$a_2$", "$b_1$", "$b_2$"),
-      caption = "Estimated coefficients of the truncated Fourier model in Equation \\@ref(eq:beta1) for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure \\@ref(fig:seasonal-all).",
-      escape = FALSE) %>%
-     kable_styling(font_size = 11.75, latex_options = "hold_position", full_width = FALSE) %>%
-     add_header_above(c(" ", "Fourier Coefficients" = 4))
+      caption = "Estimated coefficients of the truncated Fourier model in Equation \\@ref(eq:beta1) for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure \\@ref(fig:seasonal-all).")
 
 ```
 
@@ -263,7 +264,9 @@ Note that the Indian Ocean Dipole Mode Index (DMI), the Niño3 index and mean el
 
 The ENSO indices set how far ahead $\psi_{jt}$ can be predicted. They combine NOAA observations with forecasts from NOAA's North American Multi-Model Ensemble (NMME), which end before the climate series do, so the prediction window ends at the last day with values for every ENSO index: 1 July 2027 for the shipped series, 32 weeks after the last week of surveillance. Over those weeks the model is driven by forecasts and projections rather than observations, apart from lagged covariates that still reach back into the observed record: the ENSO indices are NMME forecasts; the local climate covariates come from the MRI-AGCM3-2-S projection, which replaces ERA5 after 25 November 2026 and is not a weather forecast; and the flood covariates are the flood model's predictions from both. The forecast also extrapolates beyond the ENSO conditions the network was trained on. The El Niño of 2026 is stronger than any other event in the training record: Niño3.4 and Niño4 exceed their 2015--2025 maxima only in the last 10 and 8 weeks of training data, and the NMME forecasts keep them above those maxima until late March and late February 2027; for the first six forecast weeks, to late December 2026, Niño3.4 is above the highest value of the whole training record. Because NOAA's observations end with October 2026, we took the 1 November 2026 values of the three Niño indices from the NMME ensemble mean, baselined to NOAA, rather than from the Bureau of Meteorology's relative indices, which put a spurious dip into Niño4 (0.64 rather than 2.19) and a spike into Niño3 (4.26 rather than 3.62). Cyclone and drought covariates are available as an option (feature set `v7.4`, 42 covariates) but are not part of the default feature set or of the shipped series.
 
-```{r climate-data-moz, echo=FALSE, cache=TRUE, fig.align='center', out.width="100%", fig.cap="Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table \\@ref(tab:climate-data-variables))."}
+(ref:climate-data-moz-cap) Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table \@ref(tab:climate-data-variables)).
+
+```{r climate-data-moz, echo=FALSE, cache=TRUE, fig.align='center', out.width="100%", fig.cap="(ref:climate-data-moz-cap)"}
 knitr::include_graphics("figures/climate_data_MOZ_weekly.png")
 ```
 
@@ -516,17 +519,14 @@ Since *V. cholerae* is transmitted through fecal contamination of water and othe
 To parameterize $\theta_j$, we calculated a weighted mean of the 8 WASH variables in [Sikder et al 2023](https://doi.org/10.1021/acs.est.3c01317) and originally modeled by the [Local Burden of Disease WaSH Collaborators 2020](https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(20)30278-3/fulltext). The 8 WASH variables (listed in Table \@ref(tab:wash-weights)) provide population-weighted measures of the proportion of the population that either: *i*) have access to WASH resources (e.g., piped water, septic or sewer sanitation), or *ii*) are exposed to risk factors (e.g. surface water, open defecation). For risk associated WASH variables, we used the complement ($1-\text{value}$) to give the proportion of the population *not* exposed to each risk factor. We used the [`optim`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/optim) function in R and the [L-BFGS-B](https://en.wikipedia.org/wiki/Limited-memory_BFGS) algorithm to estimate the set of optimal weights (Table \@ref(tab:wash-weights)) that maximize the correlation between the weighted mean of the 8 WASH variables and the mean annual cholera incidence per 1000 population over 2010--2016 that Sikder et al. report for 40 SSA countries. The optimal weighted mean has a correlation coefficient of $r = -0.33$ ($-0.58$ to $-0.02$ 95% CI by the Fisher transformation, an interval that does not allow for the weights having been chosen to maximize the correlation), stronger than that of the unweighted mean ($r = -0.18$) and of each individual WASH variable (see Figure \@ref(fig:wash-incidence)). The weighted mean then provides a single variable between 0 and 1 that represents the overall proportion of the population that has access to WASH and/or is not exposed to environmental risk factors. Thus, the WASH-mediated contact rate with sources of environmental transmission is represented as ($1-\theta_j$). WASH enters the model twice: as an attenuation on environmental *exposure* in the environment-to-human force of infection $\Psi_{jt}$ (Equation \@ref(eq:foi-environment)), and as an attenuation on environmental *contamination* in the shedding term of the reservoir update $W_{j,t+1}$ (Equation \@ref(eq:system)). These two effects act on opposite sides of the environmental transmission cycle but share the same WASH infrastructure (piped water, sanitation), and their product yields the $(1-\theta_j)^2$ factor in the environmental component of $R_{0,j}$ derived in the *Decomposition of $R_{0,j}$* subsection below. Values of $\theta_j$ for all countries are shown in Figure \@ref(fig:wash-country). The default configuration uses these values; in calibration $\theta_j$ is sampled from a per-location Beta prior whose mode is the location's WASH index and whose 95% interval around it is 0.10 to 0.12 wide.
 
 ```{r wash-weights, echo=FALSE}
-library(kableExtra)
-
 df <- read.csv(file.path(getwd(), "tables/WASH_data_weights.csv"), stringsAsFactors = FALSE)
 
-kableExtra::kbl(
+knitr::kable(
      df,
+     format = "pipe",
      col.names = c("WASH variable", "Optimized weight"),
      caption = "Optimized weights of the eight WASH variables in the WASH index."
-) %>%
-     kable_styling(full_width = FALSE,
-                   bootstrap_options = c("striped", "condensed"))
+)
 ```
 
 ```{r wash-incidence, echo=FALSE, fig.align='center', out.width="100%", fig.cap="Relationship between WASH variables and cholera incidences."}
@@ -606,7 +606,9 @@ After applying the constraint, the initial effectiveness is identical at the mod
 
 The $\phi_2 \ge \phi_1$ monotonicity constraint is enforced *during the data fit* — so the modes of the two Beta priors satisfy it exactly — but the priors themselves remain independent during BFRS sampling, and individual draws can therefore produce $\phi_2 < \phi_1$. Because both Beta priors are concentrated near 0.79 (Beta(84.37, 23.48) and Beta(196.47, 53.70)), this happens in about half of the draws, but the differences are small. In the default configuration $\phi_2$ acts on the 36.9 million second doses of the simulation window, 32.1 million of them given in 2018--2022, and its prior mean enters the $V_2$ initial condition (see [Vaccinated initial conditions](#initial-conditions)); a calibration draw of $\phi_2$ does not change that initial-condition prior.
 
-```{r effectiveness, echo=FALSE, fig.align='center', out.width="100%", fig.cap="Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the [Xu et al. 2024](https://doi.org/10.1101/2024.08.13.24311930v2) meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay $\\text{VE}_k(t) = \\phi_k \\exp(-\\omega_k t)$ (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that $\\phi_2 \\ge \\phi_1$. Panels B and E show the Beta distributions fitted to the initial effectiveness $\\phi_1, \\phi_2$; panels C and F show the Gamma distributions fitted to the daily waning rates $\\omega_1, \\omega_2$. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation \\@ref(eq:effectiveness) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for $\\omega_1, \\omega_2$ and markedly wider for $\\phi_1, \\phi_2$."}
+(ref:effectiveness-cap) Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the [Xu et al. 2024](https://doi.org/10.1101/2024.08.13.24311930v2) meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay $\text{VE}_k(t) = \phi_k \exp(-\omega_k t)$ (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that $\phi_2 \ge \phi_1$. Panels B and E show the Beta distributions fitted to the initial effectiveness $\phi_1, \phi_2$; panels C and F show the Gamma distributions fitted to the daily waning rates $\omega_1, \omega_2$. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation \@ref(eq:effectiveness) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for $\omega_1, \omega_2$ and markedly wider for $\phi_1, \phi_2$.
+
+```{r effectiveness, echo=FALSE, fig.align='center', out.width="100%", fig.cap="(ref:effectiveness-cap)"}
 knitr::include_graphics("figures/vaccine_all_combined.png")
 ```
 
@@ -645,7 +647,9 @@ $$
 
 
 
-```{r immune-decay, echo=FALSE, fig.align='center', out.width="100%", fig.cap="Waning of immunity after natural infection with *V. cholerae*. (A) The proportion immune, $0.99 \\times (1-\\varepsilon)^{t}$, at the prior mean of $\\varepsilon$ (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table \\@ref(tab:immunity-sources). (B) The lognormal prior on $\\varepsilon$, with its mean (solid line) and 95% interval (dashed lines)."}
+(ref:immune-decay-cap) Waning of immunity after natural infection with *V. cholerae*. (A) The proportion immune, $0.99 \times (1-\varepsilon)^{t}$, at the prior mean of $\varepsilon$ (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table \@ref(tab:immunity-sources). (B) The lognormal prior on $\varepsilon$, with its mean (solid line) and 95% interval (dashed lines).
+
+```{r immune-decay, echo=FALSE, fig.align='center', out.width="100%", fig.cap="(ref:immune-decay-cap)"}
 knitr::include_graphics("figures/immune_decay.png")
 ```
 
@@ -913,7 +917,9 @@ symptomatic_tab
 
 The prior distribution for $\sigma$ is plotted in Figure \@ref(fig:symptomatic-fig)A with the reported values of the proportion symptomatic from previous studies shown in \@ref(fig:symptomatic-fig)B.
 
-```{r symptomatic-fig, echo=FALSE, fig.align='left', out.width="103%", fig.cap="Proportion of infections that are symptomatic, $\\sigma$. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table \\@ref(tab:symptomatic-table)."}
+(ref:symptomatic-fig-cap) Proportion of infections that are symptomatic, $\sigma$. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table \@ref(tab:symptomatic-table).
+
+```{r symptomatic-fig, echo=FALSE, fig.align='left', out.width="103%", fig.cap="(ref:symptomatic-fig-cap)"}
 knitr::include_graphics("figures/proportion_symptomatic.png")
 ```
 
@@ -1080,8 +1086,6 @@ The table and figures below summarise the observed WHO AFRO reported CFR from 20
 
 ```{r cfr, echo=FALSE, message=FALSE, warning=FALSE}
 
-library(kableExtra)
-
 # Written by process_CFR_data() from the WHO annual record of MOSAIC 2.0.0 (2014 to 2025).
 cholera_data_recent <- read.csv(file.path(getwd(), "tables/case_fatality_ratio_2014_2025.csv"), stringsAsFactors = FALSE)
 
@@ -1093,11 +1097,10 @@ cfr_table <- filtered_data[, c("country", "cases_total", "deaths_total", "cfr", 
 cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")] <- 
      round(cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1", "shape2")], 3)
 
-kableExtra::kbl(cfr_table,
+knitr::kable(cfr_table,
+             format = "pipe",
              caption = "Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.",
-             col.names = c("Country", "Cases (2014-2025)", "Deaths (2014-2025)", "CFR", "CFR Lower", "CFR Upper", "Beta Shape1", "Beta Shape2")) %>%
-     kable_styling(full_width = FALSE,
-                   bootstrap_options = c("hover", "condensed"))
+             col.names = c("Country", "Cases (2014-2025)", "Deaths (2014-2025)", "CFR", "CFR Lower", "CFR Upper", "Beta Shape1", "Beta Shape2"))
 ```
 
 
