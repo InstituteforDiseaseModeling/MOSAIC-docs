@@ -3,7 +3,7 @@
 **Audience:** anyone (human or AI) editing the MOSAIC-docs bookdown site.
 **Authority:** this document is binding. All `.Rmd` edits must conform.
 **Maintained by:** John Giles.
-**Status:** final edition. The site describes MOSAIC 2.0.0 (December 2026), the last release; cholera is no longer an actively developed MOSAIC disease system. Chapters are written in timeless present tense. Release history, design evidence and known limitations live only in the Model versions chapter (`06-model-versions.Rmd`).
+**Status:** final edition. The site describes MOSAIC 2.0.0 (December 2026), the last release; cholera is no longer an actively developed MOSAIC disease system. Chapters are written in timeless present tense. The release history lives only in the Model versions chapter (`06-model-versions.Rmd`), a table of the major versions; the evidence for a design choice, and its caveats, are stated briefly where the choice is described.
 
 The corpus has been written by one author with a strong, consistent voice and a meticulous math system. **Do not improvise on math or notation.** When in doubt, match the surrounding section verbatim and ask before introducing a new symbol.
 
@@ -57,7 +57,7 @@ These are the canonical assignments used throughout the model description. Do no
 | $\pi_{ij}$ | Diffusion $i\!\to\!j$ |
 | $\rho$ | Care-seeking probability: proportion of true symptomatic infections presenting as suspected cases |
 | $\psi_{jt}$ | Environmental suitability |
-| $\kappa$ | Concentration for 50% infection probability (ID₅₀) |
+| $\kappa$ | Half-saturation constant of the environmental dose-response: the per-capita reservoir load $W_{jt}/N_{jt}$ (cells per resident) at which the environmental hazard is half its maximum |
 | $\alpha_1, \alpha_2$ | Force-of-infection exponents |
 | $\Lambda_{j,t+1}, \Psi_{j,t+1}$ | Human / environmental force of infection (uppercase) |
 | $\boldsymbol{\Theta}$ | Parameter vector (bold italic uppercase theta) |
@@ -331,7 +331,7 @@ knitr::include_graphics("figures/filename.png")
 5. **Do not standardize the `\text{}` vs `\mathrm{}` choice retroactively.** Match the surrounding section.
 6. **Do not use citation forms without a URL.** Every citation in the corpus is hyperlinked.
 7. **Do not skip the "Where, $X$ is..." pattern** after introducing a new equation. Symbols must be defined immediately.
-8. **Do not put version history in the chapters.** They describe MOSAIC 2.0.0 in present tense; release history, design evidence and known limitations belong in the Model versions chapter.
+8. **Do not put version history in the chapters.** They describe MOSAIC 2.0.0 in present tense; the release history belongs in the Model versions chapter. State the evidence for a design choice, and its caveats, briefly where the choice is described.
 
 ---
 

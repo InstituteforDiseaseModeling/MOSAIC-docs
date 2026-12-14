@@ -31,11 +31,13 @@ _bookdown_files/
 # else is ignored. To add a figure or table, un-ignore it here.
 /figures/*
 !/figures/africa_map.png
+!/figures/calibration_likelihood_MOZ.png
 !/figures/case_fatality_ratio_and_cases_total_by_country.png
 !/figures/case_fatality_ratio_beta_distributions.png
 !/figures/case_reporting_priors.png
 !/figures/climate_data_ENSO_weekly.png
 !/figures/climate_data_MOZ_weekly.png
+!/figures/forecast_cv_MOZ.png
 !/figures/generation_time_routes.png
 !/figures/immune_decay.png
 !/figures/kappa_prior.png

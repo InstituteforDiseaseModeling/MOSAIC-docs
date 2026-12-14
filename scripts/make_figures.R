@@ -6,8 +6,8 @@
 #     Rscript scripts/make_figures.R [section ...]
 #
 # Sections: map, seasonal, climate, suitability, vaccination, cfr, symptomatic,
-# mobility, observation_priors, rho_deaths, immune_decay, generation_time. With no
-# argument every section runs.
+# mobility, observation_priors, rho_deaths, immune_decay, generation_time, likelihood,
+# forecast_cv. With no argument every section runs.
 #
 # Reads the model inputs in MOSAIC-pkg/model/input and the processed data in
 # MOSAIC-data/processed (through get_paths()), the ENSO series of the shipped
@@ -27,7 +27,14 @@
 # origin-destination matrix, unchanged since 2026-09-29); vaccination_example_ZMB
 # (plot_vaccination_data() cannot draw the example from the combined GTFCC + WHO
 # record, which has no shipment column; the committed figure was checked against that
-# record); and the likelihood example of the calibration chapter.
+# record).
+#
+# The two figures of the calibration chapter (sections likelihood and forecast_cv) read
+# calibration outputs that are not part of the public release, from an output/ folder
+# next to the repos: the stored draws of the national calibration of Mozambique of
+# 30 November 2026 (output/production/v2026-11.30/national/MOZ) and the predictions of
+# the national forecast cross-validation (output/validation/forecast_cv/fcv_prod6).
+# Each section is skipped, with a message, when its folder is absent.
 
 suppressPackageStartupMessages({
      library(MOSAIC)
@@ -433,6 +440,83 @@ if (run("generation_time")) {
      save_plot(p, "generation_time_routes.png", width = 9, height = 5.5, dpi = 200)
      message(sprintf("generation time means: human %.2f d, environmental %.1f d (fast), %.1f d (slow)",
                      fast$mean_hum, fast$mean_env, slow$mean_env))
+}
+
+
+# --- likelihood: sorted log-likelihood of a national calibration (Mozambique) --------
+OUT <- file.path("..", "output")
+if (run("likelihood")) {
+     dir_run <- file.path(OUT, "production", "v2026-11.30", "national", "MOZ")
+     if (!dir.exists(dir_run)) {
+          message("likelihood: ", dir_run, " not found; skipped")
+     } else {
+          sm <- jsonlite::fromJSON(file.path(dir_run, "3_results", "summary.json"))
+          s <- arrow::read_parquet(file.path(dir_run, "2_calibration", "samples.parquet"),
+                                   col_select = c("sim", "likelihood", "is_best_subset"))
+          s <- s[is.finite(s$likelihood), ]
+          s <- s[order(-s$likelihood, s$sim), ]          # best first, ties by simulation id
+          s$rank <- seq_len(nrow(s))
+          ll_max <- s$likelihood[1]
+          q <- sum(s$is_best_subset)
+          stopifnot(q == sm$ensemble_members, all(s$is_best_subset[seq_len(q)]))
+          n_zoom <- 1500
+          col_member <- unname(MOSAIC::mosaic_colors("cases"))
+          col_other <- "#7D8288"
+          ink <- "#1F2328"
+          pA <- ggplot(s, aes(rank, likelihood)) +
+               geom_line(colour = col_other, linewidth = 0.7) +
+               scale_x_continuous(labels = scales::label_comma(), expand = expansion(mult = 0.01)) +
+               scale_y_continuous(labels = scales::label_comma()) +
+               labs(x = "Valid draws, ranked from best to worst", y = "Log-likelihood") +
+               theme_doc(11)
+          z <- s[s$rank <= n_zoom, ]
+          z$d <- z$likelihood - ll_max
+          z$member <- z$rank <= q
+          pB <- ggplot(z, aes(rank, d)) +
+               geom_hline(yintercept = -1 / sm$eta, linetype = "dashed", colour = ink, linewidth = 0.4) +
+               geom_vline(xintercept = q + 0.5, linetype = "dotted", colour = ink, linewidth = 0.4) +
+               geom_point(aes(colour = member), size = 0.8, show.legend = FALSE) +
+               scale_colour_manual(values = c(`TRUE` = col_member, `FALSE` = col_other)) +
+               annotate("text", x = q - 12, y = min(z$d), hjust = 1, vjust = 0, size = 3.4, colour = ink,
+                        label = sprintf("best-fit ensemble:\nthe best %d draws", q)) +
+               annotate("text", x = n_zoom, y = -1 / sm$eta, hjust = 1, vjust = -0.5, size = 3.4,
+                        colour = ink, parse = TRUE,
+                        label = sprintf("1/eta == %.0f*': coarsened weight '*e^-1*' of the best draw'",
+                                        1 / sm$eta)) +
+               scale_x_continuous(labels = scales::label_comma(), expand = expansion(mult = 0.01)) +
+               scale_y_continuous(labels = scales::label_comma()) +
+               labs(x = "Valid draws, ranked from best to worst",
+                    y = "Log-likelihood relative to the best draw") +
+               theme_doc(11)
+          save_plot(cowplot::plot_grid(pA, pB, ncol = 1, labels = c("A", "B"), align = "v"),
+                    "calibration_likelihood_MOZ.png", width = 8, height = 8, dpi = 200)
+          message(sprintf("likelihood: %d valid draws, best %.2f, %d members (cut %.1f below the best), 1/eta = %.0f",
+                          nrow(s), ll_max, q, ll_max - s$likelihood[q], 1 / sm$eta))
+     }
+}
+
+
+# --- forecast_cv: rolling-origin forecasts of reported cases in Mozambique ----------
+if (run("forecast_cv")) {
+     dir_cv <- file.path(OUT, "validation", "forecast_cv", "fcv_prod6", "per_unit")
+     if (!dir.exists(dir_cv)) {
+          message("forecast_cv: ", dir_cv, " not found; skipped")
+     } else {
+          x_range <- as.Date(c("2023-09-01", "2026-10-01"))
+          g <- MOSAIC::plot_forecast_cv_grid(predictions = dir_cv, metric = "cases",
+                                             model = "ensemble", isos = "MOZ", x_range = x_range,
+                                             dir_output = NULL, verbose = FALSE)
+          g <- g + patchwork::plot_annotation(title = NULL, subtitle = NULL, caption = NULL)
+          g <- g & labs(title = NULL, y = "Reported cases per day") &
+               scale_x_date(limits = x_range, date_breaks = "6 months", date_labels = "%b %Y",
+                            expand = expansion(mult = 0.01)) &
+               scale_shape_manual(values = c("IS (train)" = 16, "gap" = 4, "OOS (validation)" = 21),
+                                  labels = c("Calibration data", "Embargo", "Held out"),
+                                  drop = FALSE, name = NULL) &
+               theme(legend.position = "bottom", axis.text = element_text(size = 7),
+                     axis.title.y = element_text(size = 9))
+          save_plot(g, "forecast_cv_MOZ.png", width = 6.5, height = 10, dpi = 200)
+     }
 }
 
 

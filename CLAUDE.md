@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Status: final edition
 
-This site is the shelved record of **MOSAIC 2.0.0** (December 2026), the last release: cholera is no longer an actively developed MOSAIC disease system. The chapters describe that release in timeless present tense; release history, design evidence and known limitations live only in `06-model-versions.Rmd`. Edit only to correct an error, and check any correction against MOSAIC-pkg 2.0.0 (tag `v2.0.0`), `config_default` v8.0 and `priors_default` v19.0.
+This site is the shelved record of **MOSAIC 2.0.0** (December 2026), the last release: cholera is no longer an actively developed MOSAIC disease system. The chapters describe that release in timeless present tense; the release history lives only in `06-model-versions.Rmd`, and the caveats of each design are stated where it is described. Edit only to correct an error, and check any correction against MOSAIC-pkg 2.0.0 (tag `v2.0.0`), `config_default` v8.0 and `priors_default` v19.0.
 
 ## REQUIRED READING BEFORE EDITING
 
@@ -33,7 +33,7 @@ Key hard rules from the style guide:
 | `03-data.Rmd` | Data, including the data-vintage table | `data` |
 | `04-model-description.Rmd` | Model description: canonical model spec and the table of model parameters | `model-description` |
 | `05-model-calibration.Rmd` | Model calibration and forecasting | `model-calibration-1` |
-| `06-model-versions.Rmd` | Model versions: final state, release history, design evidence, known limitations | `model-versions` |
+| `06-model-versions.Rmd` | Model versions: the major versions and their designs, most recent first | `model-versions` |
 | `07-code.Rmd` | Code | `code` |
 
 Page URLs come from the heading IDs, not the file names. Keep every existing ID: other sites link to them (`model-calibration-1.html`, `#negative-binomial-density`, `#posterior-predictive-intervals` among others).

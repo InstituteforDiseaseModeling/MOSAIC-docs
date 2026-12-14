@@ -21,9 +21,9 @@ description: |
 
 ## Welcome {-}
 
-Welcome to the documentation of the **Metapopulation Outbreak Simulation And Interventions for Cholera (MOSAIC)**. MOSAIC simulates the transmission dynamics of cholera in Sub-Saharan Africa (SSA) and provides tools to understand the impact of interventions, such as vaccination, and of environmental drivers such as climate. Its transmission engine was first built on the Light-agent Spatial Model for ERadication ([LASER](https://github.com/InstituteforDiseaseModeling/laser)) platform, in the [laser-cholera](https://github.com/InstituteforDiseaseModeling/laser-cholera) package, and runs as an R port of that engine inside the [MOSAIC R package](https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg).
+Welcome to the documentation of the **Metapopulation Outbreak Simulation And Interventions for Cholera (MOSAIC)**. MOSAIC simulates the transmission dynamics of cholera in Sub-Saharan Africa (SSA) and provides tools to understand the impact of interventions, such as vaccination, and of environmental drivers such as climate. The model is implemented in the [MOSAIC R package](https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg).
 
-This is the final edition of the site. It describes MOSAIC 2.0.0, released in December 2026, the last release of the model: cholera is no longer an actively developed MOSAIC disease system. The chapters describe the model, its data (surveillance to November 2026) and its calibration as they stand at that release. The [Model versions](#model-versions) chapter records the release history, the evidence behind the main design choices and the known limitations of the final model, and the [Code](#code) chapter gives the tagged release to install.
+This is the final edition of the site. It describes MOSAIC 2.0.0, released in December 2026, the last release of the model: cholera is no longer an actively developed MOSAIC disease system. The chapters describe the model, its data (surveillance to November 2026) and its calibration as they stand at that release. The [Model versions](#model-versions) chapter lists the major versions of the model and the design of each, and the [Code](#code) chapter gives the tagged release to install.
 
 ## Contact {-}
 
