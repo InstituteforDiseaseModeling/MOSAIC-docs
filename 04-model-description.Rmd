@@ -656,13 +656,13 @@ The expected mean number of trips for route $i \rightarrow j$ is then:
 \begin{equation}
 M_{ij} = 
 \begin{cases}
-\theta N_i (1-\tau_i) \ & \text{if} \ i = j \\
-\theta N_i \tau_i \pi_{ij} \ & \text{if} \ i \ne j.
+\theta^{\text{mob}} N_i (1-\tau_i) \ & \text{if} \ i = j \\
+\theta^{\text{mob}} N_i \tau_i \pi_{ij} \ & \text{if} \ i \ne j.
 \end{cases}
 (\#eq:M)
 \end{equation}
 
-Where, $\theta$ is a proportionality constant representing the overall number of trips per person in an origin population of size $N_i$, $\tau_i$ is the probability of leaving origin $i$, and $\pi_{ij}$ is the probability of travel to destination $j$ given that travel outside origin $i$ occurs.
+Where, $\theta^{\text{mob}}$ is a proportionality constant representing the overall number of trips per person in an origin population of size $N_i$, $\tau_i$ is the probability of leaving origin $i$, and $\pi_{ij}$ is the probability of travel to destination $j$ given that travel outside origin $i$ occurs.
 
 
 ### Estimating the departure process
@@ -1716,7 +1716,7 @@ tbl2 <- data.frame(
           "$e_{j,\\text{yr}}$",
           "$\\bar{e}_j$",
           "$\\varphi_j$",
-          "$w_{\\text{gibbs}}$"
+          "$\\eta$"
      ),
      Description = c(
           "First-dose vaccination rate (deterministic delivery) in destination $j$ at time $t$: first-round doses and doses without round information.",
@@ -1744,7 +1744,7 @@ tbl2 <- data.frame(
           "Calendar-year deviation of the reported CFR on the logit scale, blended across each 1 January; integrated out of the deaths likelihood.",
           "Forecast shift: the ensemble's weighted mean deviation for the latest observed year, which centres every forecast year.",
           "Quasi-Poisson dispersion of weekly observed deaths in location $j$.",
-          "Inverse-temperature parameter for the Gibbs-posterior model weighting (see calibration chapter)."
+          "Coarsening exponent of the calibration posterior, $\\eta = \\alpha / n_{\\text{obs}}$ (code name `eta`); not the epidemic threshold $\\eta_j$. See the calibration chapter."
      ),
      Distribution = c(
           "Shipped doses of first rounds, of requests without round records and of WHO-only shipments (GTFCC and WHO ICG campaign data): 51.9M in 2018--2022.",
@@ -1772,7 +1772,7 @@ tbl2 <- data.frame(
           "$\\mathcal{N}(0,\\ 0.70^2)$; forecast years $\\mathcal{N}(\\bar{e}_j,\\ 0.70^2)$",
           "Computed after calibration.",
           "Estimated from observed weekly deaths and cases (observed weeks only when the configuration carries `reported_tier`); $\\ge 1$.",
-          "Calibration control parameter."
+          "Set by the coarsening strength $\\alpha$ (default 10) and the number of scored observations $n_{\\text{obs}}$."
      ),
      Source = c(
           "[GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc) and [WHO ICG](https://www.who.int/groups/icg/cholera) shipments; `est_vaccination_rate()`.",
@@ -1800,7 +1800,7 @@ tbl2 <- data.frame(
           "GAM country-year SD (`priors_default` `mu_jt$sd_year`).",
           "Posterior ensemble (MOSAIC-pkg v0.99.0).",
           "Observed surveillance.",
-          "[Bissiri et al. 2016](https://doi.org/10.1111/rssb.12158)"
+          "[Bissiri et al. 2016](https://doi.org/10.1111/rssb.12158); [Miller & Dunson 2019](https://doi.org/10.1080/01621459.2018.1469995)"
      ),
      stringsAsFactors = FALSE
 )

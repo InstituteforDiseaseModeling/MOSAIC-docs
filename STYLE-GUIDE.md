@@ -3,6 +3,7 @@
 **Audience:** anyone (human or AI) editing the MOSAIC-docs bookdown site.
 **Authority:** this document is binding. All `.Rmd` edits must conform.
 **Maintained by:** John Giles.
+**Status:** final edition. The site describes MOSAIC 2.0.0 (December 2026), the last release; cholera is no longer an actively developed MOSAIC disease system. Chapters are written in timeless present tense. Release history, design evidence and known limitations live only in the Model versions chapter (`06-model-versions.Rmd`).
 
 The corpus has been written by one author with a strong, consistent voice and a meticulous math system. **Do not improvise on math or notation.** When in doubt, match the surrounding section verbatim and ask before introducing a new symbol.
 
@@ -24,11 +25,10 @@ These are the canonical assignments used throughout the model description. Do no
 | $I_2$ | Asymptomatic infectious |
 | $R$ | Recovered |
 | $V_1, V_2$ | One-/two-dose vaccinated |
-| $V^{\text{imm}}_{1,jt}, V^{\text{sus}}_{1,jt}, V^{\text{inf}}_{1,jt}$ | Vaccinated sub-compartments (immune, still-susceptible, infected-tracking-only) |
 | $W$ | Environmental reservoir |
 | $N$ | Total population |
 | $C, D, y$ | Observed cases, deaths, generic counts |
-| $\hat{y}_{jt}$ | Model-predicted mean of a count in the calibration likelihood (was $\mu_{jt}$ in `05-model-calibration.Rmd`; renamed so it cannot be read as the reported CFR) |
+| $\hat{y}_{jt}$ | Model-predicted mean of a count in the calibration likelihood (never $\mu_{jt}$, which is the reported CFR) |
 
 **Demographic rates:**
 
@@ -36,7 +36,7 @@ These are the canonical assignments used throughout the model description. Do no
 |---|---|
 | $b_{jt}$ | Birth rate (lowercase) |
 | $d_{jt}$ | Background mortality (lowercase) |
-| $\mu_{jt}$ | Reported case fatality ratio: expected reported deaths per reported suspected case, by location and day (MOSAIC-pkg v0.96.0+; code-name `mu_jt`). Replaces the static $\mu_j$ and the retired IFR decomposition below |
+| $\mu_{jt}$ | Reported case fatality ratio: expected reported deaths per reported suspected case, by location and day (code-name `mu_jt`). Replaces the static $\mu_j$ and the retired IFR decomposition below |
 
 **Parameters (Greek, fixed assignment):**
 
@@ -67,8 +67,8 @@ These are the canonical assignments used throughout the model description. Do no
 | $\chi^{\text{end}}, \chi^{\text{epi}}$ | Diagnostic / reporting rate in endemic vs. epidemic periods |
 | $\rho_{\text{deaths}}$ | Death detection rate (analogous to $\rho$ for cases) |
 | $\eta_j$ | Per-location epidemic prevalence threshold (epidemic-trigger Isym/N) |
-| $l_{\text{cases}}$ | Reporting lag in days from symptom onset to report; deaths are reported on the same lag. ($l_{\text{deaths}}$ is retired as of MOSAIC-pkg v0.96.0; use it only in historical text) |
-| $\mu_{j,0}, \mu_{j,1}, \mu_{j,\text{epi}}$ | **Retired** (pre-v0.96.0 decomposed daily mortality hazard: baseline, linear-trend factor, epidemic-period multiplier). Historical text only; do not reuse |
+| $l_{\text{cases}}$ | Reporting lag in days from symptom onset to report; deaths are reported on the same lag. ($l_{\text{deaths}}$ is retired; use it only in the Model versions chapter) |
+| $\mu_{j,0}, \mu_{j,1}, \mu_{j,\text{epi}}$ | **Retired** (the decomposed daily mortality hazard of early versions: baseline, linear-trend factor, epidemic-period multiplier). Model versions chapter only; do not reuse |
 | $p^{\text{fatal}}_{jt}$ | Probability that a symptomatic onset is fatal, $\mu_{jt}\,\rho/(\rho_{\text{deaths}}\,\chi^{\text{epi}})$ (code-name `p_fatal_jt`) |
 | $\mu^{0}_{jt}$ | Prior centre of the reported CFR: the WHO-annual GAM centres expanded daily by `make_mu_jt()` (the `config$mu_jt` a configuration carries) |
 | $\xi_j$ | Location offset of the reported CFR on the logit scale, integrated out of the deaths likelihood (code-name `a` / `a_j`) |
@@ -79,21 +79,51 @@ These are the canonical assignments used throughout the model description. Do no
 | $\text{sd}_{\text{year}}, \text{sd}_{\text{product}}, \text{sd}_{\text{country}}$ | Logit-scale SDs of the reported-CFR prior: GAM country-year SD (0.70), residual error of the GAM centre against observed reported CFR (0.3), GAM between-country SD (code-names `sd_year`, `sd_product`, `tau`) |
 | $u_j, f, g_j$ | GAM country random intercept, global smooth trend, country factor-smooth trend (`est_CFR_hierarchical()`; local to the CFR subsection) |
 | $B_{\text{yr}}(t)$ | Calendar-year basis of the CFR deviations: 1 inside the year, linear 60-day blend across each 1 January |
-| $m_{jw}, D_{jw}, \bar{w}_{jw}$ | Expected reported deaths, observed deaths and mean scoring weight in reporting week $w$ (deaths likelihood; $\bar{w}_{jw}$ is also the weight of week $w$ under the optional weekly cases rule, MOSAIC-pkg v0.101.0 `cases_scoring = "weekly"`) |
+| $m_{jw}, D_{jw}, \bar{w}_{jw}$ | Expected reported deaths, observed deaths and mean scoring weight in reporting week $w$ (deaths likelihood; $\bar{w}_{jw}$ is also the weight of week $w$ under the optional weekly cases rule, `cases_scoring = "weekly"`) |
 | $C_{j,t}^{\text{obs}}, C_{j,t}^{\text{est}}$ | Observed and model-estimated cases at location $j$ on day $t$: the cells of the default (daily) cases likelihood (`05-model-calibration.Rmd`, `cases_scoring = "daily"`). The comma between $j$ and $t$ is that chapter's original form, kept as a section-local exception to §1.2 |
-| $C_{jw}^{\text{obs}}, C_{jw}^{\text{est}}$ | Observed and model-estimated cases summed over reporting week $w$ (a Monday-to-Sunday block): the cells of the optional weekly cases rule (`05-model-calibration.Rmd`; MOSAIC-pkg v0.101.0, `cases_scoring = "weekly"`). $\hat{y}_{jw}$ is the generic predicted weekly total |
+| $C_{jw}^{\text{obs}}, C_{jw}^{\text{est}}$ | Observed and model-estimated cases summed over reporting week $w$ (a Monday-to-Sunday block): the cells of the optional weekly cases rule (`05-model-calibration.Rmd`, `cases_scoring = "weekly"`). $\hat{y}_{jw}$ is the generic predicted weekly total |
 | $K_j$ | Number of integrated CFR quantities at location $j$ (the offset plus one deviation per calendar year) |
 | $\tau^{0}_i, \text{sd}_{\tau}$ | Median and log-scale SD of the overland departure-probability prior |
 | $\text{days}_{\text{short}}, \text{days}_{\text{long}}, \text{days}_{\text{spread}}$ | Environmental survival times; $\text{days}_{\text{long}} = \text{days}_{\text{short}} + \text{days}_{\text{spread}}$ |
 | $\psi^{\ast}_{jt}$ | EWMA-smoothed environmental suitability (raw output is $\psi_{jt}$) |
 | $a_{\psi^{\ast}}, b_{\psi^{\ast}}, z_{\psi^{\ast}}, k_{\psi^{\ast}}$ | Shape parameters for the $\psi \to \psi^{\ast}$ transformation |
-| $w_{\text{gibbs}}$ | Gibbs-weight inverse temperature for the calibration ensemble (code-name `eta` in MOSAIC-pkg; renamed in the docs to match the existing $w_j, w_t, w_{\text{cases}}, w_{\text{deaths}}$ weight family) |
-| $\beta_{j0}^{\text{tot}}$ | Total baseline transmission rate, sampled in calibration; $\beta_{j0}^{\text{hum}} = p_\beta\,\beta_{j0}^{\text{tot}}$ and $\beta_{j0}^{\text{env}} = (1-p_\beta)\,\beta_{j0}^{\text{tot}}$ are derived (code-name `beta_j0_tot`; MOSAIC-pkg v0.100.0 docs pass) |
-| $p_\beta$ | Human-to-human share of the total baseline transmission rate (code-name `p_beta`; already used in `05-model-calibration.Rmd`) |
-| $\omega^{\text{mob}}, \gamma^{\text{mob}}$ | Gravity-model population and distance-decay exponents of $\pi_{ij}$ (code-names `mobility_omega`, `mobility_gamma`). Replace the bare $\omega$, $\gamma$ formerly used in the gravity equation, which collided with $\omega_{1,2}$ and $\gamma_{1,2}$ |
+| $\beta_{j0}^{\text{tot}}$ | Total baseline transmission rate, sampled in calibration; $\beta_{j0}^{\text{hum}} = p_\beta\,\beta_{j0}^{\text{tot}}$ and $\beta_{j0}^{\text{env}} = (1-p_\beta)\,\beta_{j0}^{\text{tot}}$ are derived (code-name `beta_j0_tot`) |
+| $p_\beta$ | Human-to-human share of the total baseline transmission rate (code-name `p_beta`) |
+| $\omega^{\text{mob}}, \gamma^{\text{mob}}$ | Gravity-model population and distance-decay exponents of $\pi_{ij}$ (code-names `mobility_omega`, `mobility_gamma`). Distinct from the vaccine waning rates $\omega_{1,2}$ and recovery rates $\gamma_{1,2}$ |
+| $\theta^{\text{mob}}$ | Proportionality constant of the expected trips $M_{ij}$ (Equation `eq:M`): the overall number of trips per person in an origin population. Distinct from the WASH-mediated contact $\theta_j$ |
 | $t_0$ | Initial-condition seeding epoch (code-name `ic_t0`; `04-model-description.Rmd` Initial conditions only) |
 | $\lambda_j$ | Mean daily onset rate back-calculated from reported cases in the initial-condition window (local to the E/I initial-conditions subsection) |
 | $f(t)$ | Sum of the four harmonic terms of the seasonal envelope $1 + f(t)$ (local to the Seasonality section; distinct from $f(\psi_{jt})$ in the decay-rate section) |
+
+**Calibration symbols (local to `05-model-calibration.Rmd`):**
+
+| Symbol | Meaning |
+|---|---|
+| $\eta$ | Coarsening exponent (learning rate) of the calibration posterior, $\eta = \alpha / n_{\text{obs}}$ (code-name `eta`). Always bare: the location-indexed $\eta_j$ is the epidemic threshold |
+| $\alpha$ | Coarsening strength: the number of effective independent observations the likelihood is trusted with (code-name `coarsening_alpha`, default 10). Always bare: $\alpha_1, \alpha_2$ are the force-of-infection exponents |
+| $n_{\text{obs}}, n_{\text{sim}}$ | Number of scored observation cells (code-name `n_obs_scored`); number of draws |
+| $\pi_\eta$ | The coarsened posterior, $\pi_\eta(\boldsymbol{\Theta}) \propto P(\boldsymbol{\Theta})\,\mathcal{L}(\boldsymbol{\Theta})^{\eta}$ |
+| $\tilde w_i$, $\tilde w(\eta)$ | Normalised coarsened weight of draw $i$ (`weight_all`); the weight vector at exponent $\eta$ |
+| $u_i$ | Unnormalised tempered weight of draw $i$, $u_i = \mathcal{L}(\boldsymbol{\Theta}^{(i)})^{\eta}$ (distinct from the CFR subsection's $u_j$) |
+| $\mathcal{L}_{\max}$ | Largest likelihood among the draws |
+| $q$ | Ensemble size: the number of best-fitting draws kept as members |
+| $r$ | Required ratio of the ensemble ESS to the posterior ESS (code-name `best_subset_ratio`, default 0.2) |
+| $\pi_{\mathcal{B}}$ | The ensemble: the members $\mathcal{B}$ at their renormalised weights |
+| $p_{\mathcal{B}}$ | Posterior probability that a draw is a member, $\sum_{i \in \mathcal{B}} \tilde w_i$ (code-name `best_subset_mass`); $D_{\text{KL}}(\pi_{\mathcal{B}} \,\|\, \pi_\eta) = -\log p_{\mathcal{B}}$. Not $m$, which is taken by $m_{jw}$ |
+| $\text{ESS}_{\text{all}}, \text{ESS}_{\text{best}}$ | Kish ESS of the coarsened weights over all valid draws, and over the members; $\text{ESS}_{\text{all}}^{\text{target}}$ is the ensemble ESS target divided by $r$ |
+| $\eta^{\ast}$ | Supported resolution: the largest $\eta \in (0, 1]$ whose weights reach $\text{ESS}_{\text{all}}^{\text{target}}$ (a diagnostic only) |
+| $f_1$ | Kish ESS fraction of the untempered ($\eta = 1$) weights (code-name `ess_untempered_frac`); the likelihood is flat when $f_1 \ge$ `flat_ess_frac` (0.01) |
+| $s_\theta, \mathrm{MCE}_\theta$ | Posterior SD of a generic parameter $\theta$, and the Monte Carlo error of its posterior mean |
+| $B, B'$ | Number of seed batches; the number of batches holding at least 1% of the members' weight |
+| $\hat k$ | Pareto tail shape of the importance weights (PSIS) |
+| $A$ | Agreement index of the legacy weighting schemes: weight entropy divided by $\log\lvert\mathcal{B}\rvert$ |
+| $n_{\text{bins}}$ | Histogram bins of the data-informativeness check |
+
+**Report names.** The calibration report (`metric_glossary.yml`) writes $\mathcal{B}$, $q$ and $\text{ESS}_{\text{best}}$ as $E$, $|E|$ and $\text{ESS}_E$. The docs keep $\mathcal{B}$, $q$ and $\text{ESS}_{\text{best}}$ because $E$ is the Exposed compartment; `05-model-calibration.Rmd` states the mapping once.
+
+**Retired symbols (do not reuse):** $w_{\text{gibbs}}$ (now the bare $\eta$); $V^{\text{imm}}, V^{\text{sus}}, V^{\text{inf}}$ (vaccinated sub-compartments of early diagrams; the model has single $V_1$ and $V_2$ compartments); the AIC parameter count $k$ (every draw has the same parameters, so it cancels).
+
+**Decided without a symbol.** `beta_jt_multiplier`, the optional location-by-day multiplier of both transmission rates, is named by its config field in prose. The dose caps of the engine (first doses at the donor pool; second doses at $V_1$, applied before first doses) are stated in prose beside the equation system, not written as $\min(\cdot)$ terms.
 
 **Rule on introducing new symbols.** When MOSAIC-pkg adds a parameter without an existing math symbol (e.g., `rho_deaths`, `nu_jt_sources`), **propose** a candidate in the editing thread and **pause for approval** before writing it into a `.Rmd`. Do not silently invent notation.
 
@@ -103,7 +133,7 @@ These are the canonical assignments used throughout the model description. Do no
 
 - **Adjacent location + time**: no comma. $S_{jt}$, $N_{jt}$, $\beta_{jt}$.
 - **Next-step time index**: comma inserted before $t+1$. $S_{j,t+1}$, $\Lambda_{j,t+1}$.
-- **Multi-index parameters**: comma between the discrete index and the spatiotemporal index. $V^{\text{imm}}_{1,jt}$, $I_{1,jt}$, $\nu_{1,jt}$.
+- **Multi-index parameters**: comma between the discrete index and the spatiotemporal index. $V_{1,jt}$, $I_{1,jt}$, $\nu_{1,jt}$.
 - **Origin–destination pairs**: no comma, no space. $\pi_{ij}$, $d_{ij}$.
 - $J, T$ uppercase = total counts. Sums run $\sum_{j=1}^{J}$, $\sum_{t=1}^{T}$.
 
@@ -111,7 +141,7 @@ These are the canonical assignments used throughout the model description. Do no
 
 The corpus is not uniform on this. Match the local section rather than retroactively standardize.
 
-- **`\text{}`** dominates in older / system equations for compartment and transmission-rate superscripts (`\text{imm}`, `\text{sus}`, `\text{inf}`, `\text{hum}`, `\text{env}`, `\text{obs}`, `\text{est}`) and for units (`\text{days}`, `\text{cells}`).
+- **`\text{}`** dominates in older / system equations for compartment and transmission-rate superscripts (`\text{hum}`, `\text{env}`, `\text{obs}`, `\text{est}`, `\text{end}`, `\text{epi}`) and for units (`\text{days}`, `\text{cells}`).
 - **`\mathrm{}`** dominates in newer sections (R-effective, spatial hazard, generation-time) for derived-quantity tags (`\gamma_{\mathrm{eff}}`, $R_{jt}^{\mathrm{intr}}$, $R_{jt}^{\mathrm{extr}}$) and for statistics ($\mathrm{VMR}$, $\mathrm{CV}$, $\mathrm{Var}$, $\mathrm{Mean}$). It also appears for distribution names in newer prose ($\mathrm{Exp}$, $\mathrm{Gamma}$).
 
 **Rule:** when adding to an existing section, copy that section's choice. When writing an entirely new section, prefer `\text{}` for compartment/transmission-rate superscripts and units, and `\mathrm{}` for derived-quantity tags and statistical operators.
@@ -211,7 +241,7 @@ Not:
 
 ### 2.5 Citations
 
-**The corpus uses inline Markdown hyperlinks, not bookdown `[@key]` BibTeX citations**, even though `references.bib` exists. New citations must follow this pattern.
+**The corpus uses inline Markdown hyperlinks, not bookdown `[@key]` BibTeX citations.** There is no bibliography file and no References page. New citations must follow this pattern.
 
 | Form | Example |
 |---|---|
@@ -250,7 +280,7 @@ URL preference order: DOI > PMC > publisher landing > journal abstract > preprin
 - Equations: `Equation \@ref(eq:label)` or `Equations \@ref(eq:a) and \@ref(eq:b)`
 - Figures: `Figure \@ref(fig:label)`
 - Tables: `Table \@ref(tab:label)`
-- Sections: prefer direct URL links to other pages of the site over `Section \@ref(label)` (current corpus practice)
+- Sections: `[text](#id)`, where `{#id}` is an explicit heading ID. Bookdown resolves it to `page.html#id` in the HTML and to an internal link in the PDF. Never link to the site by absolute URL. Keep the existing IDs, which other sites link to (`model-calibration-1`, `negative-binomial-density`, `posterior-predictive-intervals`)
 - A code-chunk's label is also the figure/table label
 
 ### 3.3 Manual anchors for non-chapter links
@@ -299,7 +329,7 @@ knitr::include_graphics("figures/filename.png")
 5. **Do not standardize the `\text{}` vs `\mathrm{}` choice retroactively.** Match the surrounding section.
 6. **Do not use citation forms without a URL.** Every citation in the corpus is hyperlinked.
 7. **Do not skip the "Where, $X$ is..." pattern** after introducing a new equation. Symbols must be defined immediately.
-8. **Do not write to `references.bib` alone** when adding a citation — also add the inline Markdown hyperlink in the body.
+8. **Do not put version history in the chapters.** They describe MOSAIC 2.0.0 in present tense; release history, design evidence and known limitations belong in the Model versions chapter.
 
 ---
 
@@ -316,6 +346,7 @@ Before committing a change to any `.Rmd`:
 - [ ] First-person plural ("we") is used for methodology choices.
 - [ ] `\varepsilon` is used (not `\epsilon`) for natural-immunity waning.
 - [ ] Units are in negative-exponent form (`\text{day}^{-1}`), never slash form.
+- [ ] No version tags or development history outside `06-model-versions.Rmd`.
 - [ ] Bookdown builds without errors: `Rscript -e "bookdown::render_book('index.Rmd')"`.
 
 ---
@@ -326,8 +357,8 @@ When unsure about voice or rigor, model new prose on these sections of `04-model
 
 - **Transmission dynamics** — canonical equation introduction, "Where, $X$ is..." pattern
 - **Shedding of *V. cholerae*** — prior specification with literature table and uncertainty rationale
-- **Spatial dynamics** (recently refreshed) — multi-equation derivation with interpretation
-- **The spatial hazard** (recently refreshed) — newer `\mathrm{}` convention and `\[ \]` displays
+- **Spatial dynamics** — multi-equation derivation with interpretation
+- **The spatial hazard** — newer `\mathrm{}` convention and `\[ \]` displays
 
 For calibration-style writing, model on `05-model-calibration.Rmd` in full.
 
