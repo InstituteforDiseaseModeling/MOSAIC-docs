@@ -69,3 +69,6 @@ _bookdown_files/
 
 # Local Claude Code state (agent memory, worktrees)
 /.claude/
+
+# Local archive of relic files (README.md and MANIFEST.tsv inside); never pushed, never read by the build
+/archive/

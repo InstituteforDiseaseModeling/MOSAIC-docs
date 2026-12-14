@@ -57,6 +57,7 @@ Tables are built with `knitr::kable()` and render as pandoc pipe tables in both 
 - `figures/` and `tables/` hold only files a chapter uses. `.gitignore` ignores everything else in them, because about 40 MOSAIC-pkg functions write into `PATHS$DOCS_FIGURES` and `PATHS$DOCS_TABLES` (this repository's `figures/` and `tables/`). To add a figure, un-ignore it in `.gitignore`.
 - `scripts/make_figures.R` rebuilds the figures from MOSAIC-pkg 2.0.0 and its shipped inputs (`Rscript scripts/make_figures.R [section ...]` from the repository root). Its header lists the figures it does not regenerate. It must never change MOSAIC-pkg's or MOSAIC-data's shipped inputs: it redirects every writer to a temporary folder and copies back only the figures the chapters use.
 - `diagrams/v_2_0.drawio` is the model diagram (export the PNG with the draw.io desktop app).
+- `archive/`, where present, is a local, git-ignored store of relic figures and files moved out of the repository when the docs were finalised (its `README.md` and `MANIFEST.tsv` describe every file). The build never reads it; do not move files from it back into the repository.
 
 ## Related repositories
 
