@@ -3,6 +3,7 @@ title: "MOSAIC: a spatial model of endemic cholera"
 author: "John R Giles"
 site: bookdown::bookdown_site
 documentclass: book
+geometry: "margin=1in"
 url: https://docs.idmod.org/MOSAIC-docs/
 description: |
   Model description and documentation for MOSAIC 2.0.0, the final release of the
