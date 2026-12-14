@@ -18,13 +18,15 @@ The model operates on daily time steps and is fitted to historical incidence dat
 
 The model has a metapopulation structure with familiar compartments for Susceptible, Exposed, Infected, and Recovered individuals with SEIRS dynamics. The model also contains compartments for one- and two-dose vaccination ($V_1$ and $V_2$) and Water & environment based transmission (W) which we refer to as SVEIWRS.
 
+(ref:diagram-cap) The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location $j$ (Equation \@ref(eq:system)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir $W$; effective first doses move their recipients to $V_1$ from any compartment inside the dashed box $\mathcal{V}^{\text{src}}$, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs $\nu_{1,jt}$ and $\nu_{2,jt}$, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths.
+
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{diagrams/v_2_0.drawio} 
 
 }
 
-\caption{The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location $j$ (Equation \@ref(eq:system)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir $W$; effective first doses move their recipients to $V_1$ from any compartment inside the dashed box $\mathcal{V}^{\text{src}}$, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs $\nu_{1,jt}$ and $\nu_{2,jt}$, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths.}(\#fig:diagram)
+\caption{(ref:diagram-cap)}(\#fig:diagram)
 \end{figure}
 
 The SVEIWRS metapopulation model, shown in Figure \@ref(fig:diagram), is governed by the following difference equations. Vaccination is delivered proportionally across a configurable set of eligible source compartments $\mathcal{V}^{\text{src}} \subseteq \{S, E, I_1, I_2, R\}$ (configuration field `nu_jt_sources`; default: all five), with effective doses transferring the recipient to $V_1$ and ineffective doses remaining in the source compartment. We write $N^{\text{src}}_{jt} = \sum_{X \in \mathcal{V}^{\text{src}}} X_{jt}$ for the total population eligible for first-dose vaccination, which serves as the denominator of the per-compartment dose-allocation fraction:
@@ -185,90 +187,54 @@ For countries with no reported case data, we inferred seasonal dynamics using th
 
 Using the model fitting methods described above, and the cluster-based approach for inferring the seasonal Fourier series pattern in countries without reported cholera cases, we modeled the seasonal dynamics for all 40 countries in the MOSAIC framework. These dynamics are visualized in Figure \@ref(fig:seasonal-all), with the corresponding Fourier model coefficients presented in Table \@ref(tab:seasonal-table).
 
+(ref:seasonal-all-cap) Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation \@ref(eq:beta1). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases.
+
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{figures/seasonal_transmission_all} 
 
 }
 
-\caption{Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation \@ref(eq:beta1). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases.}(\#fig:seasonal-all)
+\caption{(ref:seasonal-all-cap)}(\#fig:seasonal-all)
 \end{figure}
 
-\begin{table}[!h]
-\centering
-\caption{(\#tab:seasonal-table)Estimated coefficients of the truncated Fourier model in Equation \@ref(eq:beta1) for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure \@ref(fig:seasonal-all).}
-\centering
-\fontsize{11.75}{13.75}\selectfont
-\begin{tabular}[t]{l|l|l|l|l}
-\hline
-\multicolumn{1}{c|}{ } & \multicolumn{4}{c}{Fourier Coefficients} \\
-\cline{2-5}
-Country & $a_1$ & $a_2$ & $b_1$ & $b_2$\\
-\hline
-Angola & -0.23 (-0.37 to -0.08) & -0.22 (-0.37 to -0.07) & 1 (0.85 to 1.15) & -0.3 (-0.45 to -0.15)\\
-\hline
-Benin & 0.08 (-0.06 to 0.22) & -0.46 (-0.6 to -0.32) & -1.02 (-1.15 to -0.88) & -0.23 (-0.37 to -0.09)\\
-\hline
-Burkina Faso & -0.88 (-1.13 to -0.64) & 0.45 (0.21 to 0.69) & -0.44 (-0.69 to -0.2) & 0.5 (0.26 to 0.74)\\
-\hline
-Burundi & -0.45 (-0.53 to -0.36) & -0.16 (-0.25 to -0.07) & -0.21 (-0.3 to -0.13) & 0.01 (-0.07 to 0.1)\\
-\hline
-Cameroon & -0.48 (-0.58 to -0.39) & -0.36 (-0.45 to -0.26) & 0.03 (-0.07 to 0.12) & -0.02 (-0.11 to 0.07)\\
-\hline
-Central African Republic & -0.66 (-0.84 to -0.49) & 0.18 (0 to 0.35) & -0.52 (-0.69 to -0.34) & 0.76 (0.58 to 0.93)\\
-\hline
-Chad & -0.39 (-0.55 to -0.24) & -0.42 (-0.58 to -0.27) & -0.92 (-1.07 to -0.77) & 0.53 (0.37 to 0.68)\\
-\hline
-Congo & -0.73 (-0.88 to -0.58) & 0.3 (0.14 to 0.45) & -0.5 (-0.65 to -0.34) & 0.7 (0.55 to 0.85)\\
-\hline
-Côte d’Ivoire & -0.52 (-0.71 to -0.32) & 0.75 (0.55 to 0.95) & -0.08 (-0.28 to 0.12) & 0.34 (0.14 to 0.54)\\
-\hline
-DRC & 0.04 (0.01 to 0.08) & -0.09 (-0.13 to -0.06) & -0.16 (-0.2 to -0.12) & 0.07 (0.03 to 0.1)\\
-\hline
-Eswatini & -0.36 (-0.66 to -0.06) & -0.47 (-0.82 to -0.13) & -0.12 (-0.55 to 0.32) & 0.35 (0.16 to 0.54)\\
-\hline
-Ethiopia & -0.41 (-0.48 to -0.35) & -0.35 (-0.42 to -0.29) & -0.13 (-0.19 to -0.07) & 0.27 (0.21 to 0.34)\\
-\hline
-Ghana & -0.02 (-0.16 to 0.12) & -0.44 (-0.58 to -0.3) & -0.95 (-1.09 to -0.81) & 0.23 (0.09 to 0.37)\\
-\hline
-Guinea & -0.56 (-0.72 to -0.4) & -0.17 (-0.33 to -0.01) & -0.66 (-0.82 to -0.5) & 0.73 (0.57 to 0.89)\\
-\hline
-Kenya & 0.12 (0.02 to 0.22) & 0.09 (-0.02 to 0.19) & 0.49 (0.39 to 0.59) & -0.23 (-0.33 to -0.13)\\
-\hline
-Liberia & 0.14 (0.04 to 0.23) & -0.31 (-0.4 to -0.21) & 0.28 (0.19 to 0.38) & -0.18 (-0.27 to -0.08)\\
-\hline
-Malawi & 0.75 (0.61 to 0.9) & 0.25 (0.1 to 0.39) & 0.58 (0.43 to 0.73) & 0.64 (0.49 to 0.78)\\
-\hline
-Mozambique & 0.15 (0.03 to 0.27) & -0.53 (-0.64 to -0.41) & 0.87 (0.76 to 0.98) & -0.07 (-0.19 to 0.04)\\
-\hline
-Namibia & 0.37 (0.3 to 0.44) & 0.37 (0.28 to 0.46) & 0.51 (0.42 to 0.59) & 0.33 (0.26 to 0.4)\\
-\hline
-Niger & -0.49 (-0.6 to -0.38) & -0.39 (-0.5 to -0.28) & -0.79 (-0.9 to -0.68) & 0.54 (0.43 to 0.65)\\
-\hline
-Nigeria & -0.7 (-0.79 to -0.61) & -0.19 (-0.28 to -0.1) & -0.62 (-0.71 to -0.53) & 0.41 (0.32 to 0.5)\\
-\hline
-Rwanda & 0.32 (0.02 to 0.63) & -0.39 (-0.79 to 0.02) & 1.04 (0.53 to 1.55) & 0.38 (-0.01 to 0.78)\\
-\hline
-Sierra Leone & -0.52 (-0.67 to -0.38) & -0.21 (-0.35 to -0.07) & -0.67 (-0.81 to -0.53) & 0.74 (0.6 to 0.89)\\
-\hline
-Somalia & -0.37 (-0.46 to -0.27) & -0.17 (-0.27 to -0.08) & 0.76 (0.67 to 0.85) & -0.24 (-0.34 to -0.15)\\
-\hline
-South Africa & -0.59 (-0.78 to -0.4) & 0.31 (0.12 to 0.51) & 0.43 (0.24 to 0.63) & -0.71 (-0.9 to -0.52)\\
-\hline
-South Sudan & 0.16 (0.06 to 0.26) & 0.41 (0.32 to 0.51) & 0.46 (0.37 to 0.56) & -0.07 (-0.17 to 0.03)\\
-\hline
-Tanzania & 0.62 (0.55 to 0.69) & -0.09 (-0.16 to -0.02) & -0.45 (-0.53 to -0.38) & -0.18 (-0.25 to -0.11)\\
-\hline
-Togo & 1.02 (0.83 to 1.22) & 0.14 (-0.05 to 0.33) & -0.6 (-0.8 to -0.41) & -0.38 (-0.57 to -0.18)\\
-\hline
-Uganda & 0.33 (0.16 to 0.51) & -0.15 (-0.32 to 0.02) & 0.7 (0.54 to 0.87) & 0.6 (0.43 to 0.77)\\
-\hline
-Zambia & 0.92 (0.74 to 1.1) & 0.52 (0.34 to 0.7) & 0.37 (0.19 to 0.55) & 0.36 (0.18 to 0.54)\\
-\hline
-Zimbabwe & 0.75 (0.61 to 0.9) & 0.02 (-0.13 to 0.16) & -0.1 (-0.24 to 0.04) & 0.03 (-0.11 to 0.17)\\
-\hline
-\end{tabular}
-\end{table}
+
+
+Table: (\#tab:seasonal-table)Estimated coefficients of the truncated Fourier model in Equation \@ref(eq:beta1) for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure \@ref(fig:seasonal-all).
+
+|Country                  |$a_1$                  |$a_2$                  |$b_1$                  |$b_2$                  |
+|:------------------------|:----------------------|:----------------------|:----------------------|:----------------------|
+|Angola                   |-0.23 (-0.37 to -0.08) |-0.22 (-0.37 to -0.07) |1 (0.85 to 1.15)       |-0.3 (-0.45 to -0.15)  |
+|Benin                    |0.08 (-0.06 to 0.22)   |-0.46 (-0.6 to -0.32)  |-1.02 (-1.15 to -0.88) |-0.23 (-0.37 to -0.09) |
+|Burkina Faso             |-0.88 (-1.13 to -0.64) |0.45 (0.21 to 0.69)    |-0.44 (-0.69 to -0.2)  |0.5 (0.26 to 0.74)     |
+|Burundi                  |-0.45 (-0.53 to -0.36) |-0.16 (-0.25 to -0.07) |-0.21 (-0.3 to -0.13)  |0.01 (-0.07 to 0.1)    |
+|Cameroon                 |-0.48 (-0.58 to -0.39) |-0.36 (-0.45 to -0.26) |0.03 (-0.07 to 0.12)   |-0.02 (-0.11 to 0.07)  |
+|Central African Republic |-0.66 (-0.84 to -0.49) |0.18 (0 to 0.35)       |-0.52 (-0.69 to -0.34) |0.76 (0.58 to 0.93)    |
+|Chad                     |-0.39 (-0.55 to -0.24) |-0.42 (-0.58 to -0.27) |-0.92 (-1.07 to -0.77) |0.53 (0.37 to 0.68)    |
+|Congo                    |-0.73 (-0.88 to -0.58) |0.3 (0.14 to 0.45)     |-0.5 (-0.65 to -0.34)  |0.7 (0.55 to 0.85)     |
+|Côte d’Ivoire            |-0.52 (-0.71 to -0.32) |0.75 (0.55 to 0.95)    |-0.08 (-0.28 to 0.12)  |0.34 (0.14 to 0.54)    |
+|DRC                      |0.04 (0.01 to 0.08)    |-0.09 (-0.13 to -0.06) |-0.16 (-0.2 to -0.12)  |0.07 (0.03 to 0.1)     |
+|Eswatini                 |-0.36 (-0.66 to -0.06) |-0.47 (-0.82 to -0.13) |-0.12 (-0.55 to 0.32)  |0.35 (0.16 to 0.54)    |
+|Ethiopia                 |-0.41 (-0.48 to -0.35) |-0.35 (-0.42 to -0.29) |-0.13 (-0.19 to -0.07) |0.27 (0.21 to 0.34)    |
+|Ghana                    |-0.02 (-0.16 to 0.12)  |-0.44 (-0.58 to -0.3)  |-0.95 (-1.09 to -0.81) |0.23 (0.09 to 0.37)    |
+|Guinea                   |-0.56 (-0.72 to -0.4)  |-0.17 (-0.33 to -0.01) |-0.66 (-0.82 to -0.5)  |0.73 (0.57 to 0.89)    |
+|Kenya                    |0.12 (0.02 to 0.22)    |0.09 (-0.02 to 0.19)   |0.49 (0.39 to 0.59)    |-0.23 (-0.33 to -0.13) |
+|Liberia                  |0.14 (0.04 to 0.23)    |-0.31 (-0.4 to -0.21)  |0.28 (0.19 to 0.38)    |-0.18 (-0.27 to -0.08) |
+|Malawi                   |0.75 (0.61 to 0.9)     |0.25 (0.1 to 0.39)     |0.58 (0.43 to 0.73)    |0.64 (0.49 to 0.78)    |
+|Mozambique               |0.15 (0.03 to 0.27)    |-0.53 (-0.64 to -0.41) |0.87 (0.76 to 0.98)    |-0.07 (-0.19 to 0.04)  |
+|Namibia                  |0.37 (0.3 to 0.44)     |0.37 (0.28 to 0.46)    |0.51 (0.42 to 0.59)    |0.33 (0.26 to 0.4)     |
+|Niger                    |-0.49 (-0.6 to -0.38)  |-0.39 (-0.5 to -0.28)  |-0.79 (-0.9 to -0.68)  |0.54 (0.43 to 0.65)    |
+|Nigeria                  |-0.7 (-0.79 to -0.61)  |-0.19 (-0.28 to -0.1)  |-0.62 (-0.71 to -0.53) |0.41 (0.32 to 0.5)     |
+|Rwanda                   |0.32 (0.02 to 0.63)    |-0.39 (-0.79 to 0.02)  |1.04 (0.53 to 1.55)    |0.38 (-0.01 to 0.78)   |
+|Sierra Leone             |-0.52 (-0.67 to -0.38) |-0.21 (-0.35 to -0.07) |-0.67 (-0.81 to -0.53) |0.74 (0.6 to 0.89)     |
+|Somalia                  |-0.37 (-0.46 to -0.27) |-0.17 (-0.27 to -0.08) |0.76 (0.67 to 0.85)    |-0.24 (-0.34 to -0.15) |
+|South Africa             |-0.59 (-0.78 to -0.4)  |0.31 (0.12 to 0.51)    |0.43 (0.24 to 0.63)    |-0.71 (-0.9 to -0.52)  |
+|South Sudan              |0.16 (0.06 to 0.26)    |0.41 (0.32 to 0.51)    |0.46 (0.37 to 0.56)    |-0.07 (-0.17 to 0.03)  |
+|Tanzania                 |0.62 (0.55 to 0.69)    |-0.09 (-0.16 to -0.02) |-0.45 (-0.53 to -0.38) |-0.18 (-0.25 to -0.11) |
+|Togo                     |1.02 (0.83 to 1.22)    |0.14 (-0.05 to 0.33)   |-0.6 (-0.8 to -0.41)   |-0.38 (-0.57 to -0.18) |
+|Uganda                   |0.33 (0.16 to 0.51)    |-0.15 (-0.32 to 0.02)  |0.7 (0.54 to 0.87)     |0.6 (0.43 to 0.77)     |
+|Zambia                   |0.92 (0.74 to 1.1)     |0.52 (0.34 to 0.7)     |0.37 (0.19 to 0.55)    |0.36 (0.18 to 0.54)    |
+|Zimbabwe                 |0.75 (0.61 to 0.9)     |0.02 (-0.13 to 0.16)   |-0.1 (-0.24 to 0.04)   |0.03 (-0.11 to 0.17)   |
 
 
 
@@ -336,13 +302,15 @@ Note that the Indian Ocean Dipole Mode Index (DMI), the Niño3 index and mean el
 
 The ENSO indices set how far ahead $\psi_{jt}$ can be predicted. They combine NOAA observations with forecasts from NOAA's North American Multi-Model Ensemble (NMME), which end before the climate series do, so the prediction window ends at the last day with values for every ENSO index: 1 July 2027 for the shipped series, 32 weeks after the last week of surveillance. Over those weeks the model is driven by forecasts and projections rather than observations, apart from lagged covariates that still reach back into the observed record: the ENSO indices are NMME forecasts; the local climate covariates come from the MRI-AGCM3-2-S projection, which replaces ERA5 after 25 November 2026 and is not a weather forecast; and the flood covariates are the flood model's predictions from both. The forecast also extrapolates beyond the ENSO conditions the network was trained on. The El Niño of 2026 is stronger than any other event in the training record: Niño3.4 and Niño4 exceed their 2015--2025 maxima only in the last 10 and 8 weeks of training data, and the NMME forecasts keep them above those maxima until late March and late February 2027; for the first six forecast weeks, to late December 2026, Niño3.4 is above the highest value of the whole training record. Because NOAA's observations end with October 2026, we took the 1 November 2026 values of the three Niño indices from the NMME ensemble mean, baselined to NOAA, rather than from the Bureau of Meteorology's relative indices, which put a spurious dip into Niño4 (0.64 rather than 2.19) and a spike into Niño3 (4.26 rather than 3.62). Cyclone and drought covariates are available as an option (feature set `v7.4`, 42 covariates) but are not part of the default feature set or of the shipped series.
 
+(ref:climate-data-moz-cap) Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table \@ref(tab:climate-data-variables)).
+
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{figures/climate_data_MOZ_weekly} 
 
 }
 
-\caption{Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table \@ref(tab:climate-data-variables)).}(\#fig:climate-data-moz)
+\caption{(ref:climate-data-moz-cap)}(\#fig:climate-data-moz)
 \end{figure}
 
 \begin{figure}
@@ -592,32 +560,20 @@ Since *V. cholerae* is transmitted through fecal contamination of water and othe
 
 To parameterize $\theta_j$, we calculated a weighted mean of the 8 WASH variables in [Sikder et al 2023](https://doi.org/10.1021/acs.est.3c01317) and originally modeled by the [Local Burden of Disease WaSH Collaborators 2020](https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(20)30278-3/fulltext). The 8 WASH variables (listed in Table \@ref(tab:wash-weights)) provide population-weighted measures of the proportion of the population that either: *i*) have access to WASH resources (e.g., piped water, septic or sewer sanitation), or *ii*) are exposed to risk factors (e.g. surface water, open defecation). For risk associated WASH variables, we used the complement ($1-\text{value}$) to give the proportion of the population *not* exposed to each risk factor. We used the [`optim`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/optim) function in R and the [L-BFGS-B](https://en.wikipedia.org/wiki/Limited-memory_BFGS) algorithm to estimate the set of optimal weights (Table \@ref(tab:wash-weights)) that maximize the correlation between the weighted mean of the 8 WASH variables and the mean annual cholera incidence per 1000 population over 2010--2016 that Sikder et al. report for 40 SSA countries. The optimal weighted mean has a correlation coefficient of $r = -0.33$ ($-0.58$ to $-0.02$ 95% CI by the Fisher transformation, an interval that does not allow for the weights having been chosen to maximize the correlation), stronger than that of the unweighted mean ($r = -0.18$) and of each individual WASH variable (see Figure \@ref(fig:wash-incidence)). The weighted mean then provides a single variable between 0 and 1 that represents the overall proportion of the population that has access to WASH and/or is not exposed to environmental risk factors. Thus, the WASH-mediated contact rate with sources of environmental transmission is represented as ($1-\theta_j$). WASH enters the model twice: as an attenuation on environmental *exposure* in the environment-to-human force of infection $\Psi_{jt}$ (Equation \@ref(eq:foi-environment)), and as an attenuation on environmental *contamination* in the shedding term of the reservoir update $W_{j,t+1}$ (Equation \@ref(eq:system)). These two effects act on opposite sides of the environmental transmission cycle but share the same WASH infrastructure (piped water, sanitation), and their product yields the $(1-\theta_j)^2$ factor in the environmental component of $R_{0,j}$ derived in the *Decomposition of $R_{0,j}$* subsection below. Values of $\theta_j$ for all countries are shown in Figure \@ref(fig:wash-country). The default configuration uses these values; in calibration $\theta_j$ is sampled from a per-location Beta prior whose mode is the location's WASH index and whose 95% interval around it is 0.10 to 0.12 wide.
 
-\begin{table}
-\centering
-\caption{(\#tab:wash-weights)Optimized weights of the eight WASH variables in the WASH index.}
-\centering
-\begin{tabular}[t]{l|r}
-\hline
-WASH variable & Optimized weight\\
-\hline
-Piped Water & 0.356\\
-\hline
-Septic or Sewer Sanitation & 0.014\\
-\hline
-Other Improved Water & 0.000\\
-\hline
-Other Improved Sanitation & 0.000\\
-\hline
-Surface Water & 0.504\\
-\hline
-Unimproved Sanitation & 0.000\\
-\hline
-Unimproved Water & 0.000\\
-\hline
-Open Defecation & 0.126\\
-\hline
-\end{tabular}
-\end{table}
+
+
+Table: (\#tab:wash-weights)Optimized weights of the eight WASH variables in the WASH index.
+
+|WASH variable              | Optimized weight|
+|:--------------------------|----------------:|
+|Piped Water                |            0.356|
+|Septic or Sewer Sanitation |            0.014|
+|Other Improved Water       |            0.000|
+|Other Improved Sanitation  |            0.000|
+|Surface Water              |            0.504|
+|Unimproved Sanitation      |            0.000|
+|Unimproved Water           |            0.000|
+|Open Defecation            |            0.126|
 
 
 
@@ -723,13 +679,15 @@ After applying the constraint, the initial effectiveness is identical at the mod
 
 The $\phi_2 \ge \phi_1$ monotonicity constraint is enforced *during the data fit* — so the modes of the two Beta priors satisfy it exactly — but the priors themselves remain independent during BFRS sampling, and individual draws can therefore produce $\phi_2 < \phi_1$. Because both Beta priors are concentrated near 0.79 (Beta(84.37, 23.48) and Beta(196.47, 53.70)), this happens in about half of the draws, but the differences are small. In the default configuration $\phi_2$ acts on the 36.9 million second doses of the simulation window, 32.1 million of them given in 2018--2022, and its prior mean enters the $V_2$ initial condition (see [Vaccinated initial conditions](#initial-conditions)); a calibration draw of $\phi_2$ does not change that initial-condition prior.
 
+(ref:effectiveness-cap) Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the [Xu et al. 2024](https://doi.org/10.1101/2024.08.13.24311930v2) meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay $\text{VE}_k(t) = \phi_k \exp(-\omega_k t)$ (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that $\phi_2 \ge \phi_1$. Panels B and E show the Beta distributions fitted to the initial effectiveness $\phi_1, \phi_2$; panels C and F show the Gamma distributions fitted to the daily waning rates $\omega_1, \omega_2$. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation \@ref(eq:effectiveness) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for $\omega_1, \omega_2$ and markedly wider for $\phi_1, \phi_2$.
+
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{figures/vaccine_all_combined} 
 
 }
 
-\caption{Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the [Xu et al. 2024](https://doi.org/10.1101/2024.08.13.24311930v2) meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay $\text{VE}_k(t) = \phi_k \exp(-\omega_k t)$ (solid line) and 95\% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95\% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that $\phi_2 \ge \phi_1$. Panels B and E show the Beta distributions fitted to the initial effectiveness $\phi_1, \phi_2$; panels C and F show the Gamma distributions fitted to the daily waning rates $\omega_1, \omega_2$. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95\% CI bounds carried over from the data fit. The priors of Equation \@ref(eq:effectiveness) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for $\omega_1, \omega_2$ and markedly wider for $\phi_1, \phi_2$.}(\#fig:effectiveness)
+\caption{(ref:effectiveness-cap)}(\#fig:effectiveness)
 \end{figure}
 
 ### Immunity from natural infection
@@ -761,13 +719,15 @@ $$
 
 
 
+(ref:immune-decay-cap) Waning of immunity after natural infection with *V. cholerae*. (A) The proportion immune, $0.99 \times (1-\varepsilon)^{t}$, at the prior mean of $\varepsilon$ (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table \@ref(tab:immunity-sources). (B) The lognormal prior on $\varepsilon$, with its mean (solid line) and 95% interval (dashed lines).
+
 \begin{figure}
 
 {\centering \includegraphics[width=1\linewidth]{figures/immune_decay} 
 
 }
 
-\caption{Waning of immunity after natural infection with *V. cholerae*. (A) The proportion immune, $0.99 \times (1-\varepsilon)^{t}$, at the prior mean of $\varepsilon$ (black) and at the bounds of its 95\% prior interval (dashed), with the estimates of Table \@ref(tab:immunity-sources). (B) The lognormal prior on $\varepsilon$, with its mean (solid line) and 95\% interval (dashed lines).}(\#fig:immune-decay)
+\caption{(ref:immune-decay-cap)}(\#fig:immune-decay)
 \end{figure}
 
 
@@ -983,11 +943,13 @@ Table: (\#tab:symptomatic-table)Summary of studies of the proportion of cholera 
 
 The prior distribution for $\sigma$ is plotted in Figure \@ref(fig:symptomatic-fig)A with the reported values of the proportion symptomatic from previous studies shown in \@ref(fig:symptomatic-fig)B.
 
+(ref:symptomatic-fig-cap) Proportion of infections that are symptomatic, $\sigma$. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table \@ref(tab:symptomatic-table).
+
 \begin{figure}
 
 \includegraphics[width=1.03\linewidth]{figures/proportion_symptomatic} \hfill{}
 
-\caption{Proportion of infections that are symptomatic, $\sigma$. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95\% interval, 0.11 to 0.64. (B) Estimates from the studies in Table \@ref(tab:symptomatic-table).}(\#fig:symptomatic-fig)
+\caption{(ref:symptomatic-fig-cap)}(\#fig:symptomatic-fig)
 \end{figure}
 
 
@@ -1161,84 +1123,46 @@ A configuration that carries the mortality fields of the hazard-based mortality 
 
 The table and figures below summarise the observed WHO AFRO reported CFR from 2014 onward. They are descriptive: the per-country Beta shapes are not used as model priors.
 
-\begin{table}
-\centering
-\caption{(\#tab:cfr)Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.}
-\centering
-\begin{tabular}[t]{l|r|r|r|r|r|r|r}
-\hline
-Country & Cases (2014-2025) & Deaths (2014-2025) & CFR & CFR Lower & CFR Upper & Beta Shape1 & Beta Shape2\\
-\hline
-AFRO Region & 1444871 & 28215 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Angola & 38984 & 969 & 0.025 & 0.023 & 0.026 & 953.638 & 37395.542\\
-\hline
-Benin & 3617 & 56 & 0.015 & 0.012 & 0.020 & 52.836 & 3333.368\\
-\hline
-Burkina Faso & 7 & 0 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Burundi & 9186 & 57 & 0.006 & 0.005 & 0.008 & 53.820 & 8552.414\\
-\hline
-Cameroon & 29981 & 926 & 0.031 & 0.029 & 0.033 & 910.950 & 28569.445\\
-\hline
-Chad & 4338 & 257 & 0.059 & 0.052 & 0.067 & 249.279 & 3951.948\\
-\hline
-Comoros & 11171 & 153 & 0.014 & 0.012 & 0.016 & 147.348 & 10580.402\\
-\hline
-Congo & 970 & 77 & 0.079 & 0.063 & 0.098 & 73.029 & 842.449\\
-\hline
-Cote d'Ivoire & 949 & 38 & 0.040 & 0.028 & 0.055 & 35.465 & 840.642\\
-\hline
-Democratic Republic of Congo & 392319 & 7889 & 0.020 & 0.020 & 0.021 & 7843.949 & 382213.550\\
-\hline
-Eswatini & 2 & 0 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Ethiopia & 82536 & 1015 & 0.012 & 0.012 & 0.013 & 999.365 & 80230.442\\
-\hline
-Ghana & 36994 & 302 & 0.008 & 0.007 & 0.009 & 293.808 & 35644.339\\
-\hline
-Guinea & 1 & 0 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Guinea-Bissau & 11 & 2 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Kenya & 48656 & 709 & 0.015 & 0.014 & 0.016 & 696.033 & 47040.922\\
-\hline
-Liberia & 580 & 0 & 0.000 & 0.000 & 0.006 & 0.500 & 580.500\\
-\hline
-Malawi & 63060 & 1858 & 0.029 & 0.028 & 0.031 & 1836.401 & 60476.465\\
-\hline
-Mali & 12 & 4 & 0.020 & 0.019 & 0.020 & 28129.179 & 1412325.180\\
-\hline
-Mozambique & 91969 & 392 & 0.004 & 0.004 & 0.005 & 382.590 & 89277.356\\
-\hline
-Namibia & 578 & 14 & 0.024 & 0.013 & 0.040 & 12.704 & 496.068\\
-\hline
-Niger & 12705 & 357 & 0.028 & 0.025 & 0.031 & 347.935 & 12019.841\\
-\hline
-Nigeria & 289605 & 7790 & 0.027 & 0.026 & 0.027 & 7745.079 & 280174.350\\
-\hline
-Rwanda & 765 & 0 & 0.000 & 0.000 & 0.005 & 0.500 & 765.500\\
-\hline
-Somalia & 134839 & 1849 & 0.014 & 0.013 & 0.014 & 1827.633 & 131421.924\\
-\hline
-South Africa & 1403 & 47 & 0.033 & 0.025 & 0.044 & 44.123 & 1261.285\\
-\hline
-South Sudan & 127398 & 2274 & 0.018 & 0.017 & 0.019 & 2250.175 & 123789.226\\
-\hline
-Sudan & 362 & 11 & 0.030 & 0.015 & 0.054 & 9.906 & 303.917\\
-\hline
-Tanzania & 50270 & 727 & 0.014 & 0.013 & 0.016 & 713.862 & 48618.232\\
-\hline
-Togo & 851 & 40 & 0.047 & 0.034 & 0.063 & 37.372 & 749.656\\
-\hline
-Uganda & 9461 & 181 & 0.019 & 0.016 & 0.022 & 174.775 & 8939.112\\
-\hline
-Zambia & 31790 & 912 & 0.029 & 0.027 & 0.031 & 897.087 & 30358.670\\
-\hline
-Zimbabwe & 46155 & 812 & 0.018 & 0.016 & 0.019 & 798.052 & 44540.049\\
-\hline
-\end{tabular}
-\end{table}
+
+
+Table: (\#tab:cfr)Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.
+
+|Country                      | Cases (2014-2025)| Deaths (2014-2025)|   CFR| CFR Lower| CFR Upper| Beta Shape1| Beta Shape2|
+|:----------------------------|-----------------:|------------------:|-----:|---------:|---------:|-----------:|-----------:|
+|AFRO Region                  |           1444871|              28215| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Angola                       |             38984|                969| 0.025|     0.023|     0.026|     953.638|   37395.542|
+|Benin                        |              3617|                 56| 0.015|     0.012|     0.020|      52.836|    3333.368|
+|Burkina Faso                 |                 7|                  0| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Burundi                      |              9186|                 57| 0.006|     0.005|     0.008|      53.820|    8552.414|
+|Cameroon                     |             29981|                926| 0.031|     0.029|     0.033|     910.950|   28569.445|
+|Chad                         |              4338|                257| 0.059|     0.052|     0.067|     249.279|    3951.948|
+|Comoros                      |             11171|                153| 0.014|     0.012|     0.016|     147.348|   10580.402|
+|Congo                        |               970|                 77| 0.079|     0.063|     0.098|      73.029|     842.449|
+|Cote d'Ivoire                |               949|                 38| 0.040|     0.028|     0.055|      35.465|     840.642|
+|Democratic Republic of Congo |            392319|               7889| 0.020|     0.020|     0.021|    7843.949|  382213.550|
+|Eswatini                     |                 2|                  0| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Ethiopia                     |             82536|               1015| 0.012|     0.012|     0.013|     999.365|   80230.442|
+|Ghana                        |             36994|                302| 0.008|     0.007|     0.009|     293.808|   35644.339|
+|Guinea                       |                 1|                  0| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Guinea-Bissau                |                11|                  2| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Kenya                        |             48656|                709| 0.015|     0.014|     0.016|     696.033|   47040.922|
+|Liberia                      |               580|                  0| 0.000|     0.000|     0.006|       0.500|     580.500|
+|Malawi                       |             63060|               1858| 0.029|     0.028|     0.031|    1836.401|   60476.465|
+|Mali                         |                12|                  4| 0.020|     0.019|     0.020|   28129.179| 1412325.180|
+|Mozambique                   |             91969|                392| 0.004|     0.004|     0.005|     382.590|   89277.356|
+|Namibia                      |               578|                 14| 0.024|     0.013|     0.040|      12.704|     496.068|
+|Niger                        |             12705|                357| 0.028|     0.025|     0.031|     347.935|   12019.841|
+|Nigeria                      |            289605|               7790| 0.027|     0.026|     0.027|    7745.079|  280174.350|
+|Rwanda                       |               765|                  0| 0.000|     0.000|     0.005|       0.500|     765.500|
+|Somalia                      |            134839|               1849| 0.014|     0.013|     0.014|    1827.633|  131421.924|
+|South Africa                 |              1403|                 47| 0.033|     0.025|     0.044|      44.123|    1261.285|
+|South Sudan                  |            127398|               2274| 0.018|     0.017|     0.019|    2250.175|  123789.226|
+|Sudan                        |               362|                 11| 0.030|     0.015|     0.054|       9.906|     303.917|
+|Tanzania                     |             50270|                727| 0.014|     0.013|     0.016|     713.862|   48618.232|
+|Togo                         |               851|                 40| 0.047|     0.034|     0.063|      37.372|     749.656|
+|Uganda                       |              9461|                181| 0.019|     0.016|     0.022|     174.775|    8939.112|
+|Zambia                       |             31790|                912| 0.029|     0.027|     0.031|     897.087|   30358.670|
+|Zimbabwe                     |             46155|                812| 0.018|     0.016|     0.019|     798.052|   44540.049|
 
 
 

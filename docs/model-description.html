@@ -24,8 +24,7 @@
     </script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -82,9 +81,10 @@ Figure 3.1: A map of Sub-Saharan Africa with countries that have experienced a c
 <span class="header-section-number">3.1</span> Transmission dynamics<a class="anchor" aria-label="anchor" href="#transmission-dynamics"><i class="fas fa-link"></i></a>
 </h2>
 <p>The model has a metapopulation structure with familiar compartments for Susceptible, Exposed, Infected, and Recovered individuals with SEIRS dynamics. The model also contains compartments for one- and two-dose vaccination (<span class="math inline">\(V_1\)</span> and <span class="math inline">\(V_2\)</span>) and Water &amp; environment based transmission (W) which we refer to as SVEIWRS.</p>
+
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:diagram"></span>
-<img src="diagrams/v_2_0.drawio.png" alt="The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location $j$ (Equation \@ref(eq:system)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir $W$; effective first doses move their recipients to $V_1$ from any compartment inside the dashed box $\mathcal{V}^{\text{src}}$, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs $\nu_{1,jt}$ and $\nu_{2,jt}$, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths." width="100%"><p class="caption">
+<img src="diagrams/v_2_0.drawio.png" alt="The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location \(j\) (Equation (3.1)). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir \(W\); effective first doses move their recipients to \(V_1\) from any compartment inside the dashed box \(\mathcal{V}^{\text{src}}\), and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs \(\nu_{1,jt}\) and \(\nu_{2,jt}\), the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths." width="100%"><p class="caption">
 Figure 3.2: The SVEIWRS (Susceptible-Vaccinated-Exposed-Infected-Water/environmental-Recovered-Susceptible) model for one location <span class="math inline">\(j\)</span> (Equation <a href="model-description.html#eq:system">(3.1)</a>). Circles are compartments, solid arrows are flows between them, and blue lines are the environmental route through the reservoir <span class="math inline">\(W\)</span>; effective first doses move their recipients to <span class="math inline">\(V_1\)</span> from any compartment inside the dashed box <span class="math inline">\(\mathcal{V}^{\text{src}}\)</span>, and fatal symptomatic onsets leave the population at onset. Dashed arrows are the observation model and grey squares are data: reported OCV doses enter as the dose inputs <span class="math inline">\(\nu_{1,jt}\)</span> and <span class="math inline">\(\nu_{2,jt}\)</span>, the model is fitted to reported cases and deaths, and grey arrows are births and natural deaths.
 </p>
 </div>
@@ -223,571 +223,247 @@ Figure 3.4: A) Map showing the clustering of African countries based on their se
 </p>
 </div>
 <p>Using the model fitting methods described above, and the cluster-based approach for inferring the seasonal Fourier series pattern in countries without reported cholera cases, we modeled the seasonal dynamics for all 40 countries in the MOSAIC framework. These dynamics are visualized in Figure <a href="model-description.html#fig:seasonal-all">3.5</a>, with the corresponding Fourier model coefficients presented in Table <a href="model-description.html#tab:seasonal-table">3.1</a>.</p>
+
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:seasonal-all"></span>
-<img src="figures/seasonal_transmission_all.png" alt="Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation \@ref(eq:beta1). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases." width="100%"><p class="caption">
+<img src="figures/seasonal_transmission_all.png" alt="Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation (3.4). Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases." width="100%"><p class="caption">
 Figure 3.5: Seasonal transmission patterns for all countries modeled in MOSAIC as modeled by the truncated Fourier series in Equation <a href="model-description.html#eq:beta1">(3.4)</a>. Blue lines give the Fourier series model fits for precipitation and the red lines give model fits to reported cholera cases (both September 2010 to August 2025). For countries where reported case data were not available, the Fourier model was inferred by the nearest country with the most similar seasonal precipitation patterns as determined by the hierarchical clustering; these countries are labelled with the country they were inferred from, and their case fit is dashed. The X-axis represents the day of the year, while the Y-axis shows the Z-score of weekly precipitation and cholera cases.
 </p>
 </div>
-<div class="inline-table"><table class="table" style="font-size: 11.75px; width: auto !important; margin-left: auto; margin-right: auto;">
-<caption style="font-size: initial !important;">
-<span id="tab:seasonal-table">Table 3.1: </span>Estimated coefficients of the truncated Fourier model in Equation <a href="model-description.html#eq:beta1">(3.4)</a> for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure <a href="model-description.html#fig:seasonal-all">3.5</a>.
-</caption>
-<thead>
-<tr>
-<th style="empty-cells: hide;border-bottom:hidden;" colspan="1">
-</th>
-<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="4">
-<div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
-Fourier Coefficients
-</div>
-</th>
-</tr>
-<tr>
-<th style="text-align:left;">
-Country
-</th>
-<th style="text-align:left;">
-<span class="math inline">\(a_1\)</span>
-</th>
-<th style="text-align:left;">
-<span class="math inline">\(a_2\)</span>
-</th>
-<th style="text-align:left;">
-<span class="math inline">\(b_1\)</span>
-</th>
-<th style="text-align:left;">
-<span class="math inline">\(b_2\)</span>
-</th>
-</tr>
-</thead>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<caption>
+<span id="tab:seasonal-table">Table 3.1: </span>Estimated coefficients of the truncated Fourier model in Equation <a href="model-description.html#eq:beta1">(3.4)</a> for the 31 countries whose seasonal pattern is fitted to their own reported cholera cases, as the model uses them (after the envelope scaling): the mean and, in brackets, the mean plus or minus 1.96 standard errors. Model fits are shown in Figure <a href="model-description.html#fig:seasonal-all">3.5</a>.</caption>
+<colgroup>
+<col width="21%">
+<col width="19%">
+<col width="19%">
+<col width="19%">
+<col width="19%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Country</th>
+<th align="left"><span class="math inline">\(a_1\)</span></th>
+<th align="left"><span class="math inline">\(a_2\)</span></th>
+<th align="left"><span class="math inline">\(b_1\)</span></th>
+<th align="left"><span class="math inline">\(b_2\)</span></th>
+</tr></thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Angola
-</td>
-<td style="text-align:left;">
--0.23 (-0.37 to -0.08)
-</td>
-<td style="text-align:left;">
--0.22 (-0.37 to -0.07)
-</td>
-<td style="text-align:left;">
-1 (0.85 to 1.15)
-</td>
-<td style="text-align:left;">
--0.3 (-0.45 to -0.15)
-</td>
+<tr class="odd">
+<td align="left">Angola</td>
+<td align="left">-0.23 (-0.37 to -0.08)</td>
+<td align="left">-0.22 (-0.37 to -0.07)</td>
+<td align="left">1 (0.85 to 1.15)</td>
+<td align="left">-0.3 (-0.45 to -0.15)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Benin
-</td>
-<td style="text-align:left;">
-0.08 (-0.06 to 0.22)
-</td>
-<td style="text-align:left;">
--0.46 (-0.6 to -0.32)
-</td>
-<td style="text-align:left;">
--1.02 (-1.15 to -0.88)
-</td>
-<td style="text-align:left;">
--0.23 (-0.37 to -0.09)
-</td>
+<tr class="even">
+<td align="left">Benin</td>
+<td align="left">0.08 (-0.06 to 0.22)</td>
+<td align="left">-0.46 (-0.6 to -0.32)</td>
+<td align="left">-1.02 (-1.15 to -0.88)</td>
+<td align="left">-0.23 (-0.37 to -0.09)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Burkina Faso
-</td>
-<td style="text-align:left;">
--0.88 (-1.13 to -0.64)
-</td>
-<td style="text-align:left;">
-0.45 (0.21 to 0.69)
-</td>
-<td style="text-align:left;">
--0.44 (-0.69 to -0.2)
-</td>
-<td style="text-align:left;">
-0.5 (0.26 to 0.74)
-</td>
+<tr class="odd">
+<td align="left">Burkina Faso</td>
+<td align="left">-0.88 (-1.13 to -0.64)</td>
+<td align="left">0.45 (0.21 to 0.69)</td>
+<td align="left">-0.44 (-0.69 to -0.2)</td>
+<td align="left">0.5 (0.26 to 0.74)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Burundi
-</td>
-<td style="text-align:left;">
--0.45 (-0.53 to -0.36)
-</td>
-<td style="text-align:left;">
--0.16 (-0.25 to -0.07)
-</td>
-<td style="text-align:left;">
--0.21 (-0.3 to -0.13)
-</td>
-<td style="text-align:left;">
-0.01 (-0.07 to 0.1)
-</td>
+<tr class="even">
+<td align="left">Burundi</td>
+<td align="left">-0.45 (-0.53 to -0.36)</td>
+<td align="left">-0.16 (-0.25 to -0.07)</td>
+<td align="left">-0.21 (-0.3 to -0.13)</td>
+<td align="left">0.01 (-0.07 to 0.1)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Cameroon
-</td>
-<td style="text-align:left;">
--0.48 (-0.58 to -0.39)
-</td>
-<td style="text-align:left;">
--0.36 (-0.45 to -0.26)
-</td>
-<td style="text-align:left;">
-0.03 (-0.07 to 0.12)
-</td>
-<td style="text-align:left;">
--0.02 (-0.11 to 0.07)
-</td>
+<tr class="odd">
+<td align="left">Cameroon</td>
+<td align="left">-0.48 (-0.58 to -0.39)</td>
+<td align="left">-0.36 (-0.45 to -0.26)</td>
+<td align="left">0.03 (-0.07 to 0.12)</td>
+<td align="left">-0.02 (-0.11 to 0.07)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Central African Republic
-</td>
-<td style="text-align:left;">
--0.66 (-0.84 to -0.49)
-</td>
-<td style="text-align:left;">
-0.18 (0 to 0.35)
-</td>
-<td style="text-align:left;">
--0.52 (-0.69 to -0.34)
-</td>
-<td style="text-align:left;">
-0.76 (0.58 to 0.93)
-</td>
+<tr class="even">
+<td align="left">Central African Republic</td>
+<td align="left">-0.66 (-0.84 to -0.49)</td>
+<td align="left">0.18 (0 to 0.35)</td>
+<td align="left">-0.52 (-0.69 to -0.34)</td>
+<td align="left">0.76 (0.58 to 0.93)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Chad
-</td>
-<td style="text-align:left;">
--0.39 (-0.55 to -0.24)
-</td>
-<td style="text-align:left;">
--0.42 (-0.58 to -0.27)
-</td>
-<td style="text-align:left;">
--0.92 (-1.07 to -0.77)
-</td>
-<td style="text-align:left;">
-0.53 (0.37 to 0.68)
-</td>
+<tr class="odd">
+<td align="left">Chad</td>
+<td align="left">-0.39 (-0.55 to -0.24)</td>
+<td align="left">-0.42 (-0.58 to -0.27)</td>
+<td align="left">-0.92 (-1.07 to -0.77)</td>
+<td align="left">0.53 (0.37 to 0.68)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Congo
-</td>
-<td style="text-align:left;">
--0.73 (-0.88 to -0.58)
-</td>
-<td style="text-align:left;">
-0.3 (0.14 to 0.45)
-</td>
-<td style="text-align:left;">
--0.5 (-0.65 to -0.34)
-</td>
-<td style="text-align:left;">
-0.7 (0.55 to 0.85)
-</td>
+<tr class="even">
+<td align="left">Congo</td>
+<td align="left">-0.73 (-0.88 to -0.58)</td>
+<td align="left">0.3 (0.14 to 0.45)</td>
+<td align="left">-0.5 (-0.65 to -0.34)</td>
+<td align="left">0.7 (0.55 to 0.85)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Côte d’Ivoire
-</td>
-<td style="text-align:left;">
--0.52 (-0.71 to -0.32)
-</td>
-<td style="text-align:left;">
-0.75 (0.55 to 0.95)
-</td>
-<td style="text-align:left;">
--0.08 (-0.28 to 0.12)
-</td>
-<td style="text-align:left;">
-0.34 (0.14 to 0.54)
-</td>
+<tr class="odd">
+<td align="left">Côte d’Ivoire</td>
+<td align="left">-0.52 (-0.71 to -0.32)</td>
+<td align="left">0.75 (0.55 to 0.95)</td>
+<td align="left">-0.08 (-0.28 to 0.12)</td>
+<td align="left">0.34 (0.14 to 0.54)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-DRC
-</td>
-<td style="text-align:left;">
-0.04 (0.01 to 0.08)
-</td>
-<td style="text-align:left;">
--0.09 (-0.13 to -0.06)
-</td>
-<td style="text-align:left;">
--0.16 (-0.2 to -0.12)
-</td>
-<td style="text-align:left;">
-0.07 (0.03 to 0.1)
-</td>
+<tr class="even">
+<td align="left">DRC</td>
+<td align="left">0.04 (0.01 to 0.08)</td>
+<td align="left">-0.09 (-0.13 to -0.06)</td>
+<td align="left">-0.16 (-0.2 to -0.12)</td>
+<td align="left">0.07 (0.03 to 0.1)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Eswatini
-</td>
-<td style="text-align:left;">
--0.36 (-0.66 to -0.06)
-</td>
-<td style="text-align:left;">
--0.47 (-0.82 to -0.13)
-</td>
-<td style="text-align:left;">
--0.12 (-0.55 to 0.32)
-</td>
-<td style="text-align:left;">
-0.35 (0.16 to 0.54)
-</td>
+<tr class="odd">
+<td align="left">Eswatini</td>
+<td align="left">-0.36 (-0.66 to -0.06)</td>
+<td align="left">-0.47 (-0.82 to -0.13)</td>
+<td align="left">-0.12 (-0.55 to 0.32)</td>
+<td align="left">0.35 (0.16 to 0.54)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Ethiopia
-</td>
-<td style="text-align:left;">
--0.41 (-0.48 to -0.35)
-</td>
-<td style="text-align:left;">
--0.35 (-0.42 to -0.29)
-</td>
-<td style="text-align:left;">
--0.13 (-0.19 to -0.07)
-</td>
-<td style="text-align:left;">
-0.27 (0.21 to 0.34)
-</td>
+<tr class="even">
+<td align="left">Ethiopia</td>
+<td align="left">-0.41 (-0.48 to -0.35)</td>
+<td align="left">-0.35 (-0.42 to -0.29)</td>
+<td align="left">-0.13 (-0.19 to -0.07)</td>
+<td align="left">0.27 (0.21 to 0.34)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Ghana
-</td>
-<td style="text-align:left;">
--0.02 (-0.16 to 0.12)
-</td>
-<td style="text-align:left;">
--0.44 (-0.58 to -0.3)
-</td>
-<td style="text-align:left;">
--0.95 (-1.09 to -0.81)
-</td>
-<td style="text-align:left;">
-0.23 (0.09 to 0.37)
-</td>
+<tr class="odd">
+<td align="left">Ghana</td>
+<td align="left">-0.02 (-0.16 to 0.12)</td>
+<td align="left">-0.44 (-0.58 to -0.3)</td>
+<td align="left">-0.95 (-1.09 to -0.81)</td>
+<td align="left">0.23 (0.09 to 0.37)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Guinea
-</td>
-<td style="text-align:left;">
--0.56 (-0.72 to -0.4)
-</td>
-<td style="text-align:left;">
--0.17 (-0.33 to -0.01)
-</td>
-<td style="text-align:left;">
--0.66 (-0.82 to -0.5)
-</td>
-<td style="text-align:left;">
-0.73 (0.57 to 0.89)
-</td>
+<tr class="even">
+<td align="left">Guinea</td>
+<td align="left">-0.56 (-0.72 to -0.4)</td>
+<td align="left">-0.17 (-0.33 to -0.01)</td>
+<td align="left">-0.66 (-0.82 to -0.5)</td>
+<td align="left">0.73 (0.57 to 0.89)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Kenya
-</td>
-<td style="text-align:left;">
-0.12 (0.02 to 0.22)
-</td>
-<td style="text-align:left;">
-0.09 (-0.02 to 0.19)
-</td>
-<td style="text-align:left;">
-0.49 (0.39 to 0.59)
-</td>
-<td style="text-align:left;">
--0.23 (-0.33 to -0.13)
-</td>
+<tr class="odd">
+<td align="left">Kenya</td>
+<td align="left">0.12 (0.02 to 0.22)</td>
+<td align="left">0.09 (-0.02 to 0.19)</td>
+<td align="left">0.49 (0.39 to 0.59)</td>
+<td align="left">-0.23 (-0.33 to -0.13)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Liberia
-</td>
-<td style="text-align:left;">
-0.14 (0.04 to 0.23)
-</td>
-<td style="text-align:left;">
--0.31 (-0.4 to -0.21)
-</td>
-<td style="text-align:left;">
-0.28 (0.19 to 0.38)
-</td>
-<td style="text-align:left;">
--0.18 (-0.27 to -0.08)
-</td>
+<tr class="even">
+<td align="left">Liberia</td>
+<td align="left">0.14 (0.04 to 0.23)</td>
+<td align="left">-0.31 (-0.4 to -0.21)</td>
+<td align="left">0.28 (0.19 to 0.38)</td>
+<td align="left">-0.18 (-0.27 to -0.08)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Malawi
-</td>
-<td style="text-align:left;">
-0.75 (0.61 to 0.9)
-</td>
-<td style="text-align:left;">
-0.25 (0.1 to 0.39)
-</td>
-<td style="text-align:left;">
-0.58 (0.43 to 0.73)
-</td>
-<td style="text-align:left;">
-0.64 (0.49 to 0.78)
-</td>
+<tr class="odd">
+<td align="left">Malawi</td>
+<td align="left">0.75 (0.61 to 0.9)</td>
+<td align="left">0.25 (0.1 to 0.39)</td>
+<td align="left">0.58 (0.43 to 0.73)</td>
+<td align="left">0.64 (0.49 to 0.78)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Mozambique
-</td>
-<td style="text-align:left;">
-0.15 (0.03 to 0.27)
-</td>
-<td style="text-align:left;">
--0.53 (-0.64 to -0.41)
-</td>
-<td style="text-align:left;">
-0.87 (0.76 to 0.98)
-</td>
-<td style="text-align:left;">
--0.07 (-0.19 to 0.04)
-</td>
+<tr class="even">
+<td align="left">Mozambique</td>
+<td align="left">0.15 (0.03 to 0.27)</td>
+<td align="left">-0.53 (-0.64 to -0.41)</td>
+<td align="left">0.87 (0.76 to 0.98)</td>
+<td align="left">-0.07 (-0.19 to 0.04)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Namibia
-</td>
-<td style="text-align:left;">
-0.37 (0.3 to 0.44)
-</td>
-<td style="text-align:left;">
-0.37 (0.28 to 0.46)
-</td>
-<td style="text-align:left;">
-0.51 (0.42 to 0.59)
-</td>
-<td style="text-align:left;">
-0.33 (0.26 to 0.4)
-</td>
+<tr class="odd">
+<td align="left">Namibia</td>
+<td align="left">0.37 (0.3 to 0.44)</td>
+<td align="left">0.37 (0.28 to 0.46)</td>
+<td align="left">0.51 (0.42 to 0.59)</td>
+<td align="left">0.33 (0.26 to 0.4)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Niger
-</td>
-<td style="text-align:left;">
--0.49 (-0.6 to -0.38)
-</td>
-<td style="text-align:left;">
--0.39 (-0.5 to -0.28)
-</td>
-<td style="text-align:left;">
--0.79 (-0.9 to -0.68)
-</td>
-<td style="text-align:left;">
-0.54 (0.43 to 0.65)
-</td>
+<tr class="even">
+<td align="left">Niger</td>
+<td align="left">-0.49 (-0.6 to -0.38)</td>
+<td align="left">-0.39 (-0.5 to -0.28)</td>
+<td align="left">-0.79 (-0.9 to -0.68)</td>
+<td align="left">0.54 (0.43 to 0.65)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Nigeria
-</td>
-<td style="text-align:left;">
--0.7 (-0.79 to -0.61)
-</td>
-<td style="text-align:left;">
--0.19 (-0.28 to -0.1)
-</td>
-<td style="text-align:left;">
--0.62 (-0.71 to -0.53)
-</td>
-<td style="text-align:left;">
-0.41 (0.32 to 0.5)
-</td>
+<tr class="odd">
+<td align="left">Nigeria</td>
+<td align="left">-0.7 (-0.79 to -0.61)</td>
+<td align="left">-0.19 (-0.28 to -0.1)</td>
+<td align="left">-0.62 (-0.71 to -0.53)</td>
+<td align="left">0.41 (0.32 to 0.5)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Rwanda
-</td>
-<td style="text-align:left;">
-0.32 (0.02 to 0.63)
-</td>
-<td style="text-align:left;">
--0.39 (-0.79 to 0.02)
-</td>
-<td style="text-align:left;">
-1.04 (0.53 to 1.55)
-</td>
-<td style="text-align:left;">
-0.38 (-0.01 to 0.78)
-</td>
+<tr class="even">
+<td align="left">Rwanda</td>
+<td align="left">0.32 (0.02 to 0.63)</td>
+<td align="left">-0.39 (-0.79 to 0.02)</td>
+<td align="left">1.04 (0.53 to 1.55)</td>
+<td align="left">0.38 (-0.01 to 0.78)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Sierra Leone
-</td>
-<td style="text-align:left;">
--0.52 (-0.67 to -0.38)
-</td>
-<td style="text-align:left;">
--0.21 (-0.35 to -0.07)
-</td>
-<td style="text-align:left;">
--0.67 (-0.81 to -0.53)
-</td>
-<td style="text-align:left;">
-0.74 (0.6 to 0.89)
-</td>
+<tr class="odd">
+<td align="left">Sierra Leone</td>
+<td align="left">-0.52 (-0.67 to -0.38)</td>
+<td align="left">-0.21 (-0.35 to -0.07)</td>
+<td align="left">-0.67 (-0.81 to -0.53)</td>
+<td align="left">0.74 (0.6 to 0.89)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Somalia
-</td>
-<td style="text-align:left;">
--0.37 (-0.46 to -0.27)
-</td>
-<td style="text-align:left;">
--0.17 (-0.27 to -0.08)
-</td>
-<td style="text-align:left;">
-0.76 (0.67 to 0.85)
-</td>
-<td style="text-align:left;">
--0.24 (-0.34 to -0.15)
-</td>
+<tr class="even">
+<td align="left">Somalia</td>
+<td align="left">-0.37 (-0.46 to -0.27)</td>
+<td align="left">-0.17 (-0.27 to -0.08)</td>
+<td align="left">0.76 (0.67 to 0.85)</td>
+<td align="left">-0.24 (-0.34 to -0.15)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-South Africa
-</td>
-<td style="text-align:left;">
--0.59 (-0.78 to -0.4)
-</td>
-<td style="text-align:left;">
-0.31 (0.12 to 0.51)
-</td>
-<td style="text-align:left;">
-0.43 (0.24 to 0.63)
-</td>
-<td style="text-align:left;">
--0.71 (-0.9 to -0.52)
-</td>
+<tr class="odd">
+<td align="left">South Africa</td>
+<td align="left">-0.59 (-0.78 to -0.4)</td>
+<td align="left">0.31 (0.12 to 0.51)</td>
+<td align="left">0.43 (0.24 to 0.63)</td>
+<td align="left">-0.71 (-0.9 to -0.52)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-South Sudan
-</td>
-<td style="text-align:left;">
-0.16 (0.06 to 0.26)
-</td>
-<td style="text-align:left;">
-0.41 (0.32 to 0.51)
-</td>
-<td style="text-align:left;">
-0.46 (0.37 to 0.56)
-</td>
-<td style="text-align:left;">
--0.07 (-0.17 to 0.03)
-</td>
+<tr class="even">
+<td align="left">South Sudan</td>
+<td align="left">0.16 (0.06 to 0.26)</td>
+<td align="left">0.41 (0.32 to 0.51)</td>
+<td align="left">0.46 (0.37 to 0.56)</td>
+<td align="left">-0.07 (-0.17 to 0.03)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Tanzania
-</td>
-<td style="text-align:left;">
-0.62 (0.55 to 0.69)
-</td>
-<td style="text-align:left;">
--0.09 (-0.16 to -0.02)
-</td>
-<td style="text-align:left;">
--0.45 (-0.53 to -0.38)
-</td>
-<td style="text-align:left;">
--0.18 (-0.25 to -0.11)
-</td>
+<tr class="odd">
+<td align="left">Tanzania</td>
+<td align="left">0.62 (0.55 to 0.69)</td>
+<td align="left">-0.09 (-0.16 to -0.02)</td>
+<td align="left">-0.45 (-0.53 to -0.38)</td>
+<td align="left">-0.18 (-0.25 to -0.11)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Togo
-</td>
-<td style="text-align:left;">
-1.02 (0.83 to 1.22)
-</td>
-<td style="text-align:left;">
-0.14 (-0.05 to 0.33)
-</td>
-<td style="text-align:left;">
--0.6 (-0.8 to -0.41)
-</td>
-<td style="text-align:left;">
--0.38 (-0.57 to -0.18)
-</td>
+<tr class="even">
+<td align="left">Togo</td>
+<td align="left">1.02 (0.83 to 1.22)</td>
+<td align="left">0.14 (-0.05 to 0.33)</td>
+<td align="left">-0.6 (-0.8 to -0.41)</td>
+<td align="left">-0.38 (-0.57 to -0.18)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Uganda
-</td>
-<td style="text-align:left;">
-0.33 (0.16 to 0.51)
-</td>
-<td style="text-align:left;">
--0.15 (-0.32 to 0.02)
-</td>
-<td style="text-align:left;">
-0.7 (0.54 to 0.87)
-</td>
-<td style="text-align:left;">
-0.6 (0.43 to 0.77)
-</td>
+<tr class="odd">
+<td align="left">Uganda</td>
+<td align="left">0.33 (0.16 to 0.51)</td>
+<td align="left">-0.15 (-0.32 to 0.02)</td>
+<td align="left">0.7 (0.54 to 0.87)</td>
+<td align="left">0.6 (0.43 to 0.77)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Zambia
-</td>
-<td style="text-align:left;">
-0.92 (0.74 to 1.1)
-</td>
-<td style="text-align:left;">
-0.52 (0.34 to 0.7)
-</td>
-<td style="text-align:left;">
-0.37 (0.19 to 0.55)
-</td>
-<td style="text-align:left;">
-0.36 (0.18 to 0.54)
-</td>
+<tr class="even">
+<td align="left">Zambia</td>
+<td align="left">0.92 (0.74 to 1.1)</td>
+<td align="left">0.52 (0.34 to 0.7)</td>
+<td align="left">0.37 (0.19 to 0.55)</td>
+<td align="left">0.36 (0.18 to 0.54)</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Zimbabwe
-</td>
-<td style="text-align:left;">
-0.75 (0.61 to 0.9)
-</td>
-<td style="text-align:left;">
-0.02 (-0.13 to 0.16)
-</td>
-<td style="text-align:left;">
--0.1 (-0.24 to 0.04)
-</td>
-<td style="text-align:left;">
-0.03 (-0.11 to 0.17)
-</td>
+<tr class="odd">
+<td align="left">Zimbabwe</td>
+<td align="left">0.75 (0.61 to 0.9)</td>
+<td align="left">0.02 (-0.13 to 0.16)</td>
+<td align="left">-0.1 (-0.24 to 0.04)</td>
+<td align="left">0.03 (-0.11 to 0.17)</td>
 </tr>
 </tbody>
 </table></div>
@@ -844,9 +520,10 @@ Figure 3.6: Relationship between environmental suitability (<span class="math in
 <p>The mechanism for environment-to-human transmission (Equation <a href="model-description.html#eq:beta2">(3.5)</a>) and rate of decay of <em>V. cholerae</em> in the environment (Equation <a href="model-description.html#eq:delta">(3.6)</a>) is driven by the parameter <span class="math inline">\(\psi_{jt}\)</span>, which we refer to as environmental suitability. The parameter <span class="math inline">\(\psi_{jt}\)</span> is modeled as a time series for each location using a Long Short-Term Memory (LSTM) Recurrent Neural Network (RNN) model (<code>est_suitability()</code> in MOSAIC-pkg) and 38 weekly covariates, the feature set <code>v7.3</code>, which we selected from a larger set of candidates with an ablation sweep over 6 fitting cutoffs and 22 countries (Table <a href="model-description.html#tab:climate-data-variables">3.2</a>). Sixteen are local climate covariates built from four variables (2 m air temperature, precipitation, 2 m relative humidity and soil moisture): the variables themselves, lags of 8 to 16 weeks, 12-week totals and means, standardized anomalies from each country’s week-of-year climatology, and an approximate standardized precipitation-evapotranspiration index (SPEI). They come from the ERA5 reanalysis and, after its last date, from the <a href="https://www.wdc-climate.de/ui/cmip6?input=CMIP6.HighResMIP.MRI.MRI-AGCM3-2-S.highresSST-present">MRI-AGCM3-2-S</a> climate-model projection, both through the OpenMeteo APIs (see the <a href="data.html#climate-data">Data</a> page). Eight are flood covariates: the weekly probability that a flood recorded in the <a href="https://www.emdat.be/">EM-DAT</a> database is active in the country, which a binomial generalized additive model (GAM) of local precipitation, soil moisture, humidity and wind and of the ENSO and Indian Ocean Dipole indices predicts for every country-week (<code>impute_flood_probability()</code>), its 12-week maximum, and its anomaly from the country’s mean at lags of 0 to 20 weeks. Twelve are the Niño3.4 and Niño4 indices of the El Niño Southern Oscillation (ENSO), each at six lags between 0 and 36 weeks, and the last two are the annual and semi-annual cosines of the week of the year.</p>
 <p>Note that the Indian Ocean Dipole Mode Index (DMI), the Niño3 index and mean elevation are not direct inputs; the DMI and Niño3 enter only through the flood model. Example time series of the raw climate variables for one country (Mozambique) are shown in Figure <a href="model-description.html#fig:climate-data-moz">3.7</a>, and the DMI and ENSO indices in Figure <a href="model-description.html#fig:climate-data-enso">3.8</a>.</p>
 <p>The ENSO indices set how far ahead <span class="math inline">\(\psi_{jt}\)</span> can be predicted. They combine NOAA observations with forecasts from NOAA’s North American Multi-Model Ensemble (NMME), which end before the climate series do, so the prediction window ends at the last day with values for every ENSO index: 1 July 2027 for the shipped series, 32 weeks after the last week of surveillance. Over those weeks the model is driven by forecasts and projections rather than observations, apart from lagged covariates that still reach back into the observed record: the ENSO indices are NMME forecasts; the local climate covariates come from the MRI-AGCM3-2-S projection, which replaces ERA5 after 25 November 2026 and is not a weather forecast; and the flood covariates are the flood model’s predictions from both. The forecast also extrapolates beyond the ENSO conditions the network was trained on. The El Niño of 2026 is stronger than any other event in the training record: Niño3.4 and Niño4 exceed their 2015–2025 maxima only in the last 10 and 8 weeks of training data, and the NMME forecasts keep them above those maxima until late March and late February 2027; for the first six forecast weeks, to late December 2026, Niño3.4 is above the highest value of the whole training record. Because NOAA’s observations end with October 2026, we took the 1 November 2026 values of the three Niño indices from the NMME ensemble mean, baselined to NOAA, rather than from the Bureau of Meteorology’s relative indices, which put a spurious dip into Niño4 (0.64 rather than 2.19) and a spike into Niño3 (4.26 rather than 3.62). Cyclone and drought covariates are available as an option (feature set <code>v7.4</code>, 42 covariates) but are not part of the default feature set or of the shipped series.</p>
+
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:climate-data-moz"></span>
-<img src="figures/climate_data_MOZ_weekly.png" alt="Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table \@ref(tab:climate-data-variables))." width="100%"><p class="caption">
+<img src="figures/climate_data_MOZ_weekly.png" alt="Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table 3.2)." width="100%"><p class="caption">
 Figure 3.7: Weekly values of the 17 OpenMeteo climate variables for Mozambique from January 2015, each averaged over 30 uniformly distributed points across the country: ERA5 reanalysis (black) to 25 November 2026 (vertical line) and the MRI-AGCM3-2-S projection (blue) after it. The model uses four of these variables (mean 2 m temperature, precipitation, mean 2 m relative humidity and soil moisture) and covariates derived from them (Table <a href="model-description.html#tab:climate-data-variables">3.2</a>).
 </p>
 </div>
@@ -1237,82 +914,45 @@ Figure 3.14: Shedding duration (days, x-axis) for symptomatic (red) and asymptom
 </h3>
 <p>Since <em>V. cholerae</em> is transmitted through fecal contamination of water and other consumables, the level of exposure to contaminated substrates significantly impacts transmission rates. Interventions involving Water, Sanitation, and Hygiene (WASH) have long been a first line of defense in reducing cholera transmission, and in this context, WASH variables can serve as proxy for the rate of contact with environmental risk factors. In the MOSAIC model, WASH variables are incorporated mechanistically, allowing for intervention scenarios that include changes to WASH. However, it is necessary to distill available WASH variables into a single parameter that represents the WASH-determined contact rate with contaminated substrates for each location <span class="math inline">\(j\)</span>, which we define as <span class="math inline">\(\theta_j\)</span>.</p>
 <p>To parameterize <span class="math inline">\(\theta_j\)</span>, we calculated a weighted mean of the 8 WASH variables in <a href="https://doi.org/10.1021/acs.est.3c01317">Sikder et al 2023</a> and originally modeled by the <a href="https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(20)30278-3/fulltext">Local Burden of Disease WaSH Collaborators 2020</a>. The 8 WASH variables (listed in Table <a href="model-description.html#tab:wash-weights">3.4</a>) provide population-weighted measures of the proportion of the population that either: <em>i</em>) have access to WASH resources (e.g., piped water, septic or sewer sanitation), or <em>ii</em>) are exposed to risk factors (e.g. surface water, open defecation). For risk associated WASH variables, we used the complement (<span class="math inline">\(1-\text{value}\)</span>) to give the proportion of the population <em>not</em> exposed to each risk factor. We used the <a href="https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/optim"><code>optim</code></a> function in R and the <a href="https://en.wikipedia.org/wiki/Limited-memory_BFGS">L-BFGS-B</a> algorithm to estimate the set of optimal weights (Table <a href="model-description.html#tab:wash-weights">3.4</a>) that maximize the correlation between the weighted mean of the 8 WASH variables and the mean annual cholera incidence per 1000 population over 2010–2016 that Sikder et al. report for 40 SSA countries. The optimal weighted mean has a correlation coefficient of <span class="math inline">\(r = -0.33\)</span> (<span class="math inline">\(-0.58\)</span> to <span class="math inline">\(-0.02\)</span> 95% CI by the Fisher transformation, an interval that does not allow for the weights having been chosen to maximize the correlation), stronger than that of the unweighted mean (<span class="math inline">\(r = -0.18\)</span>) and of each individual WASH variable (see Figure <a href="model-description.html#fig:wash-incidence">3.15</a>). The weighted mean then provides a single variable between 0 and 1 that represents the overall proportion of the population that has access to WASH and/or is not exposed to environmental risk factors. Thus, the WASH-mediated contact rate with sources of environmental transmission is represented as (<span class="math inline">\(1-\theta_j\)</span>). WASH enters the model twice: as an attenuation on environmental <em>exposure</em> in the environment-to-human force of infection <span class="math inline">\(\Psi_{jt}\)</span> (Equation <a href="model-description.html#eq:foi-environment">(3.3)</a>), and as an attenuation on environmental <em>contamination</em> in the shedding term of the reservoir update <span class="math inline">\(W_{j,t+1}\)</span> (Equation <a href="model-description.html#eq:system">(3.1)</a>). These two effects act on opposite sides of the environmental transmission cycle but share the same WASH infrastructure (piped water, sanitation), and their product yields the <span class="math inline">\((1-\theta_j)^2\)</span> factor in the environmental component of <span class="math inline">\(R_{0,j}\)</span> derived in the <em>Decomposition of <span class="math inline">\(R_{0,j}\)</span></em> subsection below. Values of <span class="math inline">\(\theta_j\)</span> for all countries are shown in Figure <a href="model-description.html#fig:wash-country">3.16</a>. The default configuration uses these values; in calibration <span class="math inline">\(\theta_j\)</span> is sampled from a per-location Beta prior whose mode is the location’s WASH index and whose 95% interval around it is 0.10 to 0.12 wide.</p>
-<div class="inline-table"><table class="table table-striped table-condensed" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<div class="inline-table"><table class="table table-sm">
 <caption>
-<span id="tab:wash-weights">Table 3.4: </span>Optimized weights of the eight WASH variables in the WASH index.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-WASH variable
-</th>
-<th style="text-align:right;">
-Optimized weight
-</th>
+<span id="tab:wash-weights">Table 3.4: </span>Optimized weights of the eight WASH variables in the WASH index.</caption>
+<thead><tr class="header">
+<th align="left">WASH variable</th>
+<th align="right">Optimized weight</th>
 </tr></thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Piped Water
-</td>
-<td style="text-align:right;">
-0.356
-</td>
+<tr class="odd">
+<td align="left">Piped Water</td>
+<td align="right">0.356</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Septic or Sewer Sanitation
-</td>
-<td style="text-align:right;">
-0.014
-</td>
+<tr class="even">
+<td align="left">Septic or Sewer Sanitation</td>
+<td align="right">0.014</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Other Improved Water
-</td>
-<td style="text-align:right;">
-0.000
-</td>
+<tr class="odd">
+<td align="left">Other Improved Water</td>
+<td align="right">0.000</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Other Improved Sanitation
-</td>
-<td style="text-align:right;">
-0.000
-</td>
+<tr class="even">
+<td align="left">Other Improved Sanitation</td>
+<td align="right">0.000</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Surface Water
-</td>
-<td style="text-align:right;">
-0.504
-</td>
+<tr class="odd">
+<td align="left">Surface Water</td>
+<td align="right">0.504</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Unimproved Sanitation
-</td>
-<td style="text-align:right;">
-0.000
-</td>
+<tr class="even">
+<td align="left">Unimproved Sanitation</td>
+<td align="right">0.000</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Unimproved Water
-</td>
-<td style="text-align:right;">
-0.000
-</td>
+<tr class="odd">
+<td align="left">Unimproved Water</td>
+<td align="right">0.000</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Open Defecation
-</td>
-<td style="text-align:right;">
-0.126
-</td>
+<tr class="even">
+<td align="left">Open Defecation</td>
+<td align="right">0.126</td>
 </tr>
 </tbody>
 </table></div>
@@ -1397,9 +1037,10 @@ Figure 3.19: Cumulative OCV doses released to each MOSAIC country from the combi
 \]</span></p>
 <p>After applying the constraint, the initial effectiveness is identical at the mode (both schedules reach approximately 0.79 immediately after the last dose), but the two-dose schedule decays substantially more slowly: the modal one-dose half-life of effectiveness is <span class="math inline">\(\log(2) / \omega_1 \approx 984\)</span> days <span class="math inline">\(\approx 2.7\)</span> years, while the modal two-dose half-life is <span class="math inline">\(\log(2) / \omega_2 \approx 1939\)</span> days <span class="math inline">\(\approx 5.3\)</span> years. The Gamma fit for <span class="math inline">\(\omega_2\)</span> is also more positively skewed (Figure <a href="model-description.html#fig:effectiveness">3.20</a>F), reflecting the smaller number of two-dose follow-up time points in the meta-regression and the wider 95% CI bounds at later follow-up.</p>
 <p>The <span class="math inline">\(\phi_2 \ge \phi_1\)</span> monotonicity constraint is enforced <em>during the data fit</em> — so the modes of the two Beta priors satisfy it exactly — but the priors themselves remain independent during BFRS sampling, and individual draws can therefore produce <span class="math inline">\(\phi_2 &lt; \phi_1\)</span>. Because both Beta priors are concentrated near 0.79 (Beta(84.37, 23.48) and Beta(196.47, 53.70)), this happens in about half of the draws, but the differences are small. In the default configuration <span class="math inline">\(\phi_2\)</span> acts on the 36.9 million second doses of the simulation window, 32.1 million of them given in 2018–2022, and its prior mean enters the <span class="math inline">\(V_2\)</span> initial condition (see <a href="model-description.html#initial-conditions">Vaccinated initial conditions</a>); a calibration draw of <span class="math inline">\(\phi_2\)</span> does not change that initial-condition prior.</p>
+
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:effectiveness"></span>
-<img src="figures/vaccine_all_combined.png" alt="Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the [Xu et al. 2024](https://doi.org/10.1101/2024.08.13.24311930v2) meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay $\text{VE}_k(t) = \phi_k \exp(-\omega_k t)$ (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that $\phi_2 \ge \phi_1$. Panels B and E show the Beta distributions fitted to the initial effectiveness $\phi_1, \phi_2$; panels C and F show the Gamma distributions fitted to the daily waning rates $\omega_1, \omega_2$. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation \@ref(eq:effectiveness) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for $\omega_1, \omega_2$ and markedly wider for $\phi_1, \phi_2$." width="100%"><p class="caption">
+<img src="figures/vaccine_all_combined.png" alt="Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the Xu et al. 2024 meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay \(\text{VE}_k(t) = \phi_k \exp(-\omega_k t)\) (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that \(\phi_2 \ge \phi_1\). Panels B and E show the Beta distributions fitted to the initial effectiveness \(\phi_1, \phi_2\); panels C and F show the Gamma distributions fitted to the daily waning rates \(\omega_1, \omega_2\). In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation (3.13) are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for \(\omega_1, \omega_2\) and markedly wider for \(\phi_1, \phi_2\)." width="100%"><p class="caption">
 Figure 3.20: Vaccine effectiveness of the one-dose (top row, blue) and two-dose (bottom row, green) OCV regimens, fitted to the <a href="https://doi.org/10.1101/2024.08.13.24311930v2">Xu et al. 2024</a> meta-regression; the density panels show these data fits, not the priors. Panels A and D show the fitted exponential decay <span class="math inline">\(\text{VE}_k(t) = \phi_k \exp(-\omega_k t)\)</span> (solid line) and 95% prediction envelope (dashed lines), with the Xu et al. mean estimates (filled circles) and 95% CI bars overlaid; the mode estimates from the fits are reported in the upper-right of each panel. The two-dose fit is constrained so that <span class="math inline">\(\phi_2 \ge \phi_1\)</span>. Panels B and E show the Beta distributions fitted to the initial effectiveness <span class="math inline">\(\phi_1, \phi_2\)</span>; panels C and F show the Gamma distributions fitted to the daily waning rates <span class="math inline">\(\omega_1, \omega_2\)</span>. In each density panel, the solid vertical line marks the mode and the dashed coloured lines mark the 95% CI bounds carried over from the data fit. The priors of Equation <a href="model-description.html#eq:effectiveness">(3.13)</a> are fitted to the same modes with these intervals slightly widened; they are close to the distributions shown for <span class="math inline">\(\omega_1, \omega_2\)</span> and markedly wider for <span class="math inline">\(\phi_1, \phi_2\)</span>.
 </p>
 </div>
@@ -1458,9 +1099,10 @@ Where we make the necessary and simplifying assumption that within 0–90 days a
 <p><span class="math display">\[
 \varepsilon \sim \text{Lognormal}\big(\text{mean} = 3.9 \times 10^{-4},\ \text{sd} = 2.0 \times 10^{-4}\big) \ \ \text{day}^{-1}.
 \]</span></p>
+
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:immune-decay"></span>
-<img src="figures/immune_decay.png" alt="Waning of immunity after natural infection with *V. cholerae*. (A) The proportion immune, $0.99 \times (1-\varepsilon)^{t}$, at the prior mean of $\varepsilon$ (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table \@ref(tab:immunity-sources). (B) The lognormal prior on $\varepsilon$, with its mean (solid line) and 95% interval (dashed lines)." width="100%"><p class="caption">
+<img src="figures/immune_decay.png" alt="Waning of immunity after natural infection with V. cholerae. (A) The proportion immune, \(0.99 \times (1-\varepsilon)^{t}\), at the prior mean of \(\varepsilon\) (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table 3.5. (B) The lognormal prior on \(\varepsilon\), with its mean (solid line) and 95% interval (dashed lines)." width="100%"><p class="caption">
 Figure 3.21: Waning of immunity after natural infection with <em>V. cholerae</em>. (A) The proportion immune, <span class="math inline">\(0.99 \times (1-\varepsilon)^{t}\)</span>, at the prior mean of <span class="math inline">\(\varepsilon\)</span> (black) and at the bounds of its 95% prior interval (dashed), with the estimates of Table <a href="model-description.html#tab:immunity-sources">3.5</a>. (B) The lognormal prior on <span class="math inline">\(\varepsilon\)</span>, with its mean (solid line) and 95% interval (dashed lines).
 </p>
 </div>
@@ -1729,9 +1371,10 @@ The coefficient <span class="math inline">\(\mathcal{C}_{ij}\in[-1,1]\)</span> t
 </tbody>
 </table></div>
 <p>The prior distribution for <span class="math inline">\(\sigma\)</span> is plotted in Figure <a href="model-description.html#fig:symptomatic-fig">3.26</a>A with the reported values of the proportion symptomatic from previous studies shown in <a href="model-description.html#fig:symptomatic-fig">3.26</a>B.</p>
+
 <div class="figure" style="text-align: left">
 <span style="display:block;" id="fig:symptomatic-fig"></span>
-<img src="figures/proportion_symptomatic.png" alt="Proportion of infections that are symptomatic, $\sigma$. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table \@ref(tab:symptomatic-table)." width="103%"><p class="caption">
+<img src="figures/proportion_symptomatic.png" alt="Proportion of infections that are symptomatic, \(\sigma\). (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table 3.6." width="103%"><p class="caption">
 Figure 3.26: Proportion of infections that are symptomatic, <span class="math inline">\(\sigma\)</span>. (A) The prior (line) and a histogram of 1,000 draws from it; dashed lines mark its median, 0.33, and 95% interval, 0.11 to 0.64. (B) Estimates from the studies in Table <a href="model-description.html#tab:symptomatic-table">3.6</a>.
 </p>
 </div>
@@ -1860,920 +1503,369 @@ m_{jw} \;=\; \sum_{t \in w} \mu_{jt}\,\frac{\rho}{\chi^{\text{epi}}}\,\text{onse
 <p>Forecast years carry the ensemble’s latest calibrated CFR rather than reverting to the prior level. After calibration, one stochastic run of each posterior member gives its posterior-mode deviation for <span class="math inline">\(\text{yr}^{\ast}_j\)</span>, and the forecast shift <span class="math inline">\(\bar{e}_j\)</span> is the weighted mean of these over members. Averaging keeps the CFR change the members share while discarding each member’s own case error in <span class="math inline">\(\text{yr}^{\ast}_j\)</span>, which its deviation also absorbs. The same <span class="math inline">\(\bar{e}_j\)</span> centres every forecast year’s deviation in the ensemble, the medoid, <code>cfr_posterior.csv</code> and any post hoc re-run from the saved deaths integration.</p>
 <p>A configuration that carries the mortality fields of the hazard-based mortality model (<code>mu_j_baseline</code>, <code>mu_j_epidemic_factor</code>, <code>CFR_target</code> or <code>mu_j</code>) is run with its <code>CFR_target</code> as a constant <span class="math inline">\(\mu_{jt}\)</span>, with a warning and ignoring any <code>mu_jt</code> matrix it carries, and is refused if it has no <code>CFR_target</code>. The fields <code>delta_reporting_deaths</code> and <code>mu_j_slope</code> are accepted and ignored.</p>
 <p>The table and figures below summarise the observed WHO AFRO reported CFR from 2014 onward. They are descriptive: the per-country Beta shapes are not used as model priors.</p>
-<div class="inline-table"><table class="table table-hover table-condensed" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<div class="inline-table"><table class="table table-sm">
 <caption>
-<span id="tab:cfr">Table 3.7: </span>Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-Country
-</th>
-<th style="text-align:right;">
-Cases (2014-2025)
-</th>
-<th style="text-align:right;">
-Deaths (2014-2025)
-</th>
-<th style="text-align:right;">
-CFR
-</th>
-<th style="text-align:right;">
-CFR Lower
-</th>
-<th style="text-align:right;">
-CFR Upper
-</th>
-<th style="text-align:right;">
-Beta Shape1
-</th>
-<th style="text-align:right;">
-Beta Shape2
-</th>
+<span id="tab:cfr">Table 3.7: </span>Reported case fatality ratios (CFR) from 2014 to 2025 with their 95% confidence intervals and the shape parameters of the Beta distributions fitted to them, for the WHO African Region and its countries.</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="16%">
+<col width="5%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+<col width="10%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Country</th>
+<th align="right">Cases (2014-2025)</th>
+<th align="right">Deaths (2014-2025)</th>
+<th align="right">CFR</th>
+<th align="right">CFR Lower</th>
+<th align="right">CFR Upper</th>
+<th align="right">Beta Shape1</th>
+<th align="right">Beta Shape2</th>
 </tr></thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-AFRO Region
-</td>
-<td style="text-align:right;">
-1444871
-</td>
-<td style="text-align:right;">
-28215
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="odd">
+<td align="left">AFRO Region</td>
+<td align="right">1444871</td>
+<td align="right">28215</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Angola
-</td>
-<td style="text-align:right;">
-38984
-</td>
-<td style="text-align:right;">
-969
-</td>
-<td style="text-align:right;">
-0.025
-</td>
-<td style="text-align:right;">
-0.023
-</td>
-<td style="text-align:right;">
-0.026
-</td>
-<td style="text-align:right;">
-953.638
-</td>
-<td style="text-align:right;">
-37395.542
-</td>
+<tr class="even">
+<td align="left">Angola</td>
+<td align="right">38984</td>
+<td align="right">969</td>
+<td align="right">0.025</td>
+<td align="right">0.023</td>
+<td align="right">0.026</td>
+<td align="right">953.638</td>
+<td align="right">37395.542</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Benin
-</td>
-<td style="text-align:right;">
-3617
-</td>
-<td style="text-align:right;">
-56
-</td>
-<td style="text-align:right;">
-0.015
-</td>
-<td style="text-align:right;">
-0.012
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-52.836
-</td>
-<td style="text-align:right;">
-3333.368
-</td>
+<tr class="odd">
+<td align="left">Benin</td>
+<td align="right">3617</td>
+<td align="right">56</td>
+<td align="right">0.015</td>
+<td align="right">0.012</td>
+<td align="right">0.020</td>
+<td align="right">52.836</td>
+<td align="right">3333.368</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Burkina Faso
-</td>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="even">
+<td align="left">Burkina Faso</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Burundi
-</td>
-<td style="text-align:right;">
-9186
-</td>
-<td style="text-align:right;">
-57
-</td>
-<td style="text-align:right;">
-0.006
-</td>
-<td style="text-align:right;">
-0.005
-</td>
-<td style="text-align:right;">
-0.008
-</td>
-<td style="text-align:right;">
-53.820
-</td>
-<td style="text-align:right;">
-8552.414
-</td>
+<tr class="odd">
+<td align="left">Burundi</td>
+<td align="right">9186</td>
+<td align="right">57</td>
+<td align="right">0.006</td>
+<td align="right">0.005</td>
+<td align="right">0.008</td>
+<td align="right">53.820</td>
+<td align="right">8552.414</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Cameroon
-</td>
-<td style="text-align:right;">
-29981
-</td>
-<td style="text-align:right;">
-926
-</td>
-<td style="text-align:right;">
-0.031
-</td>
-<td style="text-align:right;">
-0.029
-</td>
-<td style="text-align:right;">
-0.033
-</td>
-<td style="text-align:right;">
-910.950
-</td>
-<td style="text-align:right;">
-28569.445
-</td>
+<tr class="even">
+<td align="left">Cameroon</td>
+<td align="right">29981</td>
+<td align="right">926</td>
+<td align="right">0.031</td>
+<td align="right">0.029</td>
+<td align="right">0.033</td>
+<td align="right">910.950</td>
+<td align="right">28569.445</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Chad
-</td>
-<td style="text-align:right;">
-4338
-</td>
-<td style="text-align:right;">
-257
-</td>
-<td style="text-align:right;">
-0.059
-</td>
-<td style="text-align:right;">
-0.052
-</td>
-<td style="text-align:right;">
-0.067
-</td>
-<td style="text-align:right;">
-249.279
-</td>
-<td style="text-align:right;">
-3951.948
-</td>
+<tr class="odd">
+<td align="left">Chad</td>
+<td align="right">4338</td>
+<td align="right">257</td>
+<td align="right">0.059</td>
+<td align="right">0.052</td>
+<td align="right">0.067</td>
+<td align="right">249.279</td>
+<td align="right">3951.948</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Comoros
-</td>
-<td style="text-align:right;">
-11171
-</td>
-<td style="text-align:right;">
-153
-</td>
-<td style="text-align:right;">
-0.014
-</td>
-<td style="text-align:right;">
-0.012
-</td>
-<td style="text-align:right;">
-0.016
-</td>
-<td style="text-align:right;">
-147.348
-</td>
-<td style="text-align:right;">
-10580.402
-</td>
+<tr class="even">
+<td align="left">Comoros</td>
+<td align="right">11171</td>
+<td align="right">153</td>
+<td align="right">0.014</td>
+<td align="right">0.012</td>
+<td align="right">0.016</td>
+<td align="right">147.348</td>
+<td align="right">10580.402</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Congo
-</td>
-<td style="text-align:right;">
-970
-</td>
-<td style="text-align:right;">
-77
-</td>
-<td style="text-align:right;">
-0.079
-</td>
-<td style="text-align:right;">
-0.063
-</td>
-<td style="text-align:right;">
-0.098
-</td>
-<td style="text-align:right;">
-73.029
-</td>
-<td style="text-align:right;">
-842.449
-</td>
+<tr class="odd">
+<td align="left">Congo</td>
+<td align="right">970</td>
+<td align="right">77</td>
+<td align="right">0.079</td>
+<td align="right">0.063</td>
+<td align="right">0.098</td>
+<td align="right">73.029</td>
+<td align="right">842.449</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Cote d’Ivoire
-</td>
-<td style="text-align:right;">
-949
-</td>
-<td style="text-align:right;">
-38
-</td>
-<td style="text-align:right;">
-0.040
-</td>
-<td style="text-align:right;">
-0.028
-</td>
-<td style="text-align:right;">
-0.055
-</td>
-<td style="text-align:right;">
-35.465
-</td>
-<td style="text-align:right;">
-840.642
-</td>
+<tr class="even">
+<td align="left">Cote d’Ivoire</td>
+<td align="right">949</td>
+<td align="right">38</td>
+<td align="right">0.040</td>
+<td align="right">0.028</td>
+<td align="right">0.055</td>
+<td align="right">35.465</td>
+<td align="right">840.642</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Democratic Republic of Congo
-</td>
-<td style="text-align:right;">
-392319
-</td>
-<td style="text-align:right;">
-7889
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.021
-</td>
-<td style="text-align:right;">
-7843.949
-</td>
-<td style="text-align:right;">
-382213.550
-</td>
+<tr class="odd">
+<td align="left">Democratic Republic of Congo</td>
+<td align="right">392319</td>
+<td align="right">7889</td>
+<td align="right">0.020</td>
+<td align="right">0.020</td>
+<td align="right">0.021</td>
+<td align="right">7843.949</td>
+<td align="right">382213.550</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Eswatini
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="even">
+<td align="left">Eswatini</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Ethiopia
-</td>
-<td style="text-align:right;">
-82536
-</td>
-<td style="text-align:right;">
-1015
-</td>
-<td style="text-align:right;">
-0.012
-</td>
-<td style="text-align:right;">
-0.012
-</td>
-<td style="text-align:right;">
-0.013
-</td>
-<td style="text-align:right;">
-999.365
-</td>
-<td style="text-align:right;">
-80230.442
-</td>
+<tr class="odd">
+<td align="left">Ethiopia</td>
+<td align="right">82536</td>
+<td align="right">1015</td>
+<td align="right">0.012</td>
+<td align="right">0.012</td>
+<td align="right">0.013</td>
+<td align="right">999.365</td>
+<td align="right">80230.442</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Ghana
-</td>
-<td style="text-align:right;">
-36994
-</td>
-<td style="text-align:right;">
-302
-</td>
-<td style="text-align:right;">
-0.008
-</td>
-<td style="text-align:right;">
-0.007
-</td>
-<td style="text-align:right;">
-0.009
-</td>
-<td style="text-align:right;">
-293.808
-</td>
-<td style="text-align:right;">
-35644.339
-</td>
+<tr class="even">
+<td align="left">Ghana</td>
+<td align="right">36994</td>
+<td align="right">302</td>
+<td align="right">0.008</td>
+<td align="right">0.007</td>
+<td align="right">0.009</td>
+<td align="right">293.808</td>
+<td align="right">35644.339</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Guinea
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="odd">
+<td align="left">Guinea</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Guinea-Bissau
-</td>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="even">
+<td align="left">Guinea-Bissau</td>
+<td align="right">11</td>
+<td align="right">2</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Kenya
-</td>
-<td style="text-align:right;">
-48656
-</td>
-<td style="text-align:right;">
-709
-</td>
-<td style="text-align:right;">
-0.015
-</td>
-<td style="text-align:right;">
-0.014
-</td>
-<td style="text-align:right;">
-0.016
-</td>
-<td style="text-align:right;">
-696.033
-</td>
-<td style="text-align:right;">
-47040.922
-</td>
+<tr class="odd">
+<td align="left">Kenya</td>
+<td align="right">48656</td>
+<td align="right">709</td>
+<td align="right">0.015</td>
+<td align="right">0.014</td>
+<td align="right">0.016</td>
+<td align="right">696.033</td>
+<td align="right">47040.922</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Liberia
-</td>
-<td style="text-align:right;">
-580
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.000
-</td>
-<td style="text-align:right;">
-0.000
-</td>
-<td style="text-align:right;">
-0.006
-</td>
-<td style="text-align:right;">
-0.500
-</td>
-<td style="text-align:right;">
-580.500
-</td>
+<tr class="even">
+<td align="left">Liberia</td>
+<td align="right">580</td>
+<td align="right">0</td>
+<td align="right">0.000</td>
+<td align="right">0.000</td>
+<td align="right">0.006</td>
+<td align="right">0.500</td>
+<td align="right">580.500</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Malawi
-</td>
-<td style="text-align:right;">
-63060
-</td>
-<td style="text-align:right;">
-1858
-</td>
-<td style="text-align:right;">
-0.029
-</td>
-<td style="text-align:right;">
-0.028
-</td>
-<td style="text-align:right;">
-0.031
-</td>
-<td style="text-align:right;">
-1836.401
-</td>
-<td style="text-align:right;">
-60476.465
-</td>
+<tr class="odd">
+<td align="left">Malawi</td>
+<td align="right">63060</td>
+<td align="right">1858</td>
+<td align="right">0.029</td>
+<td align="right">0.028</td>
+<td align="right">0.031</td>
+<td align="right">1836.401</td>
+<td align="right">60476.465</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Mali
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.020
-</td>
-<td style="text-align:right;">
-28129.179
-</td>
-<td style="text-align:right;">
-1412325.180
-</td>
+<tr class="even">
+<td align="left">Mali</td>
+<td align="right">12</td>
+<td align="right">4</td>
+<td align="right">0.020</td>
+<td align="right">0.019</td>
+<td align="right">0.020</td>
+<td align="right">28129.179</td>
+<td align="right">1412325.180</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Mozambique
-</td>
-<td style="text-align:right;">
-91969
-</td>
-<td style="text-align:right;">
-392
-</td>
-<td style="text-align:right;">
-0.004
-</td>
-<td style="text-align:right;">
-0.004
-</td>
-<td style="text-align:right;">
-0.005
-</td>
-<td style="text-align:right;">
-382.590
-</td>
-<td style="text-align:right;">
-89277.356
-</td>
+<tr class="odd">
+<td align="left">Mozambique</td>
+<td align="right">91969</td>
+<td align="right">392</td>
+<td align="right">0.004</td>
+<td align="right">0.004</td>
+<td align="right">0.005</td>
+<td align="right">382.590</td>
+<td align="right">89277.356</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Namibia
-</td>
-<td style="text-align:right;">
-578
-</td>
-<td style="text-align:right;">
-14
-</td>
-<td style="text-align:right;">
-0.024
-</td>
-<td style="text-align:right;">
-0.013
-</td>
-<td style="text-align:right;">
-0.040
-</td>
-<td style="text-align:right;">
-12.704
-</td>
-<td style="text-align:right;">
-496.068
-</td>
+<tr class="even">
+<td align="left">Namibia</td>
+<td align="right">578</td>
+<td align="right">14</td>
+<td align="right">0.024</td>
+<td align="right">0.013</td>
+<td align="right">0.040</td>
+<td align="right">12.704</td>
+<td align="right">496.068</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Niger
-</td>
-<td style="text-align:right;">
-12705
-</td>
-<td style="text-align:right;">
-357
-</td>
-<td style="text-align:right;">
-0.028
-</td>
-<td style="text-align:right;">
-0.025
-</td>
-<td style="text-align:right;">
-0.031
-</td>
-<td style="text-align:right;">
-347.935
-</td>
-<td style="text-align:right;">
-12019.841
-</td>
+<tr class="odd">
+<td align="left">Niger</td>
+<td align="right">12705</td>
+<td align="right">357</td>
+<td align="right">0.028</td>
+<td align="right">0.025</td>
+<td align="right">0.031</td>
+<td align="right">347.935</td>
+<td align="right">12019.841</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Nigeria
-</td>
-<td style="text-align:right;">
-289605
-</td>
-<td style="text-align:right;">
-7790
-</td>
-<td style="text-align:right;">
-0.027
-</td>
-<td style="text-align:right;">
-0.026
-</td>
-<td style="text-align:right;">
-0.027
-</td>
-<td style="text-align:right;">
-7745.079
-</td>
-<td style="text-align:right;">
-280174.350
-</td>
+<tr class="even">
+<td align="left">Nigeria</td>
+<td align="right">289605</td>
+<td align="right">7790</td>
+<td align="right">0.027</td>
+<td align="right">0.026</td>
+<td align="right">0.027</td>
+<td align="right">7745.079</td>
+<td align="right">280174.350</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Rwanda
-</td>
-<td style="text-align:right;">
-765
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.000
-</td>
-<td style="text-align:right;">
-0.000
-</td>
-<td style="text-align:right;">
-0.005
-</td>
-<td style="text-align:right;">
-0.500
-</td>
-<td style="text-align:right;">
-765.500
-</td>
+<tr class="odd">
+<td align="left">Rwanda</td>
+<td align="right">765</td>
+<td align="right">0</td>
+<td align="right">0.000</td>
+<td align="right">0.000</td>
+<td align="right">0.005</td>
+<td align="right">0.500</td>
+<td align="right">765.500</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Somalia
-</td>
-<td style="text-align:right;">
-134839
-</td>
-<td style="text-align:right;">
-1849
-</td>
-<td style="text-align:right;">
-0.014
-</td>
-<td style="text-align:right;">
-0.013
-</td>
-<td style="text-align:right;">
-0.014
-</td>
-<td style="text-align:right;">
-1827.633
-</td>
-<td style="text-align:right;">
-131421.924
-</td>
+<tr class="even">
+<td align="left">Somalia</td>
+<td align="right">134839</td>
+<td align="right">1849</td>
+<td align="right">0.014</td>
+<td align="right">0.013</td>
+<td align="right">0.014</td>
+<td align="right">1827.633</td>
+<td align="right">131421.924</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-South Africa
-</td>
-<td style="text-align:right;">
-1403
-</td>
-<td style="text-align:right;">
-47
-</td>
-<td style="text-align:right;">
-0.033
-</td>
-<td style="text-align:right;">
-0.025
-</td>
-<td style="text-align:right;">
-0.044
-</td>
-<td style="text-align:right;">
-44.123
-</td>
-<td style="text-align:right;">
-1261.285
-</td>
+<tr class="odd">
+<td align="left">South Africa</td>
+<td align="right">1403</td>
+<td align="right">47</td>
+<td align="right">0.033</td>
+<td align="right">0.025</td>
+<td align="right">0.044</td>
+<td align="right">44.123</td>
+<td align="right">1261.285</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-South Sudan
-</td>
-<td style="text-align:right;">
-127398
-</td>
-<td style="text-align:right;">
-2274
-</td>
-<td style="text-align:right;">
-0.018
-</td>
-<td style="text-align:right;">
-0.017
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-2250.175
-</td>
-<td style="text-align:right;">
-123789.226
-</td>
+<tr class="even">
+<td align="left">South Sudan</td>
+<td align="right">127398</td>
+<td align="right">2274</td>
+<td align="right">0.018</td>
+<td align="right">0.017</td>
+<td align="right">0.019</td>
+<td align="right">2250.175</td>
+<td align="right">123789.226</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Sudan
-</td>
-<td style="text-align:right;">
-362
-</td>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-0.030
-</td>
-<td style="text-align:right;">
-0.015
-</td>
-<td style="text-align:right;">
-0.054
-</td>
-<td style="text-align:right;">
-9.906
-</td>
-<td style="text-align:right;">
-303.917
-</td>
+<tr class="odd">
+<td align="left">Sudan</td>
+<td align="right">362</td>
+<td align="right">11</td>
+<td align="right">0.030</td>
+<td align="right">0.015</td>
+<td align="right">0.054</td>
+<td align="right">9.906</td>
+<td align="right">303.917</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Tanzania
-</td>
-<td style="text-align:right;">
-50270
-</td>
-<td style="text-align:right;">
-727
-</td>
-<td style="text-align:right;">
-0.014
-</td>
-<td style="text-align:right;">
-0.013
-</td>
-<td style="text-align:right;">
-0.016
-</td>
-<td style="text-align:right;">
-713.862
-</td>
-<td style="text-align:right;">
-48618.232
-</td>
+<tr class="even">
+<td align="left">Tanzania</td>
+<td align="right">50270</td>
+<td align="right">727</td>
+<td align="right">0.014</td>
+<td align="right">0.013</td>
+<td align="right">0.016</td>
+<td align="right">713.862</td>
+<td align="right">48618.232</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Togo
-</td>
-<td style="text-align:right;">
-851
-</td>
-<td style="text-align:right;">
-40
-</td>
-<td style="text-align:right;">
-0.047
-</td>
-<td style="text-align:right;">
-0.034
-</td>
-<td style="text-align:right;">
-0.063
-</td>
-<td style="text-align:right;">
-37.372
-</td>
-<td style="text-align:right;">
-749.656
-</td>
+<tr class="odd">
+<td align="left">Togo</td>
+<td align="right">851</td>
+<td align="right">40</td>
+<td align="right">0.047</td>
+<td align="right">0.034</td>
+<td align="right">0.063</td>
+<td align="right">37.372</td>
+<td align="right">749.656</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Uganda
-</td>
-<td style="text-align:right;">
-9461
-</td>
-<td style="text-align:right;">
-181
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-0.016
-</td>
-<td style="text-align:right;">
-0.022
-</td>
-<td style="text-align:right;">
-174.775
-</td>
-<td style="text-align:right;">
-8939.112
-</td>
+<tr class="even">
+<td align="left">Uganda</td>
+<td align="right">9461</td>
+<td align="right">181</td>
+<td align="right">0.019</td>
+<td align="right">0.016</td>
+<td align="right">0.022</td>
+<td align="right">174.775</td>
+<td align="right">8939.112</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Zambia
-</td>
-<td style="text-align:right;">
-31790
-</td>
-<td style="text-align:right;">
-912
-</td>
-<td style="text-align:right;">
-0.029
-</td>
-<td style="text-align:right;">
-0.027
-</td>
-<td style="text-align:right;">
-0.031
-</td>
-<td style="text-align:right;">
-897.087
-</td>
-<td style="text-align:right;">
-30358.670
-</td>
+<tr class="odd">
+<td align="left">Zambia</td>
+<td align="right">31790</td>
+<td align="right">912</td>
+<td align="right">0.029</td>
+<td align="right">0.027</td>
+<td align="right">0.031</td>
+<td align="right">897.087</td>
+<td align="right">30358.670</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Zimbabwe
-</td>
-<td style="text-align:right;">
-46155
-</td>
-<td style="text-align:right;">
-812
-</td>
-<td style="text-align:right;">
-0.018
-</td>
-<td style="text-align:right;">
-0.016
-</td>
-<td style="text-align:right;">
-0.019
-</td>
-<td style="text-align:right;">
-798.052
-</td>
-<td style="text-align:right;">
-44540.049
-</td>
+<tr class="even">
+<td align="left">Zimbabwe</td>
+<td align="right">46155</td>
+<td align="right">812</td>
+<td align="right">0.018</td>
+<td align="right">0.016</td>
+<td align="right">0.019</td>
+<td align="right">798.052</td>
+<td align="right">44540.049</td>
 </tr>
 </tbody>
 </table></div>
