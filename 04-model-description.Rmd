@@ -650,7 +650,7 @@ knitr::include_graphics("figures/immune_decay.png")
 
 
 
-## Spatial dynamics
+## Spatial dynamics {#spatial-dynamics}
 
 The parameters in the model diagram in Figure \@ref(fig:diagram) that have a $jt$ subscript denote the spatial structure of the model. Each location $j$ is one sub-population (patch) of a metapopulation, and the patches are coupled through the human force of infection $\Lambda_{jt}$ (Equation \@ref(eq:foi-human)), which moves contagion among them according to the connectivity given by $\tau_i$ (the daily probability of departing origin $i$) and $\pi_{ij}$ (the probability that a departure from $i$ travels to destination $j$). In the default configuration the locations are the 40 countries of the MOSAIC framework; the model runs equally on a subset of them or on subnational units (see [Location sets](#location-sets)). Both parameters belong to the departure-diffusion model below, but they are informed by different data. We fit the diffusion kernel $\pi_{ij}$ to a fused origin-destination matrix for the 40 countries (Figure \@ref(fig:mobility-data)), the sum of average daily air passenger volume and an overland matrix built from bilateral migrant stock, migration flows, social connectedness and land contiguity (see [Human mobility data](#human-mobility-data) on the Data page). We take the departure probability $\tau_i$ from overland cross-border travel estimates rather than from air traffic, because air traffic captures only a minority of cross-border movement in the region.
 
