@@ -1471,544 +1471,751 @@ After sampling, $\text{prop}S_{,j}$ is set to one minus the sum of the other fiv
 ## Table of MOSAIC framework countries
 ```{r mosaic-table, echo=FALSE, message=FALSE, warning=FALSE}
 
-africa <- rnaturalearth::ne_countries(scale = "medium", continent = "Africa", returnclass = "sf")
-mosaic_data <- africa[africa$iso_a3 %in% MOSAIC::iso_codes_mosaic, ]
+# The package's location set, its country names and the UN M49 regions; no
+# network access is needed.
+local({
+     iso <- MOSAIC::iso_codes_mosaic
+     countries <- data.frame(
+          ISO = iso,
+          Country = MOSAIC::convert_iso_to_country(iso),
+          Region = countrycode::countrycode(iso, origin = "iso3c", destination = "un.regionintermediate.name"),
+          stringsAsFactors = FALSE
+     )
+     stopifnot(!anyNA(countries))
+     countries <- countries[order(countries$Region, countries$Country), ]
 
-mosaic_data <- data.frame(
-     ISO = mosaic_data$iso_a3,
-     Country = mosaic_data$name_long,
-     Region = mosaic_data$subregion,
-     News = glue::glue("[Cholera News: {name}](https://news.google.com/search?q=Cholera+{gsub(' ', '+', name)}&hl=en-US&gl=US&ceid=US:en&sort=date)", name = mosaic_data$name_long),
-     stringsAsFactors = FALSE
-)
-
-# Order the merged data by Region and Country
-mosaic_data <- mosaic_data[order(mosaic_data$Region, mosaic_data$Country), ]
-
-# Display the table without row numbers
-knitr::kable(mosaic_data,
-             row.names = FALSE,
-             col.names = c("ISO", "Country", "Region", "Cholera News"),
-             caption = "List of MOSAIC Countries with Cholera News")
+     knitr::kable(countries,
+                  format = "pipe",
+                  row.names = FALSE,
+                  caption = "The 40 countries of the default MOSAIC configuration, by United Nations geographic region.")
+})
 
 ```
 
 <div id="parameters-table"></div>
 ## Table of model parameters {#table-of-model-parameters}
 
+Table \@ref(tab:params) lists the state variables, parameters and data inputs of the model, grouped by model component. The *Status* column gives the role of each in calibration. *Sampled* quantities are drawn from their priors (`priors_default`) for every parameter set by `sample_parameters()`, and the value given as their default is the one used when the default configuration (`config_default`) is simulated directly. *Pinned* ones are fixed at their value in the default configuration; some of them carry a prior for sensitivity runs, which is used only when their sampling flag is turned on. *Derived* quantities are computed from others, and *Data* are inputs estimated from data before calibration and held fixed during it.
+
+```{=latex}
+\begingroup\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}
+```
+
 ```{r params, echo=FALSE, message=FALSE, warning=FALSE}
 
-tbl <- data.frame(
-     Parameter = c(
-          "$i$",            # Parameter: i (origin metapopulation index)
-          "$j$",            # Parameter: j (destination metapopulation index)
-          "$t$",            # Parameter: t (time step, one day)
-          "$b_{jt}$",          # Parameter: b_j (birth rate of population j)
-          "$d_{jt}$",          # Parameter: d_j (mortality rate of population j)
-          "$N_{jt}$",       # Parameter: N_{jt} (population size of destination j at time t)
-          "$S_{jt}$",       # Parameter: S_{jt} (number of susceptibles in destination j at time t)
-          "$V_{1,jt}$",     # Parameter: V_{1,jt} (individuals with one-dose vaccination in destination j at time t)
-          "$V_{2,jt}$",     # Parameter: V_{2,jt} (individuals with two-dose vaccination in destination j at time t)
-          "$E_{jt}$",       # Parameter: E_{jt} (exposed individuals in destination j at time t)
-          "$I_{1,jt}$",     # Parameter: I_{1,jt} (symptomatic infected individuals in destination j at time t)
-          "$I_{2,jt}$",     # Parameter: I_{2,jt} (asymptomatic infected individuals in destination j at time t)
-          "$W_{jt}$",       # Parameter: W_{jt} (amount of *V. cholerae* in the environment in destination j at time t)
-          "$R_{jt}$",       # Parameter: R_{jt} (recovered/immune individuals in destination j at time t)
-          "$\\Lambda_{j,t+1}$",  # Parameter: Lambda_{j,t+1} (human-to-human force of infection at time t+1)
-          "$\\Psi_{j,t+1}$",     # Parameter: Psi_{j,t+1} (environment-to-human force of infection at time t+1)
-          "$\\iota$",       # Parameter: iota (incubation period of cholera infection)
-          "$\\phi_1$",      # Parameter: phi_1 (vaccine effectiveness for one-dose OCV)
-          "$\\phi_2$",      # Parameter: phi_2 (vaccine effectiveness for two-dose OCV)
-          "$\\nu_{jt}$",    # Parameter: nu_{jt} (vaccination rate in destination j at time t)
-          "$\\omega_1$",    # Parameter: omega_1 (waning immunity rate for one-dose OCV)
-          "$\\omega_2$",    # Parameter: omega_2 (waning immunity rate for two-dose OCV)
-          "$\\varepsilon$", # Parameter: varepsilon (waning immunity rate of recovered individuals)
-          "$\\gamma_1$",    # Parameter: gamma_1 (recovery rate of symptomatic infected individuals)
-          "$\\gamma_2$",    # Parameter: gamma_2 (recovery rate of asymptomatic infected individuals)
-          "$\\mu_{jt}$",   # Parameter: mu_jt (reported CFR; see eq:mu-jt)
-          "$\\sigma$",      # Parameter: sigma (proportion of infections that are symptomatic)
-          "$\\rho$",        # Parameter: rho (proportion of suspected cases that are true infections)
-          "$\\zeta_1$",     # Parameter: zeta_1 (shedding rate by symptomatic individuals)
-          "$\\zeta_2$",     # Parameter: zeta_2 (shedding rate by asymptomatic individuals)
-          "$\\delta$",      # Parameter: delta (environmental decay rate of *V. cholerae*)
-          "$\\delta_{\\text{min}}$",  # Parameter: delta_min (min decay rate, attained at psi_jt = 1)
-          "$\\delta_{\\text{max}}$",  # Parameter: delta_max (max decay rate, attained at psi_jt = 0)
-          "$\\psi_{jt}$",   # Parameter: psi_jt (environmental suitability in destination j at time t)
-          "$\\beta_{j0}^{\\text{hum}}$",  # Parameter: beta_{j0}^{hum} (baseline human-to-human transmission rate)
-          "$\\beta_{jt}^{\\text{hum}}$",   # Parameter: beta_{jt}^{hum} (seasonal human-to-human transmission rate)
-          "$\\beta_{j0}^{\\text{env}}$",   # Parameter: beta_{j0}^{env} (baseline environment-to-human transmission rate)
-          "$\\beta_{jt}^{\\text{env}}$",    # Parameter: beta_{jt}^{env} (environment-to-human transmission rate at time t)
-          "$\\beta_{j0}^{\\text{tot}}$",    # Parameter: beta_{j0}^{tot} (total baseline transmission rate)
-          "$p_\\beta$",                     # Parameter: p_beta (human-to-human share of baseline transmission)
-          "$a_1$",          # Parameter: a_1 (first Fourier cosine coefficient for seasonality)
-          "$b_1$",          # Parameter: b_1 (first Fourier sine coefficient for seasonality)
-          "$a_2$",          # Parameter: a_2 (second Fourier cosine coefficient for seasonality)
-          "$b_2$",          # Parameter: b_2 (second Fourier sine coefficient for seasonality)
-          "$p$",            # Parameter: p (period of the seasonal cycle, in days)
-          "$\\alpha_1$",    # Parameter: alpha_1 (exponent on infectious individuals in the force of infection numerator)
-          "$\\alpha_2$",    # Parameter: alpha_2 (exponent on population size in the denominator; 0 = density, 1 = frequency dependence)
-          "$\\tau_i$",      # Parameter: tau_i (probability an individual departs from origin i)
-          "$\\pi_{ij}$",    # Parameter: pi_{ij} (probability of travel from i to j given departure)
-          "$\\omega^{\\text{mob}}$",  # Parameter: mobility_omega (gravity-model population exponent)
-          "$\\gamma^{\\text{mob}}$",  # Parameter: mobility_gamma (gravity-model distance-decay exponent)
-          "$\\theta_{j}$",  # Parameter: theta_j (proportion with adequate WASH in destination j)
-          "$\\kappa$"       # Parameter: kappa (concentration of *V. cholerae* for 50% infection probability)
-     ),
-     Description = c(
-          "Index representing the origin metapopulation.",                                  # i
-          "Index representing the destination metapopulation.",                              # j
-          "Time step (one day).",                                                            # t
-          "Birth rate of population $j$.",                                                   # b_j
-          "Mortality rate of population $j$.",                                               # d_j
-          "Population size of destination $j$ at time $t$.",                                 # N_{jt}
-          "Number of susceptible individuals in destination $j$ at time $t$.",               # S_{jt}
-          "Number of individuals with one-dose vaccination in destination $j$ at time $t$.",  # V_{1,jt}
-          "Number of individuals with two-dose vaccination in destination $j$ at time $t$.",  # V_{2,jt}
-          "Number of exposed (infected, not yet infectious) individuals in destination $j$ at time $t$.",  # E_{jt}
-          "Number of symptomatic infected individuals in destination $j$ at time $t$.",       # I_{1,jt}
-          "Number of asymptomatic infected individuals in destination $j$ at time $t$.",       # I_{2,jt}
-          "Amount of *V. cholerae* in the environment in destination $j$ at time $t$.",         # W_{jt}
-          "Number of recovered (immune) individuals in destination $j$ at time $t$.",           # R_{jt}
-          "Human-to-human force of infection in destination $j$ at time $t+1$.",                # Lambda_{j,t+1}
-          "Environment-to-human force of infection in destination $j$ at time $t+1$.",          # Psi_{j,t+1}
-          "Incubation rate of cholera infection (reciprocal of the mean incubation period), per day.",  # iota
-          "Vaccine effectiveness of one-dose OCV.",                                            # phi_1
-          "Vaccine effectiveness of two-dose OCV.",                                            # phi_2
-          "Total OCV doses delivered per day in destination $j$ at time $t$ (each shipped delivery administered from its own date at up to 20,000 doses a day). The engine takes first-dose ($\\nu_{1,jt}$) and second-dose ($\\nu_{2,jt}$) rates, split from the GTFCC campaign rounds so that $\\nu_{1,jt} + \\nu_{2,jt} = \\nu_{jt}$; second doses end in 2022 --- see the supplementary parameter table below.",          # nu_{jt}
-          "Waning immunity rate of vaccinated individuals with one-dose OCV.",                 # omega_1
-          "Waning immunity rate of vaccinated individuals with two-dose OCV.",                 # omega_2
-          "Waning immunity rate of recovered individuals.",                                  # varepsilon
-          "Recovery rate of symptomatic infected individuals.",                              # gamma_1
-          "Recovery rate of asymptomatic infected individuals.",                             # gamma_2
-          "Reported case fatality ratio in destination $j$ on day $t$: expected reported deaths per reported suspected case. Converted to the per-onset fatality probability $p^{\\text{fatal}}_{jt}$ (see the *Case fatality rate* subsection).",  # mu_jt
-          "Proportion of infections that are symptomatic.",                                  # sigma
-          "Care-seeking rate: probability a true symptomatic infection is reported as a suspected case.",  # rho
-          "Shedding rate (cells per symptomatic person per day) of *V. cholerae* by symptomatic individuals.",  # zeta_1
-          "Shedding rate (cells per asymptomatic person per day) of *V. cholerae* by asymptomatic individuals; derived as $\\zeta_1/\\zeta_{\\text{ratio}}$.",  # zeta_2
-          "Environmental decay rate of *V. cholerae*.",                                        # delta
-          "Minimum decay rate (longest *V. cholerae* survival), reached at $\\psi_{jt}=1$; equals $1/\\text{days}_{\\text{long}}$.",                  # delta_min
-          "Maximum decay rate (shortest *V. cholerae* survival), reached at $\\psi_{jt}=0$; equals $1/\\text{days}_{\\text{short}}$.",               # delta_max
-          "Environmental suitability of *V. cholerae* in destination $j$ at time $t$.",         # psi_{jt}
-          "Baseline human-to-human transmission rate in destination $j$ (derived: $p_\\beta\\,\\beta_{j0}^{\\text{tot}}$).",  # beta_{j0}^{hum}
-          "Seasonal human-to-human transmission rate in destination $j$ at time $t$.",          # beta_{jt}^{hum}
-          "Baseline environment-to-human transmission rate in destination $j$ (derived: $(1-p_\\beta)\\,\\beta_{j0}^{\\text{tot}}$).",  # beta_{j0}^{env}
-          "Environment-to-human transmission rate in destination $j$ at time $t$.",             # beta_{jt}^{env}
-          "Total baseline transmission rate in destination $j$; sampled in calibration, with $\\beta_{j0}^{\\text{hum}} = p_\\beta\\,\\beta_{j0}^{\\text{tot}}$ and $\\beta_{j0}^{\\text{env}} = (1-p_\\beta)\\,\\beta_{j0}^{\\text{tot}}$ derived from it.",  # beta_{j0}^{tot}
-          "Proportion of the total baseline transmission rate that is human-to-human in destination $j$.",  # p_beta
-          "First Fourier cosine coefficient for seasonality.",                               # a_1
-          "First Fourier sine coefficient for seasonality.",                                 # b_1
-          "Second Fourier cosine coefficient for seasonality.",                              # a_2
-          "Second Fourier sine coefficient for seasonality.",                                # b_2
-          "Period of the seasonal cycle (set to days).",                                      # p
-          "Exponent on infectious individuals in the force of infection numerator. Dual-mode: a single global scalar (broadcast to all metapopulations) or a per-location vector applied elementwise per patch (pinned at 0.27 by default, `sample_alpha_1 = FALSE`; a shared per-location prior $\\text{Beta}(28.4, 71.6)$ is available for mixing-exponent experiments).",  # alpha_1
-          "Exponent on population size in the force of infection denominator; determines density (0) vs frequency (1) dependence. A single global scalar, pinned at 0.5 by default (`sample_alpha_2 = FALSE`).",  # alpha_2
-          "Probability an individual departs from origin $i$.",                              # tau_i
-          "Probability of travel from origin $i$ to destination $j$ given departure.",         # pi_{ij}
-          "Gravity-model exponent on destination population size (Eq. \\@ref(eq:gravity)).",  # mobility_omega
-          "Gravity-model distance-decay exponent (Eq. \\@ref(eq:gravity)).",  # mobility_gamma
-          "Proportion with adequate WASH in destination $j$.",                               # theta_j
-          "Half-saturation constant of the environmental dose-response, applied to the per-capita load $W_{jt}/N_{jt}$ (cells per resident); anchored on volunteer ID$_{50}$ data. See [Infectious dose ($\\kappa$)](#infectious-dose-kappa)."   # kappa
-     ),
-     Distribution = c(
-          "",        # i
-          "",        # j
-          "",        # t
-          "",        # b_j
-          "",        # d_j
-          "",        # N_{jt}
-          "",        # S_{jt}
-          "",        # V_{1,jt}
-          "",        # V_{2,jt}
-          "",        # E_{jt}
-          "",        # I_{1,jt}
-          "",        # I_{2,jt}
-          "",        # W_{jt}
-          "",        # R_{jt}
-          "",        # Lambda_{j,t+1}
-          "",        # Psi_{j,t+1}
-          "$\\text{Lognormal}(-0.337, 0.4)$ $\\text{day}^{-1}$ (median period $\\approx 1.4$ days; 95% CI $\\approx 0.64$--$3.1$ days)",  # iota
-          "",        # phi_1
-          "",        # phi_2
-          "",        # nu_{jt}
-          "",        # omega_1
-          "",        # omega_2
-          "",        # varepsilon
-          "",        # gamma_1
-          "",        # gamma_2
-          "Prior centre $\\mu^{0}_{jt}$ from the WHO-annual hierarchical GAM (Eq. \\@ref(eq:cfr-gam)); integrated out of the deaths likelihood (Eq. \\@ref(eq:mu-jt)).",        # mu
-          "$\\text{Beta}(3.75, 7.12)$ (mean $\\approx 0.35$)",        # sigma
-          "",        # rho
-          "$\\text{Lognormal}(25.65, 2.46)$",  # zeta_1
-          "Derived from $\\zeta_1$ and $\\zeta_{\\text{ratio}}$",  # zeta_2
-          "Determined dynamically in model based on $\\psi_{jt}$.",        # delta
-          "$\\approx 0.0051 \\ (196 \\ \\text{days})$",        # delta_min (at psi_jt=1, days_long mode)
-          "$\\approx 0.063 \\ (16 \\ \\text{days})$",          # delta_max (at psi_jt=0, days_short mode)
-          "Estimated by LSTM-RNN model.",        # psi_{jt}
-          "",        # beta_{j0}^{hum}
-          "",        # beta_{jt}^{hum}
-          "",        # beta_{j0}^{env}
-          "",        # beta_{jt}^{env}
-          "Per-country $\\text{Lognormal}$ (default median $2 \\times 10^{-5}$, sdlog 1.17; recentred for countries with calibration evidence).",  # beta_{j0}^{tot}
-          "$\\text{Beta}(5.48, 10.10)$ (mode 0.33, 95% interval $\\approx 0.14$--$0.60$) per location.",  # p_beta
-          "See Table \\@ref(tab:seasonal-table).",  # a_1
-          "See Table \\@ref(tab:seasonal-table).",  # b_1
-          "See Table \\@ref(tab:seasonal-table).",  # a_2
-          "See Table \\@ref(tab:seasonal-table).",  # b_2
-          "$365$",   # p
-          "Pinned at $0.27$; prior $\\text{Beta}(28.4, 71.6)$ per location if sampled.",  # alpha_1
-          "Pinned at $0.50$; prior $\\text{Beta}(6.92, 6.92)$ if sampled.",  # alpha_2
-          "",        # tau_i
-          "",        # pi_{ij}
-          "$\\text{Gamma}(2.25, 2)$ (mode $0.627$)",  # mobility_omega
-          "$\\text{Gamma}(4.80, 2)$ (mode $1.900$)",  # mobility_gamma
-          "See Figure \\@ref(fig:wash-country).",        # theta_j
-          "Pinned at $10^6$ by default; prior $\\text{Lognormal}(11.77, 1.82)$ for sensitivity runs."  # kappa
-     ),
-     Source = c(
-          "",        # i
-          "",        # j
-          "",        # t
-          "[UN World Population Prospects](https://population.un.org/wpp/)",        # b_j
-          "[UN World Population Prospects](https://population.un.org/wpp/)",        # d_j
-          "",        # N_{jt}
-          "",        # S_{jt}
-          "",        # V_{1,jt}
-          "",        # V_{2,jt}
-          "",        # E_{jt}
-          "",        # I_{1,jt}
-          "",        # I_{2,jt}
-          "",        # W_{jt}
-          "",        # R_{jt}
-          "",        # Lambda_{j,t+1}
-          "",        # Psi_{j,t+1}
-          "[Azman et al 2013](http://www.sciencedirect.com/science/article/pii/S0163445312003477)", # iota
-          "",        # phi_1
-          "",        # phi_2
-          "",        # nu_{jt}
-          "",        # omega_1
-          "",        # omega_2
-          "",        # varepsilon
-          "",        # gamma_1
-          "",        # gamma_2
-          "WHO annual cholera record 1970 onward ([Our World in Data](https://ourworldindata.org/grapher/number-reported-cases-of-cholera), [WHO Weekly Epidemiological Record](https://www.who.int/publications/journals/weekly-epidemiological-record), [WHO Global Cholera and AWD Dashboard](https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/)); `est_CFR_hierarchical()`.",        # mu
-          "See Table \\@ref(tab:symptomatic-table).",        # sigma
-          "",        # rho
-          "<a href='https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3926264/'>Fung 2014</a>",  # zeta_1
-          "<a href='https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3926264/'>Fung 2014</a>",  # zeta_2
-          "",        # delta
-          "",        # delta_min
-          "",        # delta_max
-          "",        # psi_{jt}
-          "",        # beta_{j0}^{hum}
-          "",        # beta_{jt}^{hum}
-          "",        # beta_{j0}^{env}
-          "",        # beta_{jt}^{env}
-          "`priors_default` (`beta_j0_tot`).",  # beta_{j0}^{tot}
-          "`priors_default` (`p_beta`).",  # p_beta
-          "[Altizer et al 2006](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1461-0248.2005.00879.x)",  # a_1
-          "[Altizer et al 2006](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1461-0248.2005.00879.x)",  # b_1
-          "[Altizer et al 2006](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1461-0248.2005.00879.x)",  # a_2
-          "[Altizer et al 2006](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1461-0248.2005.00879.x)",  # b_2
-          "", # p
-          "[Glass et al 2003](https://www.sciencedirect.com/science/article/abs/pii/S0022519303000316)",  # alpha_1
-          "[McCallum et al 2001](https://pubmed.ncbi.nlm.nih.gov/11369107/)",  # alpha_2
-          "",        # tau_i
-          "",        # pi_{ij}
-          "Gravity fit to the fused origin-destination matrix.",  # mobility_omega
-          "Gravity fit to the fused origin-destination matrix.",  # mobility_gamma
-          "[Sikder et al 2023](https://doi.org/10.1021/acs.est.3c01317)",        # theta_j
-          "Meta-analysis (see *Infectious dose* subsection)"   # kappa
+# One row per quantity: Parameter, Description, Status, Prior or value, Source.
+# The values are those of config_default v8.0 and priors_default v19.0, as
+# shipped with MOSAIC-pkg 2.0.0.
+local({
+
+     grp <- function(label) c(paste0("**", label, "**"), "", "", "", "")
+
+     rows <- list(
+
+          grp("Indices and time"),
+          c("$i$",
+            "Origin location.",
+            "", "", ""),
+          c("$j$",
+            "Destination location: one of the 40 locations of the default configuration, one per country (Table \\@ref(tab:mosaic-table)).",
+            "", "", ""),
+          c("$t$",
+            "Time step of one day.",
+            "",
+            "Model window of the default configuration: 1 January 2018 to 1 July 2027, 3,469 days (`date_start`, `date_stop`).",
+            ""),
+
+          grp("Compartments and demography"),
+          c("$N_{jt}$",
+            "Population of location $j$ on day $t$: the sum of its seven compartments.",
+            "Derived",
+            "1.03 billion over the 40 locations at $t = 0$.",
+            ""),
+          c("$S_{jt}$",
+            "Susceptible individuals.",
+            "Derived",
+            "Simulated (Eq. \\@ref(eq:system)) from `S_j_initial`, which calibration sets from the initial-condition priors below.",
+            ""),
+          c("$V_{1,jt}$",
+            "Individuals protected by one OCV dose.",
+            "Derived",
+            "Simulated from `V1_j_initial`.",
+            ""),
+          c("$V_{2,jt}$",
+            "Individuals protected by two OCV doses.",
+            "Derived",
+            "Simulated from `V2_j_initial`.",
+            ""),
+          c("$E_{jt}$",
+            "Exposed individuals: infected, not yet infectious.",
+            "Derived",
+            "Simulated from `E_j_initial`.",
+            ""),
+          c("$I_{1,jt}$",
+            "Symptomatic infectious individuals.",
+            "Derived",
+            "Simulated; at $t = 0$, a binomial draw from `I_j_initial` with probability $\\sigma$.",
+            ""),
+          c("$I_{2,jt}$",
+            "Asymptomatic infectious individuals.",
+            "Derived",
+            "Simulated; at $t = 0$, the rest of `I_j_initial`.",
+            ""),
+          c("$R_{jt}$",
+            "Recovered (immune) individuals.",
+            "Derived",
+            "Simulated from `R_j_initial`.",
+            ""),
+          c("$W_{jt}$",
+            "*V. cholerae* cells in the environmental reservoir of location $j$, a continuous quantity.",
+            "Derived",
+            "Simulated; starts at 0.",
+            ""),
+          c("$b_{jt}$",
+            "Birth rate, per person per day.",
+            "Data",
+            "Constant within each calendar year; $4.8 \\times 10^{-5}$ to $1.27 \\times 10^{-4}$ $\\text{day}^{-1}$.",
+            "[UN World Population Prospects](https://population.un.org/wpp/)"),
+          c("$d_{jt}$",
+            "Background (non-cholera) death rate, per person per day.",
+            "Data",
+            "Constant within each calendar year; $1.26 \\times 10^{-5}$ to $1.51 \\times 10^{-4}$ $\\text{day}^{-1}$.",
+            "[UN World Population Prospects](https://population.un.org/wpp/)"),
+
+          grp("Initial conditions"),
+          c("`prop_V1_initial`",
+            "Proportion of the population in $V_1$ at $t = 0$.",
+            "Sampled",
+            "Beta per location: from the OCV campaigns before the start date in the 13 countries that had them (means from 0.09% in Ethiopia to 18.8% in South Sudan); $\\text{Beta}(0.5, 49.5)$, mean 1%, in the other 27.",
+            "GTFCC OCV request log (`est_initial_V1_V2()`; see [Initial conditions](#initial-conditions))"),
+          c("`prop_V2_initial`",
+            "Proportion in $V_2$ at $t = 0$.",
+            "Sampled",
+            "Beta per location: from the second-round doses before the start date in Nigeria (mean 0.34%) and Zambia (1.55%); $\\text{Beta}(0.5, 99.5)$, mean 0.5%, in the other 38.",
+            "GTFCC OCV request log (`est_initial_V1_V2()`)"),
+          c("`prop_E_initial`",
+            "Proportion in $E$ at $t = 0$.",
+            "Sampled",
+            "Beta per location: back-calculated from the cases reported in the 14 days either side of the start date in 14 countries; the seeding prior $\\text{Beta}(1, 10^5)$ in the 18 countries with no cases then but cases later (quiet starts); and $\\text{Beta}(0.01, 99999.99)$, near zero, in the 8 countries with no observed case in the model window.",
+            "Reported cases (`est_initial_E_I()`)"),
+          c("`prop_I_initial`",
+            "Proportion infected, $I_1$ and $I_2$ together, at $t = 0$.",
+            "Sampled",
+            "As for `prop_E_initial`.",
+            "Reported cases (`est_initial_E_I()`)"),
+          c("`prop_R_initial`",
+            "Proportion in $R$ at $t = 0$.",
+            "Sampled",
+            "Beta per location, with first shape parameter at least 1; means from $1.6 \\times 10^{-5}$ (Botswana) to 0.057 (Somalia).",
+            "WHO annual cases before the start date (`est_initial_R()`)"),
+          c("`prop_S_initial`",
+            "Proportion in $S$ at $t = 0$.",
+            "Derived",
+            "One minus the other five; if they reach 1, it is 0 and they are rescaled to sum to 1. Its Beta prior in `priors_default` is not used. The six proportions become whole numbers of people that sum to the population (largest-remainder rounding).",
+            "`sample_parameters()`"),
+
+          grp("Human-to-human transmission"),
+          c("$\\Lambda_{j,t+1}$",
+            "Human-to-human force of infection: the new infections from human contact in location $j$ on day $t+1$ (Eq. \\@ref(eq:foi-human)).",
+            "Derived",
+            "A binomial draw (Table \\@ref(tab:transitions)).",
+            ""),
+          c("$\\beta_{j0}^{\\text{tot}}$",
+            "Total baseline transmission rate of location $j$.",
+            "Sampled",
+            "Lognormal per location with sdlog 1.17 and median at the default value: $2 \\times 10^{-5}$ (97.5% quantile $2 \\times 10^{-4}$) in 21 countries, and $1.2 \\times 10^{-6}$ to $2.5 \\times 10^{-4}$ in the other 19.",
+            "Weakly informative; the 19 recentred medians come from fits to each country's own surveillance record"),
+          c("$p_\\beta$",
+            "Human-to-human share of $\\beta_{j0}^{\\text{tot}}$.",
+            "Sampled",
+            "$\\text{Beta}(5.48, 10.10)$ per location (mode 0.33, 95% interval 0.14--0.60); default 0.33.",
+            "Weakly informative, with mode one third"),
+          c("$\\beta_{j0}^{\\text{hum}}$",
+            "Baseline human-to-human transmission rate.",
+            "Derived",
+            "$p_\\beta\\,\\beta_{j0}^{\\text{tot}}$.",
+            ""),
+          c("$\\beta_{jt}^{\\text{hum}}$",
+            "Seasonal human-to-human transmission rate (Eq. \\@ref(eq:beta1)), evaluated on the calendar day of the year and multiplied by `beta_jt_multiplier` when the configuration carries one.",
+            "Derived",
+            "",
+            ""),
+          c("$\\max(0,\\ \\beta_{jt}^{\\text{hum}})$",
+            "Human transmission rate in effect. A draw of the seasonal coefficients can take the envelope of Eq. \\@ref(eq:beta1) below zero on some days; the engine then floors the human force of infection at zero, so there is no human-to-human transmission on those days.",
+            "Derived",
+            "The output series `beta_jt_human` and the spatial hazard (Eq. \\@ref(eq:spatial-hazard)) carry the floored rate.",
+            ""),
+          c("$a_1, b_1, a_2, b_2$",
+            "Fourier coefficients of the seasonal envelope (Eq. \\@ref(eq:beta1)): cosine ($a$) and sine ($b$) terms of the annual (1) and semi-annual (2) harmonics, per location.",
+            "Sampled",
+            "Normal, centred on the fitted coefficient, with standard deviation $\\sqrt{2}$ times its standard error; the defaults are the fitted values. Table \\@ref(tab:seasonal-table) gives the fits with their 95% confidence intervals ($\\pm 1.96$ standard errors), not the priors, for the 31 countries with their own fit; the other 9 take the fit of a neighbouring country.",
+            "Fourier fit to weekly reported cases; form after [Altizer et al. 2006](https://doi.org/10.1111/j.1461-0248.2005.00879.x)"),
+          c("$p$",
+            "Period of the seasonal cycle, in days.",
+            "Pinned",
+            "365.",
+            ""),
+          c("$\\alpha_1$",
+            "Exponent on the infectious in the human force of infection (Eq. \\@ref(eq:foi-human)); one value for all locations or one per location.",
+            "Pinned",
+            "0.27 in every location; prior $\\text{Beta}(28.4, 71.6)$ per location when sampled.",
+            "[Glass et al. 2003](https://doi.org/10.1016/S0022-5193(03)00031-6)"),
+          c("$\\alpha_2$",
+            "Exponent on population size in the denominator of the human force of infection: 0 gives density and 1 frequency dependence.",
+            "Pinned",
+            "0.5; prior $\\text{Beta}(6.92, 6.92)$ when sampled.",
+            "[McCallum et al. 2001](https://doi.org/10.1016/S0169-5347(01)02144-9)"),
+          c("`beta_jt_multiplier`",
+            "Optional location-by-day multiplier, of the same shape as $\\psi_{jt}$, applied to both $\\beta_{jt}^{\\text{hum}}$ and $\\beta_{jt}^{\\text{env}}$ after they are built, in every engine mode (for example, to impose a spatial risk map on locations that share parameters). It must be finite and non-negative.",
+            "Pinned",
+            "Absent in the default configuration, which means no change.",
+            ""),
+
+          grp("Environmental transmission"),
+          c("$\\Psi_{j,t+1}$",
+            "Environment-to-human force of infection: the new infections from the environment in location $j$ on day $t+1$ (Eq. \\@ref(eq:foi-environment)).",
+            "Derived",
+            "A binomial draw (Table \\@ref(tab:transitions)).",
+            ""),
+          c("$\\beta_{j0}^{\\text{env}}$",
+            "Baseline environment-to-human transmission rate.",
+            "Derived",
+            "$(1-p_\\beta)\\,\\beta_{j0}^{\\text{tot}}$.",
+            ""),
+          c("$\\beta_{jt}^{\\text{env}}$",
+            "Environment-to-human transmission rate on day $t$ (Eq. \\@ref(eq:beta2)), multiplied by `beta_jt_multiplier` when the configuration carries one.",
+            "Derived",
+            "$\\beta_{j0}^{\\text{env}}\\,\\psi_{jt}/\\bar\\psi_j$.",
+            ""),
+          c("$\\psi_{jt}$",
+            "Environmental suitability for *V. cholerae*, between 0 and 1.",
+            "Data",
+            "Daily series predicted by the suitability model (the `psi_jt` field of a configuration); calibration uses $\\psi^{\\ast}_{jt}$ in its place.",
+            "LSTM suitability model (Eq. \\@ref(eq:psi); see [Modeling environmental suitability](#modeling-environmental-suitability))"),
+          c("$\\bar\\psi_j$",
+            "Mean suitability of location $j$ over the model window, which normalises $\\beta_{jt}^{\\text{env}}$ (Eq. \\@ref(eq:beta2)).",
+            "Derived",
+            "$\\frac{1}{T}\\sum_{t=1}^{T}\\psi_{jt}$ of the series the engine receives; it must be positive.",
+            ""),
+          c("$\\psi^{\\ast}_{jt}$",
+            "Calibrated suitability: the logit-affine, time-shifted and smoothed transform of $\\psi_{jt}$ (Eq. \\@ref(eq:psi-star)), used in place of $\\psi_{jt}$ in Eqs. \\@ref(eq:beta2) and \\@ref(eq:delta).",
+            "Derived",
+            "Applied to every calibration draw by `sample_parameters()`; a configuration passed directly to the engine is run on the series it carries.",
+            ""),
+          c("$a_{\\psi^{\\ast},j}$",
+            "Shape (gain) of the logit-affine map.",
+            "Sampled",
+            "$\\text{Truncnorm}(1, 1, 0, \\infty)$ in every location; default 1.",
+            "Shared prior (Eq. \\@ref(eq:psi-star-priors))"),
+          c("$b_{\\psi^{\\ast},j}$",
+            "Offset of the logit-affine map.",
+            "Sampled",
+            "$\\mathcal{N}(1,\\ 2.5)$, standard deviation 2.5, in every location; default 1.",
+            "Shared prior (Eq. \\@ref(eq:psi-star-priors))"),
+          c("$z_{\\psi^{\\ast},j}$",
+            "Weight of the exponential moving average ($z = 1$: no smoothing).",
+            "Sampled",
+            "$\\text{Beta}(2, 1)$, mode 1, in every location; default 1.",
+            "Shared prior (Eq. \\@ref(eq:psi-star-priors))"),
+          c("$k_{\\psi^{\\ast},j}$",
+            "Time offset of the map, in days.",
+            "Sampled",
+            "$\\text{Truncnorm}(0, 25, -90, 90)$; Mozambique $\\text{Truncnorm}(-5, 20, -90, 90)$; default 0.",
+            "Shared prior (Eq. \\@ref(eq:psi-star-priors)); Mozambique's carried over from an earlier calibration"),
+          c("$\\theta_j$",
+            "Proportion of the population with adequate WASH: it scales both environmental exposure and shedding into $W_{jt}$ by $1-\\theta_j$.",
+            "Sampled",
+            "Beta per location, with its mode at the location's WASH index, the default value (0.47 to 0.91), and a 95% interval of about $\\pm 0.05$ (Figure \\@ref(fig:wash-country)).",
+            "WASH index from [Sikder et al. 2023](https://doi.org/10.1021/acs.est.3c01317)"),
+          c("$\\kappa$",
+            "Half-saturation constant of the environmental dose-response, applied to the per-capita load $W_{jt}/N_{jt}$ (cells per resident).",
+            "Pinned",
+            "$10^6$; prior $\\text{Lognormal}(11.77, 1.82)$, median $1.3 \\times 10^5$, for sensitivity runs.",
+            "Meta-analysis of 13 infectious-dose estimates (see [Infectious dose](#infectious-dose-kappa))"),
+          c("$\\zeta_1$",
+            "*V. cholerae* cells shed into the environment per symptomatic person per day.",
+            "Sampled",
+            "$\\text{Lognormal}(25.65, 2.46)$, median $1.4 \\times 10^{11}$; default $3.29 \\times 10^{8}$.",
+            "Meta-analysis of stool concentrations from 14 sources, e.g. [Nelson et al. 2009](https://doi.org/10.1038/nrmicro2204) (see [Shedding](#sec:shedding))"),
+          c("$\\zeta_{\\text{ratio}}$",
+            "Ratio of symptomatic to asymptomatic shedding, $\\zeta_1/\\zeta_2$.",
+            "Sampled",
+            "$\\text{Lognormal}(4.31, 4.39)$ truncated to $[1, \\infty)$, median about 185; default 184.6.",
+            "Published ratios: [Smith et al. 2026](https://doi.org/10.64898/2026.01.09.26343785), [Nelson et al. 2009](https://doi.org/10.1038/nrmicro2204), [Chao et al. 2011](https://doi.org/10.1073/pnas.1102149108), [Finger et al. 2018](https://doi.org/10.1371/journal.pmed.1002509) (see [Shedding](#sec:shedding))"),
+          c("$\\zeta_2$",
+            "*V. cholerae* cells shed per asymptomatic person per day.",
+            "Derived",
+            "$\\zeta_1/\\zeta_{\\text{ratio}}$; default $1.78 \\times 10^{6}$.",
+            ""),
+          c("$\\delta_{jt}$",
+            "Decay rate of *V. cholerae* in the environment (Eq. \\@ref(eq:delta)).",
+            "Derived",
+            "$1/[\\text{days}_{\\text{short}} + f(\\psi_{jt})(\\text{days}_{\\text{long}} - \\text{days}_{\\text{short}})]$, between $\\delta_{\\text{min}}$ and $\\delta_{\\text{max}}$.",
+            ""),
+          c("$\\delta_{\\text{min}}$",
+            "Slowest decay (longest survival), reached at $\\psi_{jt} = 1$: $1/\\text{days}_{\\text{long}}$.",
+            "Derived",
+            "$0.005$ $\\text{day}^{-1}$ (200 days) in the default configuration.",
+            ""),
+          c("$\\delta_{\\text{max}}$",
+            "Fastest decay (shortest survival), reached at $\\psi_{jt} = 0$: $1/\\text{days}_{\\text{short}}$.",
+            "Derived",
+            "$0.0625$ $\\text{day}^{-1}$ (16 days) in the default configuration.",
+            ""),
+          c("$\\text{days}_{\\text{short}}$",
+            "Survival time of *V. cholerae* at low suitability ($\\psi_{jt} \\to 0$), in days.",
+            "Sampled",
+            "$\\text{Truncnorm}(16, 7, 0.01, 60)$; default 16.",
+            "Centred on single-country calibrations for Mozambique (Eq. \\@ref(eq:decay-priors))"),
+          c("$\\text{days}_{\\text{spread}}$",
+            "Long minus short survival time, in days.",
+            "Sampled",
+            "$\\text{Truncnorm}(180, 95, 1, 365)$; default 184.",
+            "Centred on single-country calibrations for Mozambique (Eq. \\@ref(eq:decay-priors))"),
+          c("$\\text{days}_{\\text{long}}$",
+            "Survival time at high suitability ($\\psi_{jt} \\to 1$), in days.",
+            "Derived",
+            "$\\text{days}_{\\text{short}} + \\text{days}_{\\text{spread}}$; default 200.",
+            ""),
+          c("$s_1, s_2$",
+            "Shape parameters of the Beta CDF $f(\\psi_{jt}) = \\text{pbeta}(\\psi_{jt} \\mid s_1, s_2)$ that maps suitability to survival time.",
+            "Sampled",
+            "$\\text{Truncnorm}(3, 5, 0.1, 10)$ each; defaults 5 and 2.5.",
+            "Weakly informative, nearly flat on $[0.1, 10]$ (Eq. \\@ref(eq:decay-priors))"),
+
+          grp("Natural history and immunity"),
+          c("$\\iota$",
+            "Incubation rate, the reciprocal of the mean incubation period: each day an exposed individual becomes infectious with probability $1 - e^{-\\iota}$.",
+            "Sampled",
+            "$\\text{Lognormal}(-0.337, 0.4)$ $\\text{day}^{-1}$: median 0.71, an incubation period of 1.4 days (95% interval 0.64--3.1 days); default 0.714.",
+            "[Azman et al. 2013](https://doi.org/10.1016/j.jinf.2012.11.013)"),
+          c("$\\sigma$",
+            "Proportion of infections that are symptomatic.",
+            "Sampled",
+            "$\\text{Beta}(3.75, 7.12)$, mean 0.345; default 0.345.",
+            "Studies in Table \\@ref(tab:symptomatic-table)"),
+          c("$\\gamma_1$",
+            "Recovery rate of symptomatic infections, the reciprocal of their shedding duration.",
+            "Sampled",
+            "$\\text{Lognormal}(-2.303, 0.5)$ $\\text{day}^{-1}$: median duration 10 days (95% interval 3.8--26.6 days); default 0.1.",
+            "[Nelson et al. 2009](https://doi.org/10.1038/nrmicro2204); [Harris et al. 2012](https://doi.org/10.1016/S0140-6736(12)60436-X); [Kaper et al. 1995](https://doi.org/10.1128/cmr.8.1.48)"),
+          c("$\\gamma_2$",
+            "Recovery rate of asymptomatic infections.",
+            "Sampled",
+            "$\\text{Lognormal}(-0.693, 0.4)$ $\\text{day}^{-1}$: median duration 2 days (95% interval 0.9--4.4 days); default 0.5.",
+            "[Nelson et al. 2009](https://doi.org/10.1038/nrmicro2204); [Kaper et al. 1995](https://doi.org/10.1128/cmr.8.1.48)"),
+          c("$\\varepsilon$",
+            "Waning rate of immunity after natural infection ($R$ to $S$).",
+            "Sampled",
+            "$\\text{Lognormal}(-7.97, 0.48)$ $\\text{day}^{-1}$: mean $3.9 \\times 10^{-4}$, sd $2.0 \\times 10^{-4}$; default $3 \\times 10^{-4}$.",
+            "[Ali et al. 2011](https://doi.org/10.1093/infdis/jir416); [Clemens et al. 1991](https://www.sciencedirect.com/science/article/pii/0140673691902076)"),
+
+          grp("Vaccination"),
+          c("$\\nu_{jt}$",
+            "OCV doses given per day in location $j$: each request's shipped doses are given from their delivery dates at up to 20,000 a day, and the doses of overlapping requests add up.",
+            "Data",
+            "$\\nu_{1,jt} + \\nu_{2,jt}$; 207.00 million doses in the model window, in 20 countries.",
+            "[GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc) campaign log and [WHO ICG](https://www.who.int/groups/icg) shipments; `est_vaccination_rate()` (see [Estimating vaccination rates](#estimating-vaccination-rates))"),
+          c("$\\nu_{1,jt}$",
+            "First doses per day: first-round doses, and doses without round information.",
+            "Data",
+            "170.09 million in the model window.",
+            "GTFCC campaign rounds and WHO ICG shipments"),
+          c("$\\nu_{2,jt}$",
+            "Second doses per day, given only to $V_1$ and capped at the $V_1$ left after the day's deaths and waning (Table \\@ref(tab:vaccination-terms)).",
+            "Data",
+            "36.91 million in the model window: 32.08 million in 2018--2022 and 4.83 million later (Zambia 2024; Mozambique and the Democratic Republic of the Congo 2026).",
+            "GTFCC campaign rounds"),
+          c("$\\mathcal{V}^{\\text{src}}$",
+            "Compartments eligible for first doses (`nu_jt_sources`).",
+            "Pinned",
+            "$\\{S, E, I_1, I_2, R\\}$.",
+            ""),
+          c("$N^{\\text{src}}_{jt}$",
+            "Population eligible for first doses, $\\sum_{X \\in \\mathcal{V}^{\\text{src}}} X_{jt}$; the engine counts it after the day's births, deaths, waning, recoveries and onsets.",
+            "Derived",
+            "",
+            ""),
+          c("$\\phi_1$",
+            "Effectiveness of one dose: the fraction of first doses that moves its recipient to $V_1$.",
+            "Sampled",
+            "$\\text{Beta}(84.37, 23.48)$, mode 0.788; default 0.788.",
+            "Meta-regression of [Xu et al. 2025](https://doi.org/10.1016/S2214-109X(25)00107-X) (Eq. \\@ref(eq:effectiveness))"),
+          c("$\\phi_2$",
+            "Effectiveness of two doses: the fraction of second doses that moves its recipient from $V_1$ to $V_2$.",
+            "Sampled",
+            "$\\text{Beta}(196.47, 53.70)$, mode 0.788; default 0.788.",
+            "Meta-regression of [Xu et al. 2025](https://doi.org/10.1016/S2214-109X(25)00107-X)"),
+          c("$\\omega_1$",
+            "Waning rate of one-dose protection ($V_1$ to $S$).",
+            "Sampled",
+            "$\\text{Gamma}(23.33, 31{,}693.83)$ $\\text{day}^{-1}$, mode $7.05 \\times 10^{-4}$; default $7.05 \\times 10^{-4}$.",
+            "Meta-regression of [Xu et al. 2025](https://doi.org/10.1016/S2214-109X(25)00107-X)"),
+          c("$\\omega_2$",
+            "Waning rate of two-dose protection ($V_2$ to $S$).",
+            "Sampled",
+            "$\\text{Gamma}(2.69, 4{,}720.84)$ $\\text{day}^{-1}$, mode $3.58 \\times 10^{-4}$; default $3.58 \\times 10^{-4}$.",
+            "Meta-regression of [Xu et al. 2025](https://doi.org/10.1016/S2214-109X(25)00107-X)"),
+
+          grp("Spatial coupling"),
+          c("$\\tau_i$",
+            "Daily probability that a resident of $i$ travels outside it.",
+            "Sampled",
+            "$\\text{Lognormal}(\\log \\tau^{0}_i,\\ \\text{sd}_{\\tau})$ per location, with median $\\tau^{0}_i$, the default value ($5.0 \\times 10^{-5}$ to $7.1 \\times 10^{-4}$); $\\text{sd}_{\\tau} = 0.587$ in the 26 countries with direct evidence and 0.868 in the other 14.",
+            "Overland cross-border travel evidence (`est_overland_tau_prior()`)"),
+          c("$\\pi_{ij}$",
+            "Probability of travelling to $j$ given a departure from $i$; zero for $i = j$, and each row sums to 1.",
+            "Derived",
+            "Gravity model of Eq. \\@ref(eq:gravity), built from $d_{ij}$ and the populations at $t = 0$.",
+            ""),
+          c("$d_{ij}$",
+            "Great-circle (haversine) distance between locations $i$ and $j$, in km.",
+            "Derived",
+            "141 to 6,887 km between the 40 locations.",
+            "Location coordinates (`latitude`, `longitude`)"),
+          c("$\\omega^{\\text{mob}}$",
+            "Gravity-model exponent on destination population (Eq. \\@ref(eq:gravity)).",
+            "Sampled",
+            "$\\text{Gamma}(2.25, 2)$, mode 0.627; default 0.627.",
+            "Gravity fit to the fused origin-destination matrix"),
+          c("$\\gamma^{\\text{mob}}$",
+            "Gravity-model distance-decay exponent (Eq. \\@ref(eq:gravity)).",
+            "Sampled",
+            "$\\text{Gamma}(4.80, 2)$, mode 1.900; default 1.900.",
+            "Gravity fit to the fused origin-destination matrix"),
+
+          grp("Observation"),
+          c("$\\rho$",
+            "Care-seeking probability: the chance that a symptomatic infection is reported as a suspected case.",
+            "Sampled",
+            "$\\text{Beta}(5.38, 7.10)$, mean 0.43; default 0.423.",
+            "[Wiens et al. 2025](https://doi.org/10.1371/journal.pgph.0004483) (Eq. \\@ref(eq:rho))"),
+          c("$\\chi^{\\text{end}}$",
+            "Positive predictive value (PPV) of a suspected case in the endemic regime.",
+            "Sampled",
+            "$\\text{Beta}(5.56, 5.10)$, mean 0.52; default 0.5.",
+            "[Wiens et al. 2023](https://doi.org/10.1371/journal.pmed.1004286) (Eq. \\@ref(eq:chi-priors))"),
+          c("$\\chi^{\\text{epi}}$",
+            "PPV of a suspected case in the epidemic regime.",
+            "Sampled",
+            "$\\text{Beta}(4.97, 1.58)$, mean 0.76; default 0.75.",
+            "[Wiens et al. 2023](https://doi.org/10.1371/journal.pmed.1004286) (Eq. \\@ref(eq:chi-priors))"),
+          c("$\\chi^{\\text{eff}}_{jt}$",
+            "PPV in effect: $\\chi^{\\text{end}}$ while the symptomatic prevalence $I_1/N$ is below $\\eta_j$, and $\\chi^{\\text{epi}}$ otherwise (Eq. \\@ref(eq:chi-eff)).",
+            "Derived",
+            "",
+            ""),
+          c("$\\eta_j$",
+            "Symptomatic prevalence $I_1/N$ at which location $j$ switches from the endemic to the epidemic PPV.",
+            "Sampled",
+            "$\\text{Truncnorm}$ per location, with mean at the default value ($6.7 \\times 10^{-8}$ to $3.2 \\times 10^{-5}$), standard deviation 0.65 times the mean, lower bound one tenth of the mean and upper bound ten times the mean; the nominal cap of 0.01 is never reached.",
+            "Median weekly reported incidence in each country's weeks with reported cases, converted to symptomatic prevalence through the default $\\rho$, $\\chi^{\\text{end}}$ and $\\gamma_1$; 0.7 cases per 100,000 a week ([Zheng et al. 2022](https://doi.org/10.1016/j.ijid.2022.05.039)) in the 11 countries with fewer than 10 such weeks"),
+          c("$l_{\\text{cases}}$",
+            "Delay from symptom onset to report, in days; deaths are reported on the same delay.",
+            "Sampled",
+            "$\\text{Truncnorm}(1, 1.5, 0, 7)$, each draw rounded to whole days; default 0.",
+            "Surveillance reporting practice (Eq. \\@ref(eq:reporting-lag-cases))"),
+          c("$\\rho_{\\text{deaths}}$",
+            "Probability that a true cholera death is reported.",
+            "Pinned",
+            "0.42; prior $\\text{Beta}(36.95, 51.02)$ for sensitivity runs. It cancels from the expected reported deaths (Eq. \\@ref(eq:rho-deaths)).",
+            "Random-effects meta-analysis of [Routh et al. 2017](https://doi.org/10.3201/eid2313.170529), [Shikanga et al. 2009](https://doi.org/10.4269/ajtmh.2009.09-0400) and [Bwire et al. 2013](https://doi.org/10.1371/journal.pntd.0002545)"),
+          c("$\\mu_{jt}$",
+            "Reported case fatality ratio: expected reported deaths per reported suspected case.",
+            "Derived",
+            "Equal to $\\mu^{0}_{jt}$ in a simulation; in calibration, $\\mu^{0}_{jt}$ shifted on the logit scale by $\\xi_j$ and $e_{j,\\text{yr}}$ (Eq. \\@ref(eq:mu-jt)).",
+            "See [Case fatality rate](#case-fatality-rate)"),
+          c("$\\mu^{0}_{jt}$",
+            "Prior centre of $\\mu_{jt}$: the annual centres of the hierarchical GAM (Eq. \\@ref(eq:cfr-gam)), interpolated daily on the logit scale between 1 July anchors (the `mu_jt` field of a configuration).",
+            "Data",
+            "0.13% to 7.5% in the default configuration.",
+            "WHO annual cholera record 1970 onward ([Our World in Data](https://ourworldindata.org/grapher/number-reported-cases-of-cholera), [WHO Weekly Epidemiological Record](https://www.who.int/publications/journals/weekly-epidemiological-record), [WHO Global Cholera and AWD Dashboard](https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/)); `est_CFR_hierarchical()`, `make_mu_jt()`"),
+          c("$p^{\\text{fatal}}_{jt}$",
+            "Probability that a symptomatic onset is fatal, decided at onset; fatal onsets never enter $I_1$.",
+            "Derived",
+            "$\\mu_{jt}\\,\\rho / (\\rho_{\\text{deaths}}\\,\\chi^{\\text{epi}})$ (Eq. \\@ref(eq:p-fatal)); a configuration in which it reaches 1 is refused. Median 2.8% (0.2% to 10%) in the default configuration.",
+            ""),
+          c("$\\xi_j$",
+            "Location offset of $\\text{logit}\\,\\mu_{jt}$.",
+            "Derived",
+            "Prior $\\mathcal{N}(0,\\ \\text{sd}_{\\text{product}}^2 + \\overline{\\text{se}^2_{j}})$ with $\\text{sd}_{\\text{product}} = 0.3$; integrated out of the deaths likelihood for each simulated path, not sampled (Eq. \\@ref(eq:mu-jt)).",
+            "GAM standard errors and the residual error of its centre"),
+          c("$e_{j,\\text{yr}}$",
+            "Calendar-year deviation of $\\text{logit}\\,\\mu_{jt}$, blended across each 1 January.",
+            "Derived",
+            "Prior $\\mathcal{N}(0,\\ 0.70^2)$, and $\\mathcal{N}(\\bar{e}_j,\\ 0.70^2)$ in forecast years; integrated out with $\\xi_j$.",
+            "GAM country-year SD, $\\text{sd}_{\\text{year}}$ (Eq. \\@ref(eq:cfr-gam))"),
+          c("$\\bar{e}_j$",
+            "Forecast shift: the posterior ensemble's weighted mean deviation for the latest observed year, which centres every forecast year.",
+            "Derived",
+            "Computed after calibration; zero during calibration.",
+            "Posterior ensemble"),
+          c("$\\varphi_j$",
+            "Quasi-Poisson dispersion of weekly observed deaths in location $j$.",
+            "Data",
+            "At least 1; estimated from observed weekly deaths and cases, from the observed weeks only when the configuration carries `reported_tier` (Eq. \\@ref(eq:deaths-quasipoisson)).",
+            "Observed surveillance"),
+          c("`reported_cases`, `reported_deaths`",
+            "Observed daily suspected cases and deaths by location, the targets of calibration, with their confidence weights (`reported_cases_weight`, `reported_deaths_weight`; 0.09 to 1) and surveillance tiers (`reported_tier`: 1 observed, 2 reconstructed, 3 imputed).",
+            "Data",
+            "Over the model window, with data up to 22 November 2026; days without data are missing, not zero.",
+            "See [Surveillance reconciliation](#surveillance-reconciliation) on the Data page"),
+
+          grp("Calibration"),
+          c("$\\eta$",
+            "Coarsening exponent of the calibration posterior, $\\eta = \\alpha / n_{\\text{obs}}$ (code name `eta`); not the epidemic threshold $\\eta_j$.",
+            "Derived",
+            "Set by the coarsening strength $\\alpha$ (default 10) and the number of scored observations $n_{\\text{obs}}$ (see [The coarsened posterior](#the-coarsened-posterior)).",
+            "[Bissiri et al. 2016](https://doi.org/10.1111/rssb.12158); [Miller & Dunson 2019](https://doi.org/10.1080/01621459.2018.1469995)")
      )
-)
 
+     stopifnot(all(lengths(rows) == 5L))
+     tbl <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
+     names(tbl) <- c("Parameter", "Description", "Status", "Prior or value", "Source")
 
-kable(tbl)
+     out <- knitr::kable(tbl,
+                         format = "pipe",
+                         escape = FALSE,
+                         row.names = FALSE,
+                         caption = "Parameters of the MOSAIC model by model component, with their status in calibration and their priors or values in the default configuration.")
 
-
-# Parameters added in MOSAIC v1.0 (priors and dynamics introduced in laser-cholera 0.12 and MOSAIC-pkg 0.22-0.30)
-tbl2 <- data.frame(
-     Parameter = c(
-          "$\\nu_{1,jt}$",
-          "$\\nu_{2,jt}$",
-          "$\\mathcal{V}^{\\text{src}}$",
-          "$N^{\\text{src}}_{jt}$",
-          "$\\zeta_{\\text{ratio}}$",
-          "$\\text{days}_{\\text{short}}$",
-          "$\\text{days}_{\\text{long}}$",
-          "$\\text{days}_{\\text{spread}}$",
-          "$s_1, s_2$",
-          "$\\psi^{\\ast}_{jt}$",
-          "$a_{\\psi^{\\ast},j}$",
-          "$b_{\\psi^{\\ast},j}$",
-          "$z_{\\psi^{\\ast},j}$",
-          "$k_{\\psi^{\\ast},j}$",
-          "$\\eta_j$",
-          "$\\chi^{\\text{end}}$",
-          "$\\chi^{\\text{epi}}$",
-          "$\\rho_{\\text{deaths}}$",
-          "$l_{\\text{cases}}$",
-          "$p^{\\text{fatal}}_{jt}$",
-          "$\\mu^{0}_{jt}$",
-          "$\\xi_j$",
-          "$e_{j,\\text{yr}}$",
-          "$\\bar{e}_j$",
-          "$\\varphi_j$",
-          "$\\eta$"
-     ),
-     Description = c(
-          "First-dose vaccination rate (deterministic delivery) in destination $j$ at time $t$: first-round doses and doses without round information.",
-          "Second-dose vaccination rate in destination $j$ at time $t$; restricted to existing $V_1$ recipients and capped at the $V_1$ stock. Zero from 2023 onward, when no request has a second round.",
-          "Set of compartments eligible for first-dose vaccination (subset of $\\{S, E, I_1, I_2, R\\}$).",
-          "Total population eligible for first-dose vaccination on day $t$: $\\sum_{X \\in \\mathcal{V}^{\\text{src}}} X_{jt}$.",
-          "Symptomatic-to-asymptomatic shedding ratio $\\zeta_1/\\zeta_2$.",
-          "Survival time of *V. cholerae* at low environmental suitability ($\\psi_{jt}\\!\\to\\!0$).",
-          "Survival time at high environmental suitability ($\\psi_{jt}\\!\\to\\!1$). Derived as $\\text{days}_{\\text{short}} + \\text{days}_{\\text{spread}}$.",
-          "Algebraic spread between minimum and maximum *V. cholerae* survival time.",
-          "Shape parameters of the cumulative Beta transformation $f(\\psi_{jt}) = \\text{pbeta}(\\psi_{jt}\\mid s_1, s_2)$ for the decay rate.",
-          "Calibrated (EWMA-smoothed, logit-affine, time-shifted) environmental suitability used in the FOI and decay rate (see the *Calibration of suitability to surveillance* subsection).",
-          "Per-country shape/gain parameter for the $\\psi \\to \\psi^{\\ast}$ logit calibration.",
-          "Per-country scale/offset parameter for the $\\psi \\to \\psi^{\\ast}$ logit calibration.",
-          "Per-country EWMA smoothing weight ($z = 1$: no smoothing).",
-          "Per-country time offset in days for the $\\psi \\to \\psi^{\\ast}$ calibration.",
-          "Per-country daily symptomatic-prevalence threshold for the epidemic regime (Isym/N).",
-          "Positive predictive value of a suspected cholera case during endemic periods.",
-          "Positive predictive value of a suspected cholera case during epidemic periods.",
-          "Probability that a true cholera death is captured by surveillance.",
-          "Reporting lag in days from symptom onset to case reporting; deaths are reported on the same lag.",
-          "Probability that a symptomatic onset is fatal (decided at onset; fatal onsets never enter $I_1$).",
-          "Prior centre of the reported CFR (`config$mu_jt`): WHO-annual GAM centres interpolated on the logit scale between 1 July anchors.",
-          "Location offset of the reported CFR on the logit scale; integrated out of the deaths likelihood.",
-          "Calendar-year deviation of the reported CFR on the logit scale, blended across each 1 January; integrated out of the deaths likelihood.",
-          "Forecast shift: the ensemble's weighted mean deviation for the latest observed year, which centres every forecast year.",
-          "Quasi-Poisson dispersion of weekly observed deaths in location $j$.",
-          "Coarsening exponent of the calibration posterior, $\\eta = \\alpha / n_{\\text{obs}}$ (code name `eta`); not the epidemic threshold $\\eta_j$. See the calibration chapter."
-     ),
-     Distribution = c(
-          "Shipped doses of first rounds, of requests without round records and of WHO-only shipments (GTFCC and WHO ICG campaign data): 51.9M in 2018--2022.",
-          "Shipped doses of second rounds, split by the doses administered in each round (GTFCC Round events): 32.1M in 2018--2022, $0$ from 2023.",
-          "Default: $\\{S, E, I_1, I_2, R\\}$.",
-          "Computed.",
-          "$\\text{Lognormal}(4.31, 4.39)$ truncated to $[1, \\infty)$",
-          "$\\text{Truncnorm}(16, 7, 0.01, 60)$",
-          "Derived.",
-          "$\\text{Truncnorm}(180, 95, 1, 365)$",
-          "$\\text{Truncnorm}(3, 5, 0.1, 10)$ each",
-          "Computed (Eq. \\@ref(eq:psi-star)).",
-          "$\\text{Truncnorm}(1, 1, 0, \\infty)$",
-          "$\\mathcal{N}(1, 2.5)$",
-          "$\\text{Beta}(2, 1)$",
-          "$\\text{Truncnorm}(0, 25, -90, 90)$; Mozambique $\\text{Truncnorm}(-5, 20, -90, 90)$",
-          "$\\text{Truncnorm}$ per country, capped at 0.01.",
-          "$\\text{Beta}(5.56, 5.10)$",
-          "$\\text{Beta}(4.97, 1.58)$",
-          "Pinned at 0.42; prior $\\text{Beta}(36.95, 51.02)$ retained for sensitivity runs.",
-          "$\\text{Truncnorm}(1, 1.5, 0, 7)$ days",
-          "Derived: $\\mu_{jt}\\,\\rho / (\\rho_{\\text{deaths}}\\,\\chi^{\\text{epi}})$ (Eq. \\@ref(eq:p-fatal)).",
-          "Computed (Eq. \\@ref(eq:cfr-gam)).",
-          "$\\mathcal{N}(0,\\ \\text{sd}_{\\text{product}}^2 + \\overline{\\text{se}^2_{j}})$, $\\text{sd}_{\\text{product}} = 0.3$",
-          "$\\mathcal{N}(0,\\ 0.70^2)$; forecast years $\\mathcal{N}(\\bar{e}_j,\\ 0.70^2)$",
-          "Computed after calibration.",
-          "Estimated from observed weekly deaths and cases (observed weeks only when the configuration carries `reported_tier`); $\\ge 1$.",
-          "Set by the coarsening strength $\\alpha$ (default 10) and the number of scored observations $n_{\\text{obs}}$."
-     ),
-     Source = c(
-          "[GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc) and [WHO ICG](https://www.who.int/groups/icg/cholera) shipments; `est_vaccination_rate()`.",
-          "[GTFCC OCV Dashboard](https://apps.epicentre-msf.org/public/app/gtfcc) campaign rounds; `est_vaccination_rate()`.",
-          "laser-cholera issue #42.",
-          "Computed from compartment populations.",
-          "Literature meta-analysis (Smith 2026, Nelson 2009, Chao 2011, Finger 2018, etc.)",
-          "Literature anchor; staged calibration.",
-          "Algebraic.",
-          "Literature anchor; staged calibration.",
-          "Bayesian regularisation (v0.26).",
-          "Computed (per-country logit calibration).",
-          "Per-country posterior (calibration).",
-          "Per-country posterior (calibration).",
-          "Per-country posterior; Beta(2,1) tightening from v0.28.5.",
-          "Per-country posterior (calibration).",
-          "Per-country historical median epidemic prevalence.",
-          "[Wiens et al. 2023](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1004286)",
-          "[Wiens et al. 2023](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1004286)",
-          "SSA random-effects meta-analysis: Routh 2017, Shikanga 2009, Bwire 2013.",
-          "Surveillance reporting practice.",
-          "Engine (MOSAIC-pkg v0.96.0).",
-          "`est_CFR_hierarchical()`, `make_mu_jt()`.",
-          "`priors_default` `mu_jt` block.",
-          "GAM country-year SD (`priors_default` `mu_jt$sd_year`).",
-          "Posterior ensemble (MOSAIC-pkg v0.99.0).",
-          "Observed surveillance.",
-          "[Bissiri et al. 2016](https://doi.org/10.1111/rssb.12158); [Miller & Dunson 2019](https://doi.org/10.1080/01621459.2018.1469995)"
-     ),
-     stringsAsFactors = FALSE
-)
-
-kable(tbl2, caption = "Parameters added or substantially reparameterised in MOSAIC v1.0.")
+     # Relative column widths, which pandoc reads from the dashes of the header rule.
+     rule <- grep("^[|][-:|]+[|]$", out)[1]
+     out[rule] <- paste0("|", paste0(":", strrep("-", c(15, 23, 10, 32, 20)), collapse = "|"), "|")
+     out
+})
 
 ```
 
-
+```{=latex}
+\endgroup
+```
 
 
 <div id="transitions-table"></div>
 ## Table of stochastic transitions
 
+Table \@ref(tab:transitions) lists the random draws of one day of the engine by compartment, in the order in which the engine makes them within each block, for the production mode, `rng`. Compartments hold whole numbers of people, and the reservoir $W_{jt}$ holds a continuous number of cells. The engine updates the compartments in a fixed sequence (susceptible, exposed, recovered, infectious and vaccinated, then the two infection draws and the environment), and each binomial draw is made on what the day's earlier draws have left. Background deaths come first in every human compartment: *surviving* $X$ is $X_{jt}$ less the day's background deaths in $X$, and the *progressing* exposed are drawn from the surviving $E$. Vaccination follows the day's births, deaths, waning, recoveries and onsets, and in its rows $S$, $E$, $I_1$, $I_2$, $R$ and $N^{\text{src}}_{jt}$ are the counts at that point ($N^{\text{src}}_{jt}$ is floored at 1 in the division). The day's first doses $\text{doses}^{(1)}_{j,t}$ are $\text{round}(\nu_{1,jt})$, capped at $N^{\text{src}}_{jt}$; each eligible compartment's share of them is rounded separately, and the shares are not rescaled to sum to $\text{doses}^{(1)}_{j,t}$. The two infection draws act on the susceptibles left after vaccination, the environmental draw on those left after the human-to-human one, while births, both forces of infection and the environment use the counts at the start of the day ($N_{jt}$, $I_{1,jt}$, $I_{2,jt}$ and $W_{jt}$). At $t = 0$ the initial infected are split between $I_1$ and $I_2$ by a binomial draw with probability $\sigma$.
+
+```{=latex}
+\begingroup\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}
+```
+
 ```{r transitions, echo=FALSE, message=FALSE, warning=FALSE}
 
-tbl <- data.frame(
-     "Term" = c(
-          "**$\\mathbf{S}$ (susceptible)**",
-          "$+ b_{jt} N_{jt}$",
-          "$+ \\varepsilon R_{jt}$",
-          "$+ \\omega_1 V_{1,jt}$",
-          "$+ \\omega_2 V_{2,jt}$",
-          "$- \\phi_1 \\nu_{1,jt} S_{jt} / N^{\\text{src}}_{jt}$",
-          "$- \\Lambda_{j,t+1}$",
-          "$- \\Psi_{j,t+1}$",
-          "$- d_{jt} S_{jt}$",
-          "**$\\mathbf{V_1}$ (one-dose OCV)**",
-          "$+ \\phi_1 \\nu_{1,jt}$",
-          "$- \\phi_2 \\nu_{2,jt}$",
-          "$- \\omega_1 V_{1,jt}$",
-          "$- d_{jt} V_{1,jt}$",
-          "**$\\mathbf{V_2}$ (two-dose OCV)**",
-          "$+ \\phi_2 \\nu_{2,jt}$",
-          "$- \\omega_2 V_{2,jt}$",
-          "$- d_{jt} V_{2,jt}$",
-          "**$\\mathbf{E}$ (exposed)**",
-          "$+ \\Lambda_{j,t+1} + \\Psi_{j,t+1}$",
-          "$- \\phi_1 \\nu_{1,jt} E_{jt} / N^{\\text{src}}_{jt}$",
-          "$- \\iota E_{jt}$",
-          "$- d_{jt} E_{jt}$",
-          "**$\\mathbf{I_1}$ (symptomatic)**",
-          "$+ \\sigma\\,\\iota\\,E_{jt}$",
-          "$- p^{\\text{fatal}}_{jt}\\,\\sigma\\,\\iota\\,E_{jt}$",
-          "$- \\phi_1 \\nu_{1,jt} I_{1,jt} / N^{\\text{src}}_{jt}$",
-          "$- \\gamma_1 I_{1,jt}$",
-          "$- d_{jt} I_{1,jt}$",
-          "**$\\mathbf{I_2}$ (asymptomatic)**",
-          "$+ (1-\\sigma)\\,\\iota\\,E_{jt}$",
-          "$- \\phi_1 \\nu_{1,jt} I_{2,jt} / N^{\\text{src}}_{jt}$",
-          "$- \\gamma_2 I_{2,jt}$",
-          "$- d_{jt} I_{2,jt}$",
-          "**$\\mathbf{W}$ (environment)**",
-          "$+ \\zeta_1 I_{1,jt}$",
-          "$+ \\zeta_2 I_{2,jt}$",
-          "$- \\delta_{jt} W_{jt}$",
-          "**$\\mathbf{R}$ (recovered)**",
-          "$+ \\gamma_1 I_{1,jt}$",
-          "$+ \\gamma_2 I_{2,jt}$",
-          "$- \\phi_1 \\nu_{1,jt} R_{jt} / N^{\\text{src}}_{jt}$",
-          "$- \\varepsilon R_{jt}$",
-          "$- d_{jt} R_{jt}$"
-     ),
-     Description = c(
-          "",
-          "New individuals entering the susceptible class from births.",
-          "Loss of immunity for recovered individuals.",
-          "Waning of one-dose vaccine immunity (return to $S$).",
-          "Waning of two-dose vaccine immunity (return to $S$).",
-          "Effective first doses leaving $S$ for $V_1$.",
-          "Human-to-human force of infection on the susceptible class.",
-          "Environment-to-human force of infection on the susceptible class.",
-          "Background death among susceptible individuals.",
-          "",
-          "Effective first doses entering $V_1$ from all source compartments.",
-          "Effective second doses leaving $V_1$ for $V_2$.",
-          "Waning of one-dose vaccine immunity (return to $S$).",
-          "Background death among one-dose vaccinated individuals.",
-          "",
-          "Effective second doses entering $V_2$ from $V_1$.",
-          "Waning of two-dose vaccine immunity (return to $S$).",
-          "Background death among two-dose vaccinated individuals.",
-          "",
-          "Total force of infection on the susceptible class entering the exposed class.",
-          "Effective first doses leaving $E$ for $V_1$.",
-          "Progression of exposed individuals to the infectious class.",
-          "Background death among exposed individuals.",
-          "",
-          "Exposed individuals progressing to symptomatic infection.",
-          "Fatal symptomatic onsets: cholera deaths decided at onset, which never enter $I_1$ (see the *Case fatality rate* subsection).",
-          "Effective first doses leaving $I_1$ for $V_1$.",
-          "Recovery from symptomatic infection.",
-          "Background death among individuals with symptomatic infection.",
-          "",
-          "Exposed individuals progressing to asymptomatic infection.",
-          "Effective first doses leaving $I_2$ for $V_1$.",
-          "Recovery from asymptomatic infection.",
-          "Background death among individuals with asymptomatic infection.",
-          "",
-          "Cells shed into the environment by symptomatic individuals.",
-          "Cells shed into the environment by asymptomatic individuals.",
-          "Decay of viable *V. cholerae* in the environment.",
-          "",
-          "Recovery of individuals with symptomatic infection.",
-          "Recovery of individuals with asymptomatic infection.",
-          "Effective first doses leaving $R$ for $V_1$.",
-          "Loss of immunity for recovered individuals.",
-          "Background death among recovered individuals."
-     ),
-     "Stochastic Transition" = c(
-          "",
-          "$\\text{Pois}\\big( N_{jt}b_{jt} \\big)$",
-          "$\\text{Binom}\\big( R_{jt},\\; 1 - \\exp(-\\varepsilon) \\big)$",
-          "$\\text{Binom}\\big( V_{1,jt},\\; 1 - \\exp(-\\omega_1) \\big)$",
-          "$\\text{Binom}\\big( V_{2,jt},\\; 1 - \\exp(-\\omega_2) \\big)$",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\cdot S_{jt} / N^{\\text{src}}_{jt} \\big)$",
-          # Updated lambda term for susceptible:
-          "$\\text{Binom}\\Big((1-\\tau_{j})S_{jt},\\ 1 - \\exp\\big({-\\beta_{jt}^{\\text{hum}} ((1-\\tau_{j})(I_{1,jt}+I_{2,jt}) + \\sum_{\\forall i \\not= j} (\\pi_{ij}\\tau_i(I_{1,it}+I_{2,it})))^{\\alpha_1} / N_{jt}^{\\alpha_2}}\\big)\\Big)$",
-          # Updated psi term for susceptible:
-          "$\\text{Binom}\\Big((1-\\tau_{j})S_{jt},\\ 1 - \\exp\\big({-\\beta_{jt}^{\\text{env}} (1-\\theta_j) (W_{jt}/N_{jt}) / (\\kappa+W_{jt}/N_{jt})}\\big)\\Big)$",
-          "$\\text{Binom}\\big( S_{jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\big)$",
-          "$\\text{round}\\!\\big( \\phi_2 \\nu_{2,jt} \\big)$",
-          "$\\text{Binom}\\big( V_{1,jt},\\; 1 - \\exp(-\\omega_1) \\big)$",
-          "$\\text{Binom}\\big( V_{1,jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$\\text{round}\\!\\big( \\phi_2 \\nu_{2,jt} \\big)$",
-          "$\\text{Binom}\\big( V_{2,jt},\\; 1 - \\exp(-\\omega_2) \\big)$",
-          "$\\text{Binom}\\big( V_{2,jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$\\Lambda_{j,t+1} + \\Psi_{j,t+1}$",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\cdot E_{jt} / N^{\\text{src}}_{jt} \\big)$",
-          "$\\text{Binom}\\big( E_{jt},\\; 1 - \\exp(-\\iota) \\big)$",
-          "$\\text{Binom}\\big( E_{jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$\\text{Binom}\\big( \\sigma E_{jt},\\; 1 - \\exp(-\\iota) \\big)$",
-          "$\\text{Binom}\\big( \\text{symptomatic onsets},\\; p^{\\text{fatal}}_{jt} \\big)$",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\cdot I_{1,jt} / N^{\\text{src}}_{jt} \\big)$",
-          "$\\text{Binom}\\big( I_{1,jt},\\; 1 - \\exp(-\\gamma_1) \\big)$",
-          "$\\text{Binom}\\big( I_{1,jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$\\text{Binom}\\big( (1-\\sigma) E_{jt},\\; 1 - \\exp(-\\iota) \\big)$",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\cdot I_{2,jt} / N^{\\text{src}}_{jt} \\big)$",
-          "$\\text{Binom}\\big( I_{2,jt},\\; 1 - \\exp(-\\gamma_2) \\big)$",
-          "$\\text{Binom}\\big( I_{2,jt},\\; 1 - \\exp(-d_{jt}) \\big)$",
-          "",
-          "$(1-\\theta_j)\\,\\text{Pois}\\big( \\zeta_1 I_{1,jt} \\big)$",
-          "$(1-\\theta_j)\\,\\text{Pois}\\big( \\zeta_2 I_{2,jt} \\big)$",
-          "$\\text{Pois}\\big( \\delta_{jt} W_{jt} \\big)$",
-          "",
-          "$\\text{Binom}\\big( I_{1,jt},\\; 1 - \\exp(-\\gamma_1) \\big)$",
-          "$\\text{Binom}\\big( I_{2,jt},\\; 1 - \\exp(-\\gamma_2) \\big)$",
-          "$\\text{round}\\!\\big( \\phi_1 \\nu_{1,jt} \\cdot R_{jt} / N^{\\text{src}}_{jt} \\big)$",
-          "$\\text{Binom}\\big( R_{jt},\\; 1 - \\exp(-\\varepsilon) \\big)$",
-          "$\\text{Binom}\\big( R_{jt},\\; 1 - \\exp(-d_{jt}) \\big)$"
-     )
-)
+local({
 
-knitr::kable(tbl)
+     hdr <- function(label) c(paste0("**", label, "**"), "", "")
+
+     rows <- list(
+
+          hdr("Susceptible, $S$"),
+          c("$- d_{jt} S_{jt}$",
+            "Background deaths, drawn first.",
+            "$\\text{Binom}\\big(S_{jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$+ b_{jt} N_{jt}$",
+            "Births.",
+            "$\\text{Pois}\\big(b_{jt} N_{jt}\\big)$"),
+          c("$+ \\varepsilon R_{jt}$",
+            "Waning of natural immunity, from $R$.",
+            "$\\text{Binom}\\big(\\text{surviving } R,\\ 1 - e^{-\\varepsilon}\\big)$"),
+          c("$+ \\omega_1 V_{1,jt}$",
+            "Waning of one-dose protection, from $V_1$.",
+            "$\\text{Binom}\\big(\\text{surviving } V_1,\\ 1 - e^{-\\omega_1}\\big)$"),
+          c("$+ \\omega_2 V_{2,jt}$",
+            "Waning of two-dose protection, from $V_2$.",
+            "$\\text{Binom}\\big(\\text{surviving } V_2,\\ 1 - e^{-\\omega_2}\\big)$"),
+          c("$- \\phi_1 \\nu_{1,jt} S_{jt} / N^{\\text{src}}_{jt}$",
+            "Effective first doses, to $V_1$.",
+            "$\\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, S / N^{\\text{src}}_{jt})\\big)$"),
+          c("$- \\Lambda_{j,t+1}$",
+            "Human-to-human infections, to $E$, among the susceptibles who stay in $j$, after births, deaths, waning and vaccination. A negative rate (a seasonal envelope below zero) counts as zero.",
+            "$\\text{Binom}\\Big(\\text{round}\\big[(1-\\tau_j) S\\big],\\ 1 - \\exp\\big(-\\max(0, \\beta_{jt}^{\\text{hum}})\\, \\big[(1-\\tau_j)(I_{1,jt}+I_{2,jt}) + \\sum_{\\forall i \\neq j} \\pi_{ij} \\tau_i (I_{1,it}+I_{2,it})\\big]^{\\alpha_1} / N_{jt}^{\\alpha_2}\\big)\\Big)$"),
+          c("$- \\Psi_{j,t+1}$",
+            "Environment-to-human infections, to $E$, among the susceptibles left after the human-to-human infections. In the per-capita load $W_{jt}/N_{jt}$, $N_{jt}$ is floored at 1.",
+            "$\\text{Binom}\\Big(\\text{round}\\big[(1-\\tau_j) S\\big],\\ 1 - \\exp\\big(-\\beta_{jt}^{\\text{env}} (1-\\theta_j)\\, \\frac{W_{jt}/N_{jt}}{\\kappa + W_{jt}/N_{jt}}\\big)\\Big)$"),
+
+          hdr("One-dose vaccinated, $V_1$"),
+          c("$- d_{jt} V_{1,jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(V_{1,jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\omega_1 V_{1,jt}$",
+            "Waning, to $S$.",
+            "$\\text{Binom}\\big(\\text{surviving } V_1,\\ 1 - e^{-\\omega_1}\\big)$"),
+          c("$- \\phi_2 \\nu_{2,jt}$",
+            "Effective second doses, to $V_2$, given before the day's first doses. The day's second doses $\\text{doses}^{(2)}_{j,t}$ are $\\text{round}(\\nu_{2,jt})$, capped at the $V_1$ left after deaths and waning; the recipients of ineffective doses stay in $V_1$.",
+            "$\\text{round}\\big(\\phi_2\\, \\text{doses}^{(2)}_{j,t}\\big)$"),
+          c("$+ \\phi_1 \\nu_{1,jt}$",
+            "Effective first doses from the eligible compartments $\\mathcal{V}^{\\text{src}}$: the sum of the first-dose rows of the $S$, $E$, $I_1$, $I_2$ and $R$ blocks.",
+            "$\\sum_{X \\in \\mathcal{V}^{\\text{src}}} \\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, X / N^{\\text{src}}_{jt})\\big)$"),
+
+          hdr("Two-dose vaccinated, $V_2$"),
+          c("$- d_{jt} V_{2,jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(V_{2,jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\omega_2 V_{2,jt}$",
+            "Waning, to $S$.",
+            "$\\text{Binom}\\big(\\text{surviving } V_2,\\ 1 - e^{-\\omega_2}\\big)$"),
+          c("$+ \\phi_2 \\nu_{2,jt}$",
+            "Effective second doses, from $V_1$.",
+            "$\\text{round}\\big(\\phi_2\\, \\text{doses}^{(2)}_{j,t}\\big)$"),
+
+          hdr("Exposed, $E$"),
+          c("$- d_{jt} E_{jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(E_{jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\iota E_{jt}$",
+            "Progression to infectiousness: the progressing exposed, split between $I_1$ and $I_2$ below.",
+            "$\\text{Binom}\\big(\\text{surviving } E,\\ 1 - e^{-\\iota}\\big)$"),
+          c("$- \\phi_1 \\nu_{1,jt} E_{jt} / N^{\\text{src}}_{jt}$",
+            "Effective first doses, to $V_1$.",
+            "$\\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, E / N^{\\text{src}}_{jt})\\big)$"),
+          c("$+ \\Lambda_{j,t+1} + \\Psi_{j,t+1}$",
+            "New infections, from the two infection draws of the $S$ block.",
+            "$\\Lambda_{j,t+1} + \\Psi_{j,t+1}$"),
+
+          hdr("Symptomatic, $I_1$"),
+          c("$- d_{jt} I_{1,jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(I_{1,jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\gamma_1 I_{1,jt}$",
+            "Recovery, to $R$.",
+            "$\\text{Binom}\\big(\\text{surviving } I_1,\\ 1 - e^{-\\gamma_1}\\big)$"),
+          c("$+ \\sigma\\,\\iota\\,E_{jt}$",
+            "Symptomatic onsets: each progressing individual is symptomatic with probability $\\sigma$.",
+            "$\\text{Binom}\\big(\\text{progressing } E,\\ \\sigma\\big)$"),
+          c("$- p^{\\text{fatal}}_{jt}\\,\\sigma\\,\\iota\\,E_{jt}$",
+            "Fatal onsets: true cholera deaths, decided at onset, which never enter $I_1$ (see [Case fatality rate](#case-fatality-rate)).",
+            "$\\text{Binom}\\big(\\text{symptomatic onsets},\\ p^{\\text{fatal}}_{jt}\\big)$"),
+          c("$- \\phi_1 \\nu_{1,jt} I_{1,jt} / N^{\\text{src}}_{jt}$",
+            "Effective first doses, to $V_1$.",
+            "$\\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, I_1 / N^{\\text{src}}_{jt})\\big)$"),
+
+          hdr("Asymptomatic, $I_2$"),
+          c("$- d_{jt} I_{2,jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(I_{2,jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\gamma_2 I_{2,jt}$",
+            "Recovery, to $R$.",
+            "$\\text{Binom}\\big(\\text{surviving } I_2,\\ 1 - e^{-\\gamma_2}\\big)$"),
+          c("$+ (1-\\sigma)\\,\\iota\\,E_{jt}$",
+            "Asymptomatic onsets: the progressing individuals who are not symptomatic.",
+            "$\\text{progressing } E - \\text{symptomatic onsets}$"),
+          c("$- \\phi_1 \\nu_{1,jt} I_{2,jt} / N^{\\text{src}}_{jt}$",
+            "Effective first doses, to $V_1$.",
+            "$\\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, I_2 / N^{\\text{src}}_{jt})\\big)$"),
+
+          hdr("Recovered, $R$"),
+          c("$- d_{jt} R_{jt}$",
+            "Background deaths.",
+            "$\\text{Binom}\\big(R_{jt},\\ 1 - e^{-d_{jt}}\\big)$"),
+          c("$- \\varepsilon R_{jt}$",
+            "Waning of natural immunity, to $S$.",
+            "$\\text{Binom}\\big(\\text{surviving } R,\\ 1 - e^{-\\varepsilon}\\big)$"),
+          c("$+ \\gamma_1 I_{1,jt}$",
+            "Recoveries from $I_1$.",
+            "$\\text{Binom}\\big(\\text{surviving } I_1,\\ 1 - e^{-\\gamma_1}\\big)$"),
+          c("$+ \\gamma_2 I_{2,jt}$",
+            "Recoveries from $I_2$.",
+            "$\\text{Binom}\\big(\\text{surviving } I_2,\\ 1 - e^{-\\gamma_2}\\big)$"),
+          c("$- \\phi_1 \\nu_{1,jt} R_{jt} / N^{\\text{src}}_{jt}$",
+            "Effective first doses, to $V_1$.",
+            "$\\text{round}\\big(\\phi_1\\, \\text{round}(\\text{doses}^{(1)}_{j,t}\\, R / N^{\\text{src}}_{jt})\\big)$"),
+
+          hdr("Environment, $W$"),
+          c("$- \\delta_{jt} W_{jt}$",
+            "Decay of *V. cholerae*, drawn first and capped at the reservoir.",
+            "$\\min\\big(\\text{Pois}(\\delta_{jt} W_{jt}),\\ W_{jt}\\big)$"),
+          c("$+ (1-\\theta_j)\\,\\zeta_1 I_{1,jt}$",
+            "Cells shed by symptomatic infections, reduced by WASH.",
+            "$(1-\\theta_j)\\,\\text{Pois}\\big(\\zeta_1 I_{1,jt}\\big)$"),
+          c("$+ (1-\\theta_j)\\,\\zeta_2 I_{2,jt}$",
+            "Cells shed by asymptomatic infections, reduced by WASH.",
+            "$(1-\\theta_j)\\,\\text{Pois}\\big(\\zeta_2 I_{2,jt}\\big)$"),
+
+          hdr("Observation"),
+          c("$\\text{reported cases}_{j,t+1}$",
+            "Reported suspected cases (Eq. \\@ref(eq:reported-cases)): the symptomatic onsets drawn from $E_{j,t-l_{\\text{cases}}}$, fatal ones included, each reported with probability $\\rho$ and grossed up by the PPV $\\chi^{\\text{eff}}$ in effect on the day those onsets enter $I_1$.",
+            "$\\text{round}\\big[\\text{Binom}($symptomatic onsets from $E_{j,t-l_{\\text{cases}}},\\ \\rho) / \\chi^{\\text{eff}}\\big]$"),
+          c("$\\text{reported deaths}_{j,t+1}$",
+            "Reported cholera deaths (Eq. \\@ref(eq:reported-deaths)): the fatal onsets among the same onsets, each reported with probability $\\rho_{\\text{deaths}}$.",
+            "$\\text{Binom}\\big($fatal onsets from $E_{j,t-l_{\\text{cases}}},\\ \\rho_{\\text{deaths}}\\big)$")
+     )
+
+     stopifnot(all(lengths(rows) == 3L))
+     tbl <- data.frame(do.call(rbind, rows), stringsAsFactors = FALSE, check.names = FALSE)
+     names(tbl) <- c("Term", "Description", "Stochastic transition")
+
+     out <- knitr::kable(tbl,
+                         format = "pipe",
+                         escape = FALSE,
+                         row.names = FALSE,
+                         caption = "Stochastic transitions of one day of the engine by compartment, followed by the observation draws.")
+
+     # Relative column widths, which pandoc reads from the dashes of the header rule.
+     rule <- grep("^[|][-:|]+[|]$", out)[1]
+     out[rule] <- paste0("|", paste0(":", strrep("-", c(22, 28, 50)), collapse = "|"), "|")
+     out
+})
 
 ```
+
+```{=latex}
+\endgroup
+```
+
+In the `expected` mode (see [Engine modes](#engine-modes)), every binomial and Poisson draw of Table \@ref(tab:transitions) is replaced by its mean (the number of trials times the probability, or the Poisson rate), and the roundings are skipped: those of births, of $(1-\tau_j)S$ in the two infection draws, of the dose counts and their shares, and of the reported cases. This gives the deterministic mean-field version of the model, on which the seed has no effect; at low counts it is biased upward relative to the mean of the stochastic model. The `replay` mode, which exists only to verify the engine against laser-cholera draw for draw, keeps that engine's deterministic symptomatic splits, its daily death hazard on $I_1$ and its raw-$W_{jt}$ dose-response.
 
 <div id="vaccination-table"></div>
 ## Table of vaccination model terms
 
-| Term | Population | Dynamics | Notes |
-| ---- | ---------- | -------- | ----- |
-| $V_{1,j,t}$ | Effectively-vaccinated one-dose recipients | $V_{1,j,t+1} = V_{1,jt} + \phi_1\nu_{1,jt} - \phi_2\nu_{2,jt} - \omega_1 V_{1,jt} - d_{jt}V_{1,jt}$ | + Effective first doses from $\mathcal{V}^{\text{src}}$. <br> $-$ Effective second doses (move to $V_2$). <br> $-$ Waning (move to $S$). <br> $-$ Background mortality. <br> Not subject to forces of infection. |
-| $V_{2,j,t}$ | Effectively-vaccinated two-dose recipients | $V_{2,j,t+1} = V_{2,jt} + \phi_2\nu_{2,jt} - \omega_2 V_{2,jt} - d_{jt}V_{2,jt}$ | + Effective second doses (from $V_1$). <br> $-$ Waning (move to $S$). <br> $-$ Background mortality. <br> Not subject to forces of infection. |
-| $\text{doses}^{(1)}_{j,t}$ | Total first doses delivered on day $t$ | $\text{doses}^{(1)}_{j,t} = \nu_{1,jt}$ | Tracking-only patch counter; sum across $t$ approximates the reported OCV-campaign total. |
-| $\text{doses}^{(2)}_{j,t}$ | Total second doses delivered on day $t$ | $\text{doses}^{(2)}_{j,t} = \nu_{2,jt}$ | Tracking-only patch counter; capped at the current $V_1$ population. |
+```{=latex}
+\begingroup\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}
+```
 
-In the simplified SVEIWRS structure introduced in laser-cholera 0.12, only the *effective* fraction of each delivered dose enters $V_1$ or $V_2$; ineffective doses are returned (notionally) to the source compartment without changing anyone's compartment membership. Total dose counts on day $t$ are tracked separately as $\text{doses}^{(1)}_{j,t}$ and $\text{doses}^{(2)}_{j,t}$ for comparison with reported OCV-campaign data; these counters are stored as patch-level vectors of length $T_{\text{total}}$ and are not used in the model dynamics.
+```{r vaccination-terms, echo=FALSE, message=FALSE, warning=FALSE}
+
+local({
+
+     rows <- list(
+          c("$V_{1,jt}$",
+            "People protected by one dose",
+            "$V_{1,j,t+1} = V_{1,jt} + \\phi_1\\nu_{1,jt} - \\phi_2\\nu_{2,jt} - \\omega_1 V_{1,jt} - d_{jt}V_{1,jt}$",
+            "Within a day: background deaths, then waning to $S$, then effective second doses out to $V_2$, then effective first doses in from $\\mathcal{V}^{\\text{src}}$. Not exposed to either force of infection."),
+          c("$V_{2,jt}$",
+            "People protected by two doses",
+            "$V_{2,j,t+1} = V_{2,jt} + \\phi_2\\nu_{2,jt} - \\omega_2 V_{2,jt} - d_{jt}V_{2,jt}$",
+            "Within a day: background deaths, then waning to $S$, then effective second doses in from $V_1$. Not exposed to either force of infection."),
+          c("$\\text{doses}^{(1)}_{j,t}$",
+            "First doses given on day $t$",
+            "$\\text{round}(\\nu_{1,jt})$, capped at the eligible population $N^{\\text{src}}_{jt}$",
+            "Shared across $\\mathcal{V}^{\\text{src}}$ in proportion to each compartment; the fraction $\\phi_1$ of each share, rounded, moves to $V_1$. Recorded each day in the engine output (`dose_one_doses`)."),
+          c("$\\text{doses}^{(2)}_{j,t}$",
+            "Second doses given on day $t$",
+            "$\\text{round}(\\nu_{2,jt})$, capped at the $V_1$ left after the day's deaths and waning",
+            "Given before the first doses; the fraction $\\phi_2$, rounded, moves from $V_1$ to $V_2$, and the rest stay in $V_1$. Recorded each day in the engine output (`dose_two_doses`).")
+     )
+
+     stopifnot(all(lengths(rows) == 4L))
+     tbl <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
+     names(tbl) <- c("Term", "Population", "Dynamics", "Notes")
+
+     out <- knitr::kable(tbl,
+                         format = "pipe",
+                         escape = FALSE,
+                         row.names = FALSE,
+                         caption = "Vaccination terms of the engine: the two vaccinated compartments and the daily dose counts.")
+
+     # Relative column widths, which pandoc reads from the dashes of the header rule.
+     rule <- grep("^[|][-:|]+[|]$", out)[1]
+     out[rule] <- paste0("|", paste0(":", strrep("-", c(12, 16, 34, 38)), collapse = "|"), "|")
+     out
+})
+
+```
+
+```{=latex}
+\endgroup
+```
+
+Only the effective fraction of each day's doses changes anyone's compartment: $\phi_1$ of the first doses given to each eligible compartment moves to $V_1$, and $\phi_2$ of the second doses moves from $V_1$ to $V_2$, each rounded to whole people, while ineffective doses leave their recipients where they were. The counts $\text{doses}^{(1)}_{j,t}$ and $\text{doses}^{(2)}_{j,t}$ include every dose given, effective or not, and fall below the scheduled $\nu_{1,jt}$ and $\nu_{2,jt}$ only where a cap binds. Over the model window the default configuration schedules 170.09 million first doses and 36.91 million second doses in 20 countries. Most second doses fall in 2018--2022 (32.08 million); the other 4.83 million are given in Zambia in July 2024, in Mozambique from March to June 2026 and in the Democratic Republic of the Congo from May to October 2026.
