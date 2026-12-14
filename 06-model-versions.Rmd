@@ -13,4 +13,3 @@ Table: (\#tab:model-versions-table) Major versions of MOSAIC, most recent first.
 | 1.0 | October 2026 | First stable release, after review of 28 national calibrations. |
 | 0.67 to 0.103 | September to October 2026 | The transmission engine moved from the Python laser-cholera package into the R package and was extended: a per-capita environmental dose, deaths decided at onset from a time-varying reported case fatality ratio, first and second vaccine doses, reconciled surveillance series, and a model window starting in 2018. |
 | 0.1 to 0.66 | May 2025 to September 2026 | The transmission engine runs in the Python laser-cholera package; the R package assembles the data, estimates the priors and calibrates the model. |
-| Prototype | 2024 | Initial model in R: the SVEIWRS compartments, human mobility, environmental transmission and the observation process, used to scope the data sources and the priors. |
