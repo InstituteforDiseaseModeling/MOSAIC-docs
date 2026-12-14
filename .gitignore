@@ -21,9 +21,49 @@
 
 # Transient R plotting scratch (default device dumps + per-run posterior test dirs)
 Rplots.pdf
-figures/test_posteriors/
-figures/test_posteriors_sampled/
 
 # bookdown build artifacts (some older copies are still tracked; do not stage them)
 /MOSAIC-docs.rds
 _bookdown_files/
+
+# figures/ and tables/ hold only the files a chapter uses. About 40 MOSAIC-pkg
+# functions write into them (PATHS$DOCS_FIGURES, PATHS$DOCS_TABLES), so everything
+# else is ignored. To add a figure or table, un-ignore it here.
+/figures/*
+!/figures/africa_map.png
+!/figures/case_fatality_ratio_and_cases_total_by_country.png
+!/figures/case_fatality_ratio_beta_distributions.png
+!/figures/case_reporting_priors.png
+!/figures/climate_data_ENSO_weekly.png
+!/figures/climate_data_MOZ_weekly.png
+!/figures/generation_time_routes.png
+!/figures/immune_decay.png
+!/figures/kappa_prior.png
+!/figures/mobility_diffusion_pi_config.png
+!/figures/mobility_flight_data_config.png
+!/figures/mobility_network_config.png
+!/figures/mobility_travel_prob_tau_config.png
+!/figures/proportion_symptomatic.png
+!/figures/recovery_rates.png
+!/figures/rho_deaths_prior.png
+!/figures/seasonal_precip_ward.D2_cluster.png
+!/figures/seasonal_transmission_all.png
+!/figures/seasonal_transmission_example_MOZ.png
+!/figures/suitability_by_country.png
+!/figures/suitability_cases_MOZ.png
+!/figures/vaccination_by_country.png
+!/figures/vaccination_example_ZMB.png
+!/figures/vaccination_maps.png
+!/figures/vaccine_all_combined.png
+!/figures/vibrio_decay_rate.png
+!/figures/wash_incidence_correlation.png
+!/figures/wash_index_by_country.png
+!/figures/zeta_1_prior.png
+!/figures/zeta_ratio_prior.png
+/tables/*
+!/tables/WASH_data_weights.csv
+!/tables/case_fatality_ratio_2014_2025.csv
+!/tables/param_seasonal_dynamics.csv
+
+# Local Claude Code state (agent memory, worktrees)
+/.claude/

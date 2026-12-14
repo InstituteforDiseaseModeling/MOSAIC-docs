@@ -1080,10 +1080,8 @@ The table and figures below summarise the observed WHO AFRO reported CFR from 20
 
 library(kableExtra)
 
-# process_CFR_data() names the file for its last complete year; read the latest.
-cfr_files <- list.files(file.path(getwd(), "tables"), pattern = "^case_fatality_ratio_2014_[0-9]{4}\\.csv$", full.names = TRUE)
-cfr_file <- cfr_files[which.max(as.integer(sub(".*_([0-9]{4})\\.csv$", "\\1", cfr_files)))]
-cholera_data_recent <- read.csv(cfr_file, stringsAsFactors = FALSE)
+# Written by process_CFR_data() from the WHO annual record of MOSAIC 2.0.0 (2014 to 2025).
+cholera_data_recent <- read.csv(file.path(getwd(), "tables/case_fatality_ratio_2014_2025.csv"), stringsAsFactors = FALSE)
 
 filtered_data <- cholera_data_recent[!is.na(cholera_data_recent$cases_total), ]
 
@@ -1095,7 +1093,7 @@ cfr_table[, c("cases_total", "deaths_total", "cfr", "cfr_lo", "cfr_hi", "shape1"
 
 kableExtra::kbl(cfr_table,
              caption = "CFR Values and Beta Shape Parameters for AFRO Countries",
-             col.names = c("Country", "Cases (2014-present)", "Deaths (2014-present)", "CFR", "CFR Lower", "CFR Upper", "Beta Shape1", "Beta Shape2")) %>%
+             col.names = c("Country", "Cases (2014-2025)", "Deaths (2014-2025)", "CFR", "CFR Lower", "CFR Upper", "Beta Shape1", "Beta Shape2")) %>%
      kable_styling(full_width = FALSE,
                    bootstrap_options = c("hover", "condensed"))
 ```
