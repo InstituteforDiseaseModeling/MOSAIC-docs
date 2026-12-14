@@ -32,7 +32,7 @@ MOSAIC::check_dependencies()
 
 The default configuration (`MOSAIC::config_default`) and priors (`MOSAIC::priors_default`) ship with the package and are the ones this site describes. The main entry points are:
 
-- `run_simulation()` --- one simulation of the transmission engine for a configuration (see [Engine modes](#engine-modes) for its `rng` argument).
+- `run_simulation()` --- one simulation of the transmission engine for a configuration. Its `rng` argument selects the engine mode: `"rng"`, the stochastic model of the [Model description](#model-description) and the mode of every calibration; `"expected"`, a deterministic mean-field run in which every random transition takes its mean, which has no extinction and so runs above the mean of stochastic runs wherever counts become small; and `"replay"`, the validation mode described above.
 - `sample_parameters()` --- a configuration with parameters drawn from the priors.
 - `run_MOSAIC()` --- a calibration: prior sampling, parallel simulation, the coarsened posterior and best-fit ensemble, predictions and the calibration report (see [Model calibration](#model-calibration-1)).
 - `run_rolling_cv()` and `evaluate_rolling_cv()` --- rolling-origin cross-validation of the forecasts (see [Model forecasting](#model-forecasting)).

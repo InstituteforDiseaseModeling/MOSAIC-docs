@@ -110,7 +110,7 @@
 <p>The default configuration (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/config_default.html">MOSAIC::config_default</a></code>) and priors (<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/priors_default.html">MOSAIC::priors_default</a></code>) ship with the package and are the ones this site describes. The main entry points are:</p>
 <ul>
 <li>
-<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation()</a></code> — one simulation of the transmission engine for a configuration (see <a href="model-description.html#engine-modes">Engine modes</a> for its <code>rng</code> argument).</li>
+<code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/run_simulation.html">run_simulation()</a></code> — one simulation of the transmission engine for a configuration. Its <code>rng</code> argument selects the engine mode: <code>"rng"</code>, the stochastic model of the <a href="model-description.html#model-description">Model description</a> and the mode of every calibration; <code>"expected"</code>, a deterministic mean-field run in which every random transition takes its mean, which has no extinction and so runs above the mean of stochastic runs wherever counts become small; and <code>"replay"</code>, the validation mode described above.</li>
 <li>
 <code><a href="https://institutefordiseasemodeling.github.io/MOSAIC-pkg/reference/sample_parameters.html">sample_parameters()</a></code> — a configuration with parameters drawn from the priors.</li>
 <li>

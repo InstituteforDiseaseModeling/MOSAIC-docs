@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>5 Model versions | MOSAIC: a spatial model of endemic cholera</title>
 <meta name="author" content="John R Giles">
-<meta name="description" content="This chapter records how MOSAIC reached its final state. The other chapters describe the final model, MOSAIC 2.0.0, as it stands; here we list the model versions, the final state of the code and...">
+<meta name="description" content="Table 5.1 lists the major versions of MOSAIC, the most recent first, with the design each one introduced. The release notes of every version of the MOSAIC R package are in its NEWS. Table 5.1:...">
 <meta name="generator" content="bookdown 0.46 with bs4_book()">
 <meta property="og:title" content="5 Model versions | MOSAIC: a spatial model of endemic cholera">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://docs.idmod.org/MOSAIC-docs/model-versions.html">
-<meta property="og:description" content="This chapter records how MOSAIC reached its final state. The other chapters describe the final model, MOSAIC 2.0.0, as it stands; here we list the model versions, the final state of the code and...">
+<meta property="og:description" content="Table 5.1 lists the major versions of MOSAIC, the most recent first, with the design each one introduced. The release notes of every version of the MOSAIC R package are in its NEWS. Table 5.1:...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="5 Model versions | MOSAIC: a spatial model of endemic cholera">
-<meta name="twitter:description" content="This chapter records how MOSAIC reached its final state. The other chapters describe the final model, MOSAIC 2.0.0, as it stands; here we list the model versions, the final state of the code and...">
+<meta name="twitter:description" content="Table 5.1 lists the major versions of MOSAIC, the most recent first, with the design each one introduced. The release notes of every version of the MOSAIC R package are in its NEWS. Table 5.1:...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DKRGVPD7GE"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -68,344 +68,70 @@
 <h1>
 <span class="header-section-number">5</span> Model versions<a class="anchor" aria-label="anchor" href="#model-versions"><i class="fas fa-link"></i></a>
 </h1>
-<p>This chapter records how MOSAIC reached its final state. The other chapters describe the final model, MOSAIC 2.0.0, as it stands; here we list the model versions, the final state of the code and data, the release history of the MOSAIC R package, the evidence behind the main design choices, and the known limitations of the final model.</p>
+<p>Table <a href="model-versions.html#tab:model-versions-table">5.1</a> lists the major versions of MOSAIC, the most recent first, with the design each one introduced. The release notes of every version of the MOSAIC R package are in its <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/blob/v2.0.0/NEWS.md">NEWS</a>.</p>
 <div class="inline-table"><table class="table table-sm">
 <caption>
-<span id="tab:model-versions-table">Table 5.1: </span> Model versions of MOSAIC.</caption>
-<colgroup>
-<col width="23%">
-<col width="76%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Version</th>
-<th align="left">Description</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">v0.1 (superseded)</td>
-<td align="left">Initial beta release in R (2024). Established the SVEIWRS compartmental structure, the mobility and environmental transmission terms, and the observation process, and was used to scope data sources and parameter priors before the LASER port.</td>
-</tr>
-<tr class="even">
-<td align="left">v1.0 (final)</td>
-<td align="left">The model this site describes. The transmission engine was developed in the Python <a href="https://github.com/InstituteforDiseaseModeling/laser-cholera">laser-cholera</a> metapopulation model and ported to R inside the <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg">MOSAIC R package</a>, which also handles data assembly, parameter sampling and Bayesian calibration. Package releases 1.0.0 (October 2026) to 2.0.0 (December 2026); 2.0.0 is the final release.</td>
-</tr>
-<tr class="odd">
-<td align="left">District-level model (not built)</td>
-<td align="left">Planned as model version 2.0 in earlier editions of this site (unrelated to package release 2.0.0): district-level data and hierarchical likelihoods. It was not built as a separate model version; the final engine accepts subnational locations (see <a href="model-description.html#location-sets">Location sets</a>).</td>
-</tr>
-<tr class="even">
-<td align="left">Agent-based model (not built)</td>
-<td align="left">Planned as model version 3.0 in earlier editions of this site: an agent-based component with richer immune dynamics, including biphasic vaccine waning and individual-level exposure history.</td>
-</tr>
-</tbody>
-</table></div>
-<div id="final-state" class="section level2" number="5.1">
-<h2>
-<span class="header-section-number">5.1</span> Final state<a class="anchor" aria-label="anchor" href="#final-state"><i class="fas fa-link"></i></a>
-</h2>
-<div class="inline-table"><table class="table table-sm">
-<caption>
-<span id="tab:final-state-table">Table 5.2: </span> Final state of MOSAIC.</caption>
-<colgroup>
-<col width="20%">
-<col width="79%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Item</th>
-<th align="left">Final state</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">Package</td>
-<td align="left">MOSAIC-pkg 2.0.0, tagged <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/releases/tag/v2.0.0"><code>v2.0.0</code></a> on 13 December 2026 (commit <code>3dfc1a1</code>).</td>
-</tr>
-<tr class="even">
-<td align="left">Engine</td>
-<td align="left">R implementation of the laser-cholera 0.16.1 engine with MOSAIC’s later changes to the model, such as the per-capita environmental dose and fatal onsets; its replay mode checks it draw for draw against laser-cholera in that engine’s forms (see <a href="model-description.html#engine-modes">Engine modes</a>).</td>
-</tr>
-<tr class="odd">
-<td align="left">Default configuration</td>
-<td align="left">
-<code>config_default</code> v8.0: 40 countries, from 1 January 2018 to 1 July 2027.</td>
-</tr>
-<tr class="even">
-<td align="left">Priors</td>
-<td align="left">
-<code>priors_default</code> v19.0.</td>
-</tr>
-<tr class="odd">
-<td align="left">Environmental suitability</td>
-<td align="left">Suitability series psi E (feature set v7.3), fitted to 19 November 2026 and predicted to 1 July 2027.</td>
-</tr>
-<tr class="even">
-<td align="left">Data</td>
-<td align="left">Surveillance to the week ending 22 November 2026; the other sources are dated in the <a href="data.html#data-vintage">Data vintage</a> table.</td>
-</tr>
-<tr class="odd">
-<td align="left">Repositories</td>
-<td align="left">Code: <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg">MOSAIC-pkg</a>. Processed data: <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-data">MOSAIC-data</a>. Documentation: <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-docs">MOSAIC-docs</a>. Calibrations, forecasts and vaccination scenarios made with MOSAIC are kept in private repositories (MOSAIC-results, MOSAIC-OCV, MOSAIC-Mozambique) and are not part of this site.</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<div id="release-history" class="section level2" number="5.2">
-<h2>
-<span class="header-section-number">5.2</span> Release history<a class="anchor" aria-label="anchor" href="#release-history"><i class="fas fa-link"></i></a>
-</h2>
-<p>MOSAIC-pkg moved to the Institute for Disease Modeling’s GitHub organisation in September 2024, and its version 0 releases prepared data and priors for the laser-cholera engine. The release notes of every version are in the package’s <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/blob/v2.0.0/NEWS.md">NEWS</a>; Table <a href="model-versions.html#tab:release-history-table">5.3</a> lists the main steps.</p>
-<div class="inline-table"><table class="table table-sm">
-<caption>
-<span id="tab:release-history-table">Table 5.3: </span> Release history of the MOSAIC R package.</caption>
+<span id="tab:model-versions-table">Table 5.1: </span> Major versions of MOSAIC, most recent first.</caption>
 <colgroup>
 <col width="14%">
-<col width="17%">
+<col width="16%">
 <col width="68%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">Release</th>
+<th align="left">Version</th>
 <th align="left">Date</th>
-<th align="left">Changes</th>
+<th align="left">Design</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">Talk</td>
-<td align="left">14 November 2024</td>
-<td align="left">The MOSAIC framework presented at the American Society of Tropical Medicine and Hygiene annual meeting, in the symposium <em>Infectious Disease Surveillance and Modeling in LMIC’s: From Data Collection to Forecasting</em> (<a href="presentations/ASTMH_John_Giles_20241113.pdf">slides</a>).</td>
-</tr>
-<tr class="even">
-<td align="left">0.67.0 to 0.70.0</td>
-<td align="left">September 2026</td>
-<td align="left">The transmission engine ported from laser-cholera to R; MOSAIC-pkg stops calling laser-cholera.</td>
-</tr>
-<tr class="odd">
-<td align="left">0.96.0 to 0.99.x</td>
-<td align="left">September 2026</td>
-<td align="left">Deaths are decided at onset from a time-varying reported case fatality ratio <span class="math inline">\(\mu_{jt}\)</span> with a hierarchical prior, which replaces the decomposed mortality hazard.</td>
-</tr>
-<tr class="even">
-<td align="left">0.100.0 to 0.100.1</td>
-<td align="left">30 September 2026</td>
-<td align="left">Production-readiness review of the R engine and the calibration, and the default data objects rebuilt on its estimators. The last edition of this site before the final one described 0.100.1.</td>
-</tr>
-<tr class="odd">
-<td align="left">0.101.0 to 0.103.0</td>
-<td align="left">1 to 3 October 2026</td>
-<td align="left">Surveillance reconciliation; case dispersions from observed weeks; an optional weekly cases rule; observation-level predictive intervals; the model window starts on 1 January 2018 (<code>config_default</code> v7.0, <code>priors_default</code> v18.0); OCV doses split into first and second doses.</td>
-</tr>
-<tr class="even">
-<td align="left">1.0.0</td>
-<td align="left">6 October 2026</td>
-<td align="left">First stable release, after review of the 28 national calibrations of the production suite; code identical to 0.103.0.</td>
-</tr>
-<tr class="odd">
-<td align="left">1.1.0</td>
-<td align="left">7 October 2026</td>
-<td align="left">Default data rebuilt on refreshed AI-mined surveillance (<code>config_default</code> v7.1, <code>priors_default</code> v18.1) and a retrained suitability series (psi D).</td>
-</tr>
-<tr class="even">
-<td align="left">1.2.0 to 1.2.1</td>
-<td align="left">9 to 12 October 2026</td>
-<td align="left">The ensemble subset is optimised by default; rolling cross-validation can skip imputed days.</td>
-</tr>
-<tr class="odd">
-<td align="left">1.3.0</td>
-<td align="left">13 October 2026</td>
-<td align="left">The calibration rests on a declared coarsened posterior over every draw.</td>
-</tr>
-<tr class="even">
-<td align="left">1.4.0</td>
-<td align="left">21 October 2026</td>
-<td align="left">A convergence status (green, yellow, red) answers whether there are enough simulations; the default ensemble is the best-fitting draws of the coarsened posterior; adaptive runs stop after two consecutive greens.</td>
-</tr>
-<tr class="odd">
-<td align="left">1.5.0 to 1.5.1</td>
-<td align="left">21 to 22 October 2026</td>
-<td align="left">Robust, resumable post-calibration; the calibration report is drawn from two versioned files (<code>calibration_diagnostics.json</code> and <code>metric_glossary.yml</code>).</td>
-</tr>
-<tr class="even">
-<td align="left">1.6.0 to 1.6.5</td>
-<td align="left">November 2026</td>
-<td align="left">Outbreak onset detection, used to anchor vaccination counterfactuals.</td>
-</tr>
-<tr class="odd">
-<td align="left">1.7.0</td>
-<td align="left">26 November 2026</td>
-<td align="left">Location names need not be country codes, so subnational models can be calibrated.</td>
-</tr>
-<tr class="even">
-<td align="left">1.8.0</td>
-<td align="left">28 November 2026</td>
-<td align="left">The deterministic expected-value engine mode and the optional <code>beta_jt_multiplier</code>.</td>
-</tr>
-<tr class="odd">
-<td align="left">1.9.0 to 1.9.1</td>
-<td align="left">3 to 11 December 2026</td>
-<td align="left">The November 2026 data refresh: <code>config_default</code> v8.0, <code>priors_default</code> v19.0 and psi E, with observations to 30 November 2026; AI-mined series restricted to the 40 MOSAIC countries.</td>
-</tr>
-<tr class="even">
-<td align="left">2.0.0</td>
+<td align="left">2.0.0 (final)</td>
 <td align="left">13 December 2026</td>
-<td align="left">Final release: fixes from a last review before the package is shelved (applied human transmission rate never below zero in the outputs, optional moment-matched initial conditions, sensitivity analysis on distinct draws, seeded suitability fits, failed-run handling), and 26 unused functions removed. The default configuration, priors and suitability series are those of 1.9.0.</td>
+<td align="left">The model this site describes, tagged <a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/releases/tag/v2.0.0"><code>v2.0.0</code></a> in the MOSAIC R package: a stochastic, daily SVEIWRS metapopulation model of 40 countries from 1 January 2018 to 1 July 2027, with human-to-human and environmental transmission, environmental suitability from a deep-learning model of climate, first and second vaccine doses, and an observation process for suspected cases and deaths, calibrated by a coarsened Bayesian posterior and a best-fit ensemble. The model, data and priors of 1.9, with the fixes of a final review.</td>
+</tr>
+<tr class="even">
+<td align="left">1.9</td>
+<td align="left">December 2026</td>
+<td align="left">Data refresh with surveillance to November 2026: default configuration v8.0, priors v19.0 and the suitability series psi E.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.7</td>
+<td align="left">November 2026</td>
+<td align="left">Locations need not be countries, so subnational models can be built and calibrated.</td>
+</tr>
+<tr class="even">
+<td align="left">1.3 to 1.5</td>
+<td align="left">October 2026</td>
+<td align="left">Calibration on a coarsened posterior over every draw, with a best-fit ensemble, a convergence status that says when there are enough simulations, and a calibration report.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.0</td>
+<td align="left">October 2026</td>
+<td align="left">First stable release, after review of 28 national calibrations.</td>
+</tr>
+<tr class="even">
+<td align="left">0.67 to 0.103</td>
+<td align="left">September to October 2026</td>
+<td align="left">The transmission engine moved from the Python laser-cholera package into the R package and was extended: a per-capita environmental dose, deaths decided at onset from a time-varying reported case fatality ratio, first and second vaccine doses, reconciled surveillance series, and a model window starting in 2018.</td>
+</tr>
+<tr class="odd">
+<td align="left">0.1 to 0.66</td>
+<td align="left">May 2025 to September 2026</td>
+<td align="left">The transmission engine runs in the Python laser-cholera package; the R package assembles the data, estimates the priors and calibrates the model.</td>
+</tr>
+<tr class="even">
+<td align="left">Prototype</td>
+<td align="left">2024</td>
+<td align="left">Initial model in R: the SVEIWRS compartments, human mobility, environmental transmission and the observation process, used to scope the data sources and the priors.</td>
 </tr>
 </tbody>
 </table></div>
-</div>
-<div id="design-evidence" class="section level2" number="5.3">
-<h2>
-<span class="header-section-number">5.3</span> Design evidence<a class="anchor" aria-label="anchor" href="#design-evidence"><i class="fas fa-link"></i></a>
-</h2>
-<p>The main design choices of the final model rest on the evidence below. Most of it was measured on earlier configurations of the model, so each item gives the release or date of the measurement; the package’s NEWS holds the full record.</p>
-<ul>
-<li>
-<strong>One engine, in R, checked against laser-cholera.</strong> Releases 0.67.0 to 0.70.0 ported the transmission engine from laser-cholera to R for its memory use and start-up time, accepting that a simulation took about 1.7 times as long as in the Python engine. Later releases made the engine faster without changing a single draw, and a simulation of the default configuration (40 locations, 3,469 days) takes about one second. The port is checked draw for draw against simulations recorded from laser-cholera (<code>rng = "replay"</code>), a mode that keeps laser-cholera’s forms where MOSAIC later changed the model (see <a href="model-description.html#engine-modes">Engine modes</a>).</li>
-<li>
-<strong>Reporting thins onsets.</strong> Since laser-cholera 0.14.0 (<a href="https://github.com/InstituteforDiseaseModeling/laser-cholera/issues/67">issue #67</a>), used by MOSAIC-pkg from 0.41.0, the reporting rate applies to new symptomatic onsets. Applied to the symptomatic stock, as before, it counted each case on every day of illness and inflated reported cases by about the mean symptomatic period <span class="math inline">\(\gamma_1^{-1}\)</span>, about ten days.</li>
-<li>
-<strong>Overland departures.</strong> Releases before 0.93.0 fitted the departure probabilities <span class="math inline">\(\tau_i\)</span> to air passenger volumes with a hierarchical Beta-Binomial model. Air traffic captures only a small part of cross-border movement in the region, and that fit gave departure probabilities about an order of magnitude lower than the overland evidence used since (the default from 0.100.0; see <a href="data.html#human-mobility-data">Human mobility data</a>).</li>
-<li>
-<strong>A per-capita environmental dose.</strong> Before 0.89.0 the dose response compared the absolute reservoir <span class="math inline">\(W_{jt}\)</span> with the half-saturation constant <span class="math inline">\(\kappa\)</span>. That pinned the response at 1 (0.9994 from a single symptomatic person, and above 0.99 on 95.7% of location-days), so <span class="math inline">\(\kappa\)</span>, the shedding rates and the decay parameters were flat directions whose posteriors returned their priors. Release 0.89.0 divided the reservoir by the population and fixed <span class="math inline">\(\kappa\)</span> at <span class="math inline">\(10^6\)</span>. The response still saturates over much of the shedding prior (see <a href="model-versions.html#known-limitations">Known limitations</a>).</li>
-<li>
-<strong>First and second doses on their own dates.</strong> Up to 0.102.0 (<code>config_default</code> v6.2) every OCV dose was a first dose, which counted a two-dose campaign as two rounds of first doses (about twice the distinct people immunised), and every delivery of a request was released from the request’s first delivery date, which placed later deliveries (typically second rounds and the later campaigns of preventive programmes) months to years early. Since 0.103.0 the doses are split into first and second doses by campaign round, and each delivery is released on its own date (see <a href="data.html#vaccinations">Vaccinations</a>).</li>
-<li>
-<strong>Three suitability series.</strong> Three fits of the suitability model have been shipped: psi C3 (fitted to 17 September 2026; <code>config_default</code> v7.0, releases 0.103.0 and 1.0.0), psi D (1.1.0, v7.1) and psi E (1.9.0, v8.0, unchanged in 2.0.0). psi E agrees with psi D at a median per-location correlation of 0.959 from January 2023 to September 2026, and of 0.626 over the forecast months to April 2027. The training panel, ENSO input, scripts and checksums of each fit are kept in MOSAIC-data (<code>processed/psi_provenance/</code>). The evidence on the bias correction of the suitability series, measured on the cross-validation windows of psi C3, is given with the model (see <a href="model-description.html#modeling-environmental-suitability">Modeling environmental suitability</a>).</li>
-<li>
-<strong>Calibration.</strong> The evidence for the design of the calibration is given with each method in the <a href="model-calibration-1.html#model-calibration-1">Model calibration</a> chapter: the weekly cases rule (<a href="model-calibration-1.html#weekly-scoring-of-cases">Weekly scoring of cases</a>), the coarsened posterior and its <span class="math inline">\(\alpha = 10\)</span> (<a href="model-calibration-1.html#the-coarsened-posterior">The coarsened posterior</a>), the best-fit ensemble (<a href="model-calibration-1.html#the-best-fit-ensemble">The best-fit ensemble</a>) and the convergence status with its two-greens stopping rule (<a href="model-calibration-1.html#convergence-evidence">Design evidence for the status</a>). Most of it was measured on the 28 national calibrations and the national forecast cross-validation of October 2026, before the November 2026 data refresh. The full replay of the convergence status is in the package’s convergence specification (<a href="https://github.com/InstituteforDiseaseModeling/MOSAIC-pkg/blob/v2.0.0/dev/specs/SPEC_CONVERGENCE.md">SPEC_CONVERGENCE.md</a>).</li>
-</ul>
-</div>
-<div id="known-limitations" class="section level2" number="5.4">
-<h2>
-<span class="header-section-number">5.4</span> Known limitations<a class="anchor" aria-label="anchor" href="#known-limitations"><i class="fas fa-link"></i></a>
-</h2>
-<p>The final model has the following known limitations. Each is described where it arises in the other chapters; most could be removed only by a new release, a rebuild of the default data objects or new data.</p>
-<div id="engine-and-transmission" class="section level3" number="5.4.1">
-<h3>
-<span class="header-section-number">5.4.1</span> Engine and transmission<a class="anchor" aria-label="anchor" href="#engine-and-transmission"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>The mean-field engine mode is biased upward at low counts.</strong> <code>rng = "expected"</code> runs the mean-field model, not the mean of stochastic runs. It cannot go extinct, so a location whose infectious count falls to a fraction of a person keeps it and regrows when transmission rises, and a seed that would die out in a stochastic run always grows. On <code>config_default</code> v8.0 it gives 143,553 reported cases against a mean of 1,772 over 100 stochastic runs (81 times; 1,768 times in South Sudan), and it exceeds the stochastic mean in every location. It agrees with stochastic runs only where counts stay large (see <a href="model-description.html#engine-modes">Engine modes</a>).</li>
-<li>
-<strong>Environmental transmission saturates over much of the shedding prior.</strong> At the default shedding rate (<span class="math inline">\(\zeta_1 = 3.29 \times 10^8\)</span>) the environmental dose response is half-saturated at a symptomatic prevalence of 0.003% to 0.2% across location-days (median 0.05%); at the median of the <span class="math inline">\(\zeta_1\)</span> prior (<span class="math inline">\(1.4 \times 10^{11}\)</span>) that prevalence is about 400 times lower, so the response is saturated through most outbreaks. <span class="math inline">\(\kappa\)</span>, <span class="math inline">\(\zeta_1\)</span>, <span class="math inline">\(\zeta_2\)</span> and the decay parameters are then weakly identified. In the calibrations checked after release 0.89.0 (Mozambique, the Democratic Republic of the Congo and Ethiopia), environmental transmission carried 99.4% to 99.9% of infections.</li>
-<li>
-<strong>The seasonal term can switch off human transmission.</strong> <span class="math inline">\(1 + f(t)\)</span> falls below zero somewhere in the year in 32% of prior draws averaged over the 40 locations (none in six locations, 72% in Gabon). The engine clamps a negative human force of infection to zero, so such a draw has no human-to-human transmission in part of the low season. The seasonal clock is not reset at each new year, so the envelope runs one day ahead of the calendar from 31 December 2020 and two days ahead from 31 December 2024.</li>
-<li>
-<strong>A direct simulation of the default configuration uses the uncalibrated suitability.</strong> The suitability calibration <span class="math inline">\(\psi^{\ast}_{jt}\)</span> is applied when parameters are sampled; the engine reads <code>psi_jt</code> as given, so <code>run_simulation(config_default)</code> uses the uncalibrated series (see <a href="model-description.html#modeling-environmental-suitability">Modeling environmental suitability</a>).</li>
-<li>
-<strong>Reproduction numbers.</strong> The formulas for <span class="math inline">\(R_{0,j}\)</span> and <span class="math inline">\(R_{jt}^{\mathrm{mech}}\)</span> are a reference case with force-of-infection exponents <span class="math inline">\(\alpha_1 = \alpha_2 = 1\)</span>, while the default configuration uses <span class="math inline">\(\alpha_1 = 0.27\)</span> and <span class="math inline">\(\alpha_2 = 0.5\)</span>; MOSAIC does not compute them. The Cori estimate <span class="math inline">\(R_{jt}^{\mathrm{cori}}\)</span> reads transmission from local incidence, so infections caused by visitors are credited to local infectiousness, and the <span class="math inline">\(\alpha_1\)</span> exponent makes its human-route value depend on prevalence.</li>
-<li>
-<strong>One proportion symptomatic.</strong> <span class="math inline">\(\sigma\)</span> takes the same value in every location.</li>
-<li>
-<strong>Subsets keep the departure probabilities of the full set.</strong> The default <span class="math inline">\(\tau_i\)</span> are scaled to each country’s share of emigrants living in the other 39 countries and are not rescaled for a subset of locations, so a subset routes that whole share among the locations it includes (see <a href="model-description.html#location-sets">Location sets</a>).</li>
-</ul>
-</div>
-<div id="environmental-suitability" class="section level3" number="5.4.2">
-<h3>
-<span class="header-section-number">5.4.2</span> Environmental suitability<a class="anchor" aria-label="anchor" href="#environmental-suitability"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>Suitability is often at its floor.</strong> The shipped series <span class="math inline">\(\psi_{jt}\)</span> sits at the suitability model’s floor of 0.01, or in a corrected country at the value its map gives the floor, on 34% of location-days, and it is exactly 0.01 on 23% of them. It is 0.01 on every day in Burkina Faso and Senegal, so environmental transmission there has no timing, and it is at the floor on more than 80% of days in Guinea, Guinea-Bissau, Mauritania, the Gambia and Mali.</li>
-<li>
-<strong>Suitability is a weak signal out of sample.</strong> On the cross-validation windows of psi C3, a regression of the observed target on the uncorrected network output had a median slope of 0.34 across 26 countries, against 1.15 in sample: out of sample the series swings more than the outbreaks it predicts.</li>
-<li>
-<strong>The forecast months extrapolate.</strong> The last 32 weeks of the series are driven by NMME forecasts of the ENSO indices and by a climate-model run (MRI-AGCM3-2-S) rather than a weather forecast, and the El Niño of 2026 keeps Niño3.4 above the highest value of the training record for the first six forecast weeks.</li>
-<li>
-<strong>The suitability fit cannot be reproduced exactly.</strong> Before MOSAIC-pkg 2.0.0 the suitability model’s random seeds did not reach Keras, so psi E cannot be refitted bit for bit; a refit with different seeds agrees with it at a median per-country correlation of 0.945 from 2023 to mid-2027, the noise floor of the fit.</li>
-<li>
-<strong>The published ENSO file differs from the one psi E used.</strong> The weekly ENSO file in MOSAIC-data keeps the Bureau of Meteorology’s relative indices for November 2026, which are not on NOAA’s scale (Niño4 0.64 rather than 2.19, and Niño3 4.26 rather than 3.62); psi E was fitted on a corrected copy kept with its provenance (<code>processed/psi_provenance/v1.9.0_E/</code>). A refit from the published file would bring the artefact back.</li>
-</ul>
-</div>
-<div id="vaccination" class="section level3" number="5.4.3">
-<h3>
-<span class="header-section-number">5.4.3</span> Vaccination<a class="anchor" aria-label="anchor" href="#vaccination"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>Vaccination is all or nothing at delivery.</strong> Vaccine effectiveness is applied when a dose is delivered, so a person in <span class="math inline">\(V_1\)</span> or <span class="math inline">\(V_2\)</span> is fully protected until waning returns them to <span class="math inline">\(S\)</span>, and first doses go to every source compartment, the infected included. People whose dose was ineffective stay where they are and can be dosed again, because the model keeps no dose history. Second doses are capped at the <span class="math inline">\(V_1\)</span> stock, which admits 86% to 100% of each country’s second doses of 2018–2022.</li>
-<li>
-<strong>The initial vaccinated compartments are approximate.</strong> Countries without doses before 1 January 2018 keep weakly informative template priors, which place about 8 million people in <span class="math inline">\(V_1\)</span> and <span class="math inline">\(V_2\)</span> for whom the campaign log has no doses (4.1 million in <span class="math inline">\(V_1\)</span> and 4.05 million in <span class="math inline">\(V_2\)</span>).</li>
-<li>
-<strong>The ICG record stops in December 2024.</strong> Shipments approved after the ICG decisions of 16 December 2024 come from the GTFCC log alone.</li>
-<li>
-<strong>Vaccination coverage figures use 2023 populations.</strong> The coverage proportions shown in the vaccination figures divide cumulative doses by 2023 populations from a demographics file that no package function writes. They do not enter the model, which uses daily dose counts.</li>
-</ul>
-</div>
-<div id="surveillance-data-and-initial-conditions" class="section level3" number="5.4.4">
-<h3>
-<span class="header-section-number">5.4.4</span> Surveillance data and initial conditions<a class="anchor" aria-label="anchor" href="#surveillance-data-and-initial-conditions"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>The early years are partly imputed.</strong> Of the 2018–2022 country-weeks with a case count, 30% are imputed (18% inferred zeros and 13% totals spread along a seasonal template), against 17% from 2023; the surveillance deaths of 2018–2022 are 0.74 of WHO’s annual totals (Cameroon 0.29, Kenya 0.16, Zimbabwe 0.49), and about three in five of the Johns Hopkins weeks we keep have no death count. The WHO weekly series covers 26 of the 40 countries.</li>
-<li>
-<strong>The Uganda line list is misdated.</strong> The supplementary line list of the Nakivale outbreak of November 2021 is read with month-first dates, so 12 of its cases fall in April 2020 and 25 in August 2021, and the weeks between the first and last onsets are filled with observed zeros, which displace imputed weeks of the AI pipeline. Uganda’s 2020 calibration target holds 442 reported cases, against WHO’s annual total of 1,521.</li>
-<li>
-<strong>Initial infections predate the final estimator.</strong> The shipped priors (<code>priors_default</code> v19.0) were built before MOSAIC-pkg 2.0.0 changed the initial-infection estimator to count the onsets that join <span class="math inline">\(I\)</span> on the start date. At the prior centres the final estimator gives an initial <span class="math inline">\(I\)</span> about 1.23 times larger (<span class="math inline">\(E\)</span> is unchanged); the priors were not rebuilt (see <a href="model-description.html#initial-conditions">Initial conditions</a>).</li>
-</ul>
-</div>
-<div id="other-inputs" class="section level3" number="5.4.5">
-<h3>
-<span class="header-section-number">5.4.5</span> Other inputs<a class="anchor" aria-label="anchor" href="#other-inputs"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>Mobility rests on 2017 air traffic and partial overland evidence.</strong> Air traffic is OAG data for 2017 only, and the overland matrix is raked with 2017 populations; the overland departure evidence is a set of floors (recorded crossings only) for 26 of the 40 countries, and the other 14 take their median.</li>
-<li>
-<strong>The WASH index is dated and its correlation optimistic.</strong> The WASH measures cover 2010–2016, Botswana and Eritrea are imputed, and the weights of the index were chosen to maximise its correlation with incidence in the same countries, so its <span class="math inline">\(r = -0.33\)</span> overstates how well it would predict elsewhere.</li>
-</ul>
-</div>
-<div id="calibration-and-forecasting" class="section level3" number="5.4.6">
-<h3>
-<span class="header-section-number">5.4.6</span> Calibration and forecasting<a class="anchor" aria-label="anchor" href="#calibration-and-forecasting"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>The parameter posterior is its best-fitting part.</strong> Posterior summaries are taken over the best-fit ensemble, about 38% of the coarsened posterior’s mass, so their intervals can be narrower than the full posterior’s; staged calibration inherits that narrowing and uses the same surveillance twice (see <a href="model-calibration-1.html#staged-calibration">Staged calibration</a>).</li>
-<li>
-<strong><span class="math inline">\(\alpha\)</span> is shared by all locations.</strong> In a calibration of <span class="math inline">\(J\)</span> locations the posterior trusts the likelihood with <span class="math inline">\(\alpha\)</span> effective observations in all, about <span class="math inline">\(\alpha / J\)</span> per location; whether <span class="math inline">\(\alpha\)</span> should scale with <span class="math inline">\(J\)</span> was not settled.</li>
-<li>
-<strong>The weekly cases rule fits worse.</strong> The weekly scoring of cases is better founded than the daily rule but gave worse fits, for reasons we did not establish (see <a href="model-calibration-1.html#weekly-scoring-of-cases">Weekly scoring of cases</a>).</li>
-<li>
-<strong>Forecast intervals are too narrow out of sample.</strong> In the national forecast cross-validation the 95% intervals covered about 85% of the scored days, while in sample the predictive intervals over-cover.</li>
-<li>
-<strong>The forecast cross-validation is a hindcast of an earlier calibration.</strong> It uses realised covariates, priors built from the whole record (quiet-start seeding included) and revised WHO totals, and the suitability refit at each origin is free of leakage only with <code>feature_set = "v7.4"</code>. Its results were obtained in October 2026 with the calibration settings of that time, not with the final defaults (see <a href="model-calibration-1.html#model-forecasting">Model forecasting</a>).</li>
-<li>
-<strong>Some calibrations converge slowly.</strong> Pareto <span class="math inline">\(\hat k\)</span> falls slowly for some models: Côte d’Ivoire would need about 800,000 simulations, beyond the 150,000 cap, to bring it below 0.5.</li>
-</ul>
-</div>
-<div id="data-pipeline" class="section level3" number="5.4.7">
-<h3>
-<span class="header-section-number">5.4.7</span> Data pipeline<a class="anchor" aria-label="anchor" href="#data-pipeline"><i class="fas fa-link"></i></a>
-</h3>
-<ul>
-<li>
-<strong>A data refresh does not rebuild the blended mobility fit.</strong> <code>update_mosaic_data()</code> refits only the air-traffic mobility model, while the default configuration uses the blend of the overland and air models, which has to be rebuilt by hand (<code>est_mobility(od_source = "blend")</code>).</li>
-</ul>
-</div>
-</div>
 </div>
   <div class="chapter-nav">
 <div class="prev"><a href="model-calibration-1.html"><span class="header-section-number">4</span> Model calibration</a></div>
 <div class="next"><a href="code.html"><span class="header-section-number">6</span> Code</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
-      <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#model-versions"><span class="header-section-number">5</span> Model versions</a></li>
-<li><a class="nav-link" href="#final-state"><span class="header-section-number">5.1</span> Final state</a></li>
-<li><a class="nav-link" href="#release-history"><span class="header-section-number">5.2</span> Release history</a></li>
-<li><a class="nav-link" href="#design-evidence"><span class="header-section-number">5.3</span> Design evidence</a></li>
-<li>
-<a class="nav-link" href="#known-limitations"><span class="header-section-number">5.4</span> Known limitations</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#engine-and-transmission"><span class="header-section-number">5.4.1</span> Engine and transmission</a></li>
-<li><a class="nav-link" href="#environmental-suitability"><span class="header-section-number">5.4.2</span> Environmental suitability</a></li>
-<li><a class="nav-link" href="#vaccination"><span class="header-section-number">5.4.3</span> Vaccination</a></li>
-<li><a class="nav-link" href="#surveillance-data-and-initial-conditions"><span class="header-section-number">5.4.4</span> Surveillance data and initial conditions</a></li>
-<li><a class="nav-link" href="#other-inputs"><span class="header-section-number">5.4.5</span> Other inputs</a></li>
-<li><a class="nav-link" href="#calibration-and-forecasting"><span class="header-section-number">5.4.6</span> Calibration and forecasting</a></li>
-<li><a class="nav-link" href="#data-pipeline"><span class="header-section-number">5.4.7</span> Data pipeline</a></li>
-</ul>
-</li>
-</ul>
+      <ul class="nav navbar-nav"><li><a class="nav-link" href="#model-versions"><span class="header-section-number">5</span> Model versions</a></li></ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
